@@ -180,7 +180,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <span class="who" id="jWho"></span>
   <h2>Before the reveal</h2>
   <div class="panel">
-    <p class="q">Anyone shout “HITSTER”?</p>
+    <p class="q">Did anyone CHALLENGE?</p>
     <p class="modeNote">Spend 1 token and pick where you think it really goes. Right spot steals the card.</p>
     <div class="chal" id="jChal"></div>
     <p class="status" id="jPick" hidden></p>
@@ -308,7 +308,7 @@ const names=['',''];
 let mode='comp',deckSel='intl';
 function setDeck(d){deckSel=d;document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deck===d));
   const n=d==='intl'?SONGS.length:d==='kr'?KSONGS.length:SONGS.length+KSONGS.length;
-  $('deckNote').textContent=n+' songs'+(d==='intl'?' · mostly English-language hits, Hitster-style with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together');}
+  $('deckNote').textContent=n+' songs'+(d==='intl'?' · mostly English-language hits with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together');}
 document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>setDeck(b.dataset.deck));
 function setMode(m){
   mode=m;
