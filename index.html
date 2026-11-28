@@ -57,8 +57,16 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .tl li.card:nth-of-type(4n){background:linear-gradient(135deg,#ff7a1a,#e11d48)}
 .card .year{font-size:28px;flex:none;width:76px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .card .t{font-weight:600;line-height:1.25}.card .a{color:rgba(255,255,255,.8);font-size:14px}
-.card.new{border-color:var(--ok);box-shadow:0 0 0 3px rgba(46,229,157,.35)}
-.card.wrong{border-color:#fff;border-style:dashed;opacity:.75}
+.card.hit,.card.miss{position:relative;z-index:2;animation:bob 2.6s ease-in-out infinite,glowG 2.6s ease-in-out infinite}
+.card.hit{border-color:var(--ok)}
+.tl li.card.miss{border-color:#ff4d6d;background:linear-gradient(135deg,#7a1f3a,#4a1230);animation-name:bob,glowR;margin-top:16px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glowG{0%,100%{box-shadow:0 0 0 1px var(--ok),0 0 18px 4px rgba(46,229,157,.55)}50%{box-shadow:0 0 0 1px var(--ok),0 0 30px 10px rgba(46,229,157,.8)}}
+@keyframes glowR{0%,100%{box-shadow:0 0 0 1px #ff4d6d,0 0 16px 3px rgba(255,77,109,.5)}50%{box-shadow:0 0 0 1px #ff4d6d,0 0 28px 8px rgba(255,77,109,.75)}}
+@keyframes twinkle{0%,100%{transform:scale(.45) rotate(0);opacity:.35}45%{transform:scale(1.15) rotate(30deg);opacity:1}}
+.miss .tag{position:absolute;top:-12px;right:12px;background:#ff4d6d;color:#fff;font:700 12px/1 Archivo,sans-serif;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.hit .star{position:absolute;pointer-events:none;margin:-8px 0 0 -8px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff);animation:twinkle 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.card.hit,.card.miss{animation:none}.card.hit{box-shadow:0 0 0 1px var(--ok),0 0 22px 6px rgba(46,229,157,.65)}.card.miss{box-shadow:0 0 0 1px #ff4d6d,0 0 20px 5px rgba(255,77,109,.6)}.hit .star{animation:none;opacity:.9}}
 .slot{display:block;width:100%;min-height:44px;margin:6px 0;background:transparent;border:2px dashed var(--line);color:var(--mute);font-size:14px}
 .slot:hover,.slot:focus-visible{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
 .gap{height:10px}
@@ -499,7 +507,8 @@ $('disc').onclick=()=>{
   if(pOwner===discOwner){clipStop();$('tStatus').textContent='Paused. Tap to replay';return}
   clipPlay(G.song.preview,discOwner).catch(()=>{$('tStatus').textContent='Could not play. Tap again'});
 };
-function cardHTML(c,cls=''){return `<li class="card ${cls}"><span class="year">${esc(c.year)}</span><span><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></span></li>`}
+const STARS=[[2,-6,10,'#fff'],[22,-8,18,'#ffd23f'],[45,-6,10,'#22d3ee'],[68,-9,20,'#fff'],[92,-7,14,'#ffd23f'],[99,45,12,'#22d3ee'],[95,104,20,'#22d3ee'],[72,106,10,'#ffd23f'],[38,105,18,'#fff'],[10,104,12,'#22d3ee'],[1,50,14,'#ffd23f']];
+function cardHTML(c,cls=''){const extra=cls==='hit'?STARS.map(([x,y,s,col],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${col};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join(''):cls==='miss'?'<span class="tag">✕ Actually here</span>':'';return `<li class="card ${cls}"><span class="year">${esc(c.year)}</span><span><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></span>${extra}</li>`}
 /* a slot exists at the ends and wherever neighbouring cards have different years */
 const isSlot=(tl,i)=>i===0||i===tl.length||tl[i-1].year!==tl[i].year;
 const slotCount=tl=>{let n=0;for(let i=0;i<=tl.length;i++)if(isSlot(tl,i))n++;return n};
@@ -569,8 +578,8 @@ function resolve(){
   if(!ok){const hits=G.chal.filter(c=>fits(y)(c.slot)).sort((a,b)=>a.p.tl.length-b.p.tl.length);thief=hits[0]?.p||null}
   for(const c of G.chal){c.p.tok--;if(c.p!==thief)notes.push(['r',`${c.p.name}'s challenge missed (−1 token)`])}
   let shown;
-  if(ok){tl.splice(i,0,G.song);shown=tl.map(c=>cardHTML(c,c===G.song?'new':''))}
-  else{const at=tl.findIndex(c=>c.year>y);const pos=at<0?tl.length:at;shown=tl.map(c=>cardHTML(c));shown.splice(pos,0,cardHTML(G.song,'wrong'))}
+  if(ok){tl.splice(i,0,G.song);shown=tl.map(c=>cardHTML(c,c===G.song?'hit':''))}
+  else{const at=tl.findIndex(c=>c.year>y);const pos=at<0?tl.length:at;shown=tl.map(c=>cardHTML(c));shown.splice(pos,0,cardHTML(G.song,'miss'))}
   if(thief){insertSorted(thief.tl,G.song);notes.push(['g',`${thief.name} stole the card!`])}
   $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
   $('rVerdict').textContent=ok?'Correct!':'Not quite';
