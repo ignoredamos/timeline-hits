@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Timeline Hits">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: party game, loud and neon
    IDEA: a club light show over a stack of bright music cards
@@ -23,19 +23,19 @@
 :root{color-scheme:dark;--bg:#0b0618;--bg2:#1a0b33;--ink:#fff;--mute:#b9a8d9;--pink:#ff2d87;--violet:#8a3ffc;--cyan:#22d3ee;--yellow:#ffd23f;--orange:#ff7a1a;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.06);--ok:#2ee59d;--bad:#ff4d6d}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 10% 0%,rgba(255,45,135,.35),transparent 60%),radial-gradient(90% 60% at 100% 30%,rgba(138,63,252,.35),transparent 60%),radial-gradient(80% 50% at 50% 110%,rgba(34,211,238,.25),transparent 60%),var(--bg);background-attachment:fixed}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Archivo,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 10% 0%,rgba(255,45,135,.35),transparent 60%),radial-gradient(90% 60% at 100% 30%,rgba(138,63,252,.35),transparent 60%),radial-gradient(80% 50% at 50% 110%,rgba(34,211,238,.25),transparent 60%),var(--bg);background-attachment:fixed}
 main{max-width:560px;margin:0 auto;padding:0 16px 60px}
 #setup{padding-top:24px}
-h1,h2,.year{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,.year{font-family:"Archivo Black","Black Han Sans",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:44px;text-wrap:balance;background:linear-gradient(90deg,var(--pink),var(--yellow) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:30px;text-wrap:balance}
 .sub{color:var(--mute);margin:6px 0 20px}
 .screen{display:none}.screen.on{display:block}
-button{font:600 16px Archivo,sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;padding:0 18px;color:var(--ink)}
+button{font:600 16px Archivo,"Noto Sans KR",sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;padding:0 18px;color:var(--ink)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .primary{background:linear-gradient(90deg,var(--pink),var(--violet));width:100%;font-size:18px;min-height:56px;box-shadow:0 8px 28px rgba(255,45,135,.4)}
 .ghost{background:transparent;border:2px solid var(--line)}
-input{font:16px Archivo,sans-serif;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
+input{font:16px Archivo,"Noto Sans KR",sans-serif;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
 input::placeholder{color:var(--mute)}
 label{font-weight:600;display:block;margin:18px 0 6px}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -47,7 +47,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .chip{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:5px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:13px;font-weight:600;line-height:1.25;min-height:46px}
 .chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip .sc{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px}
-.chip b{font-family:"Archivo Black",sans-serif;font-weight:400;font-variant-numeric:tabular-nums;color:var(--yellow)}
+.chip b{font-family:"Archivo Black","Black Han Sans",sans-serif;font-weight:400;font-variant-numeric:tabular-nums;color:var(--yellow)}
 .chip.cur{border-color:var(--pink);background:rgba(255,45,135,.18);box-shadow:0 0 16px rgba(255,45,135,.45)}
 .disc{width:min(70vw,260px);aspect-ratio:1;margin:24px auto;display:block;border-radius:50%;padding:0;background:conic-gradient(from 0deg,var(--pink),var(--violet),var(--cyan),var(--yellow),var(--pink));position:relative;box-shadow:0 0 40px rgba(255,45,135,.45),0 0 80px rgba(34,211,238,.25)}
 .disc::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,#fff 0 2.5%,var(--bg) 3% 17%,var(--pink) 17.5% 28%,#08040f 28.5%),#08040f}
@@ -72,13 +72,13 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 @keyframes glowG{0%,100%{box-shadow:0 0 0 1px var(--ok),0 0 18px 4px rgba(46,229,157,.55)}50%{box-shadow:0 0 0 1px var(--ok),0 0 30px 10px rgba(46,229,157,.8)}}
 @keyframes glowR{0%,100%{box-shadow:0 0 0 1px #ff4d6d,0 0 16px 3px rgba(255,77,109,.5)}50%{box-shadow:0 0 0 1px #ff4d6d,0 0 28px 8px rgba(255,77,109,.75)}}
 @keyframes twinkle{0%,100%{transform:scale(.45) rotate(0);opacity:.35}45%{transform:scale(1.15) rotate(30deg);opacity:1}}
-.miss .tag{position:absolute;top:-12px;right:12px;background:#ff4d6d;color:#fff;font:700 12px/1 Archivo,sans-serif;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.miss .tag{position:absolute;top:-12px;right:12px;background:#ff4d6d;color:#fff;font:700 12px/1 Archivo,"Noto Sans KR",sans-serif;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
 .hit .star{position:absolute;pointer-events:none;margin:-8px 0 0 -8px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff);animation:twinkle 1.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.card.hit,.card.miss{animation:none}.card.hit{box-shadow:0 0 0 1px var(--ok),0 0 22px 6px rgba(46,229,157,.65)}.card.miss{box-shadow:0 0 0 1px #ff4d6d,0 0 20px 5px rgba(255,77,109,.6)}.hit .star{animation:none;opacity:.9}}
 .slot{display:block;width:100%;min-height:44px;margin:6px 0;background:transparent;border:2px dashed var(--line);color:var(--mute);font-size:14px}
 .slot:hover,.slot:focus-visible{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
 .gap{height:10px}
-.verdict{font-family:"Archivo Black",sans-serif;font-size:38px;margin:4px 0}
+.verdict{font-family:"Archivo Black","Black Han Sans",sans-serif;font-size:38px;margin:4px 0}
 .verdict.skip{color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.45)}
 .verdict.free{color:var(--yellow);text-shadow:0 0 18px rgba(255,210,63,.45)}
 .card.free{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.35)}
@@ -96,12 +96,17 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .scores b{font-variant-numeric:tabular-nums;color:var(--yellow)}
 .small{font-size:13px;color:var(--mute);margin-top:24px}
 .rulesLink{text-align:center;margin-top:8px}
+.langSw{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px}
+.langSw button{min-height:34px;padding:0 12px;font-size:13px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.langSw button[aria-pressed="true"]{background:var(--card);border-color:var(--cyan);color:#fff}
+:lang(ko) .rulesBody p,:lang(ko) .rulesBody li{word-break:keep-all}
+:lang(ko) .sub,:lang(ko) .modeNote,:lang(ko) .q{word-break:keep-all}
 .link{background:none;min-height:40px;padding:0 8px;color:var(--mute);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .resume{background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(138,63,252,.16));border:1px solid var(--cyan);border-radius:16px;padding:14px 16px;margin:4px 0 18px}
 .resume b{display:block;font-size:17px}.resume span{color:var(--mute);font-size:14px}
 .resume .row{display:flex;gap:10px;margin-top:12px}.resume .row button{flex:1;min-height:48px;font-size:16px;box-shadow:none}
 #rules h2{margin:8px 0 6px}
-.rulesBody h3{font:400 17px "Archivo Black",sans-serif;margin:22px 0 6px;color:var(--yellow)}
+.rulesBody h3{font:400 17px "Archivo Black","Black Han Sans",sans-serif;margin:22px 0 6px;color:var(--yellow)}
 .rulesBody p,.rulesBody li{color:#e9e0fb;line-height:1.55}
 .rulesBody p{margin:0 0 8px}
 .rulesBody ol,.rulesBody ul{margin:0 0 8px;padding-left:22px}.rulesBody li{margin-bottom:6px}
@@ -175,7 +180,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .trophy .star{position:absolute;pointer-events:none;margin:-8px 0 0 -8px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff);animation:twinkle 1.8s ease-in-out infinite}
 .podium{list-style:none;padding:0;margin:22px 0 0}
 .podium li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line)}
-.podium .pl{font:400 18px "Archivo Black",sans-serif;width:42px;flex:none;color:var(--mute)}
+.podium .pl{font:400 18px "Archivo Black","Black Han Sans",sans-serif;width:42px;flex:none;color:var(--mute)}
 .podium .nm{flex:1;min-width:0;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .podium .sc{text-align:right;color:var(--yellow);font-weight:700;font-variant-numeric:tabular-nums;flex:none}
 .podium .sc small{display:block;color:var(--mute);font-weight:500;font-size:13px}
@@ -194,7 +199,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .mini li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
 .mini .art{width:46px;height:46px;border-radius:8px;flex:none;display:grid;place-items:center;overflow:hidden;color:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .mini .art img{width:100%;height:100%;object-fit:cover;display:block}
-.mini .y{font:400 15px "Archivo Black",sans-serif}
+.mini .y{font:400 15px "Archivo Black","Black Han Sans",sans-serif}
 .mini .t{font-size:12px;color:var(--mute);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini li>div:last-child{min-width:0}
 .wFoot{margin-top:22px;display:flex;flex-direction:column;gap:10px}
@@ -221,49 +226,50 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <div class="board" id="board" aria-label="Scores"></div>
 
 <section id="setup" class="screen on">
+  <div class="langSw" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
   <h1>Timeline Hits</h1>
-  <p class="sub">Hear a clip, place it in your timeline. Pass the phone around.</p>
+  <p class="sub" data-t="tagline">Hear a clip, place it in your timeline. Pass the phone around.</p>
   <div class="resume" id="resume" hidden>
-    <b>Game in progress</b><span id="resumeInfo"></span>
-    <div class="row"><button class="primary" id="resumeGo" type="button">Resume game</button><button class="ghost" id="resumeDrop" type="button">Discard</button></div>
+    <b data-t="resumeTitle">Game in progress</b><span id="resumeInfo"></span>
+    <div class="row"><button class="primary" id="resumeGo" type="button" data-t="resumeGo">Resume game</button><button class="ghost" id="resumeDrop" type="button" data-t="resumeDrop">Discard</button></div>
   </div>
-  <label>Deck</label>
+  <label data-t="deck">Deck</label>
   <div class="mode three" role="group" aria-label="Song deck">
-    <button type="button" data-deck="intl" aria-pressed="true">English</button>
-    <button type="button" data-deck="kr" aria-pressed="false">Korean</button>
-    <button type="button" data-deck="both" aria-pressed="false">Both</button>
+    <button type="button" data-deck="intl" aria-pressed="true" data-t="deckIntl">English</button>
+    <button type="button" data-deck="kr" aria-pressed="false" data-t="deckKr">Korean</button>
+    <button type="button" data-deck="both" aria-pressed="false" data-t="deckBoth">Both</button>
   </div>
   <p class="modeNote" id="deckNote"></p>
-  <label>Mode</label>
+  <label data-t="mode">Mode</label>
   <div class="mode" role="group" aria-label="Game mode">
-    <button type="button" id="mComp" aria-pressed="true">Competitive</button>
-    <button type="button" id="mCoop" aria-pressed="false">Co-op</button>
+    <button type="button" id="mComp" aria-pressed="true" data-t="comp">Competitive</button>
+    <button type="button" id="mCoop" aria-pressed="false" data-t="coop">Co-op</button>
   </div>
   <p class="modeNote" id="modeNote">Everyone builds their own timeline. First to the target wins.</p>
   <div id="pWrap">
-  <label>Players</label>
+  <label data-t="players">Players</label>
   <div id="players"></div>
-  <button class="ghost" id="addP" type="button">+ Add player</button>
-  <label class="check" for="useTok"><input type="checkbox" id="useTok" checked><span>Use tokens<small>Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.</small></span></label>
+  <button class="ghost" id="addP" type="button" data-t="addP">+ Add player</button>
+  <label class="check" for="useTok"><input type="checkbox" id="useTok" checked><span data-th="useTok">Use tokens<small>Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.</small></span></label>
   </div>
   <div class="opts">
-    <div><label for="goal">Cards to win</label><input id="goal" type="number" min="3" max="20" value="10" inputmode="numeric"></div>
-    <div><label for="clip">Clip seconds</label><input id="clip" type="number" min="5" max="30" value="20" inputmode="numeric"></div>
+    <div><label for="goal" data-t="goal">Cards to win</label><input id="goal" type="number" min="3" max="20" value="10" inputmode="numeric"></div>
+    <div><label for="clip" data-t="clip">Clip seconds</label><input id="clip" type="number" min="5" max="30" value="20" inputmode="numeric"></div>
   </div>
-  <button class="primary" id="start" type="button">Start game</button>
+  <button class="primary" id="start" type="button" data-t="start">Start game</button>
   <p class="err" id="setupErr"></p>
-  <p class="small">Clips are 30-second previews from Apple's iTunes Search.</p>
-  <p class="small rulesLink"><button class="link" id="rulesOpen" type="button">How to play</button></p>
+  <p class="small" data-t="credit">Clips are 30-second previews from Apple's iTunes Search.</p>
+  <p class="small rulesLink"><button class="link" id="rulesOpen" type="button" data-t="howTo">How to play</button></p>
 </section>
 
 <section id="rules" class="screen">
-  <h2>How to play</h2>
-  <div class="rulesBody">
+  <h2 data-t="howTo">How to play</h2>
+  <div class="rulesBody" data-th="rules">
     <h3>The goal</h3>
     <p>Build a timeline of songs in order of release year. The first player to reach the target number of cards wins.</p>
     <h3>Your turn</h3>
     <ol>
-      <li>Tap the record to hear a song. Don't show anyone the screen.</li>
+      <li>Tap the record to hear the song.</li>
       <li>Decide when it came out, then tap the gap in your timeline where it fits.</li>
       <li>The year is revealed. If it's in the right spot, you keep the card. If not, it's discarded.</li>
     </ol>
@@ -279,7 +285,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
     <h3>Co-op</h3>
     <p>Everyone plays as one team on a shared timeline. Agree on each answer together. You have 5 lives and lose one for every wrong card. Reach the target before they run out.</p>
   </div>
-  <button class="primary" id="rulesBack" type="button">Back</button>
+  <button class="primary" id="rulesBack" type="button" data-t="back">Back</button>
 </section>
 
 <section id="handoff" class="screen">
@@ -292,13 +298,13 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <section id="turn" class="screen split">
   <div class="colL">
   <span class="who" id="tWho"></span>
-  <h2>When was this released?</h2>
-  <button class="disc" id="disc" type="button" aria-label="Play clip"></button>
+  <h2 data-t="whenReleased">When was this released?</h2>
+  <button class="disc" id="disc" type="button" aria-label="Play clip" data-ta="playClip"></button>
   <p class="status" id="tStatus">Tap the record to play</p>
-  <div class="side"><button class="ghost" id="skip" type="button" hidden>Skip song<br><small>1 token</small></button><button class="ghost" id="buy" type="button" hidden>Free card<br><small>3 tokens</small></button></div>
+  <div class="side"><button class="ghost" id="skip" type="button" hidden data-th="skipBtn">Skip song<br><small>1 token</small></button><button class="ghost" id="buy" type="button" hidden data-th="buyBtn">Free card<br><small>3 tokens</small></button></div>
   </div>
   <div class="colR">
-  <p class="sub" style="margin-bottom:0">Tap where it goes in your timeline (oldest at top).</p>
+  <p class="sub" style="margin-bottom:0" data-t="tapWhere">Tap where it goes in your timeline (oldest at top).</p>
   <ul class="tl" id="tTl"></ul>
   </div>
 </section>
@@ -306,16 +312,16 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <section id="judge" class="screen split">
   <div class="colL">
   <span class="who" id="jWho"></span>
-  <h2>Before the reveal</h2>
+  <h2 data-t="beforeReveal">Before the reveal</h2>
   <div class="panel">
-    <p class="q">Did anyone CHALLENGE?</p>
-    <p class="modeNote">Spend 1 token and pick where you think it really goes. Right spot steals the card.</p>
+    <p class="q" data-t="anyChal">Did anyone CHALLENGE?</p>
+    <p class="modeNote" data-t="chalNote">Spend 1 token and pick where you think it really goes. Right spot steals the card.</p>
     <div class="chal" id="jChal"></div>
     <p class="status" id="jPick" hidden></p>
   </div>
   </div>
   <div class="colR"><ul class="tl" id="jTl"></ul></div>
-  <div class="foot"><button class="primary" id="doReveal" type="button">Reveal</button></div>
+  <div class="foot"><button class="primary" id="doReveal" type="button" data-t="reveal">Reveal</button></div>
 </section>
 
 <section id="free" class="screen split">
@@ -347,10 +353,10 @@ label{font-weight:600;display:block;margin:18px 0 6px}
     <div class="fctl"><button class="ghost" id="rPlay" type="button">Play clip</button></div>
   </div>
   <div class="panel" id="rName" hidden>
-    <p class="q">Did <span id="nName"></span> call the title and artist before the reveal?</p>
+    <p class="q" id="nQ"></p>
     <div class="mode" role="group" aria-label="Named the song correctly">
-      <button type="button" id="nYes" aria-pressed="false">Yes, +1 token</button>
-      <button type="button" id="nNo" aria-pressed="true">No</button>
+      <button type="button" id="nYes" aria-pressed="false" data-t="nYes">Yes, +1 token</button>
+      <button type="button" id="nNo" aria-pressed="true" data-t="nNo">No</button>
     </div>
     <p class="modeNote" id="nNote" style="margin:8px 0 0" hidden></p>
   </div>
@@ -369,7 +375,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <div class="wTl"><h2 class="tlh" id="wTlh"></h2><ul class="mini" id="wTl"></ul></div>
   <div class="wFoot">
     <button class="ghost wMusic" id="wMusic" type="button" hidden>Stop music</button>
-    <button class="primary" id="again" type="button">Play again</button>
+    <button class="primary" id="again" type="button" data-t="again">Play again</button>
   </div>
 </section>
 
@@ -383,6 +389,87 @@ const KSONGS=[["Camellia Lady (동백 아가씨)", "Lee Mi-ja", 1964, 1639565194
 const PREFER={'Sweetest Thing':/single mix/i,'Push It':/remix/i};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+/* ---------- language (English / 한국어) ---------- */
+const RULES={en:"\n    <h3>The goal</h3>\n    <p>Build a timeline of songs in order of release year. The first player to reach the target number of cards wins.</p>\n    <h3>Your turn</h3>\n    <ol>\n      <li>Tap the record to hear the song.</li>\n      <li>Decide when it came out, then tap the gap in your timeline where it fits.</li>\n      <li>The year is revealed. If it's in the right spot, you keep the card. If not, it's discarded.</li>\n    </ol>\n    <p>Songs from the same year can go on either side of each other. You never have to guess the exact year, only the order.</p>\n    <h3>Tokens</h3>\n    <p>Everyone starts with 2 tokens and can hold up to 5.</p>\n    <ul>\n      <li><b>Earn one</b> by calling out the title and artist before the reveal. The group judges it once the card is shown.</li>\n      <li><b>Skip (1 token):</b> discard the song and get a new one.</li>\n      <li><b>Challenge (1 token):</b> after a player places a card, tap your name and pick a different gap. If they're wrong and you're right, you steal the card. If several players challenge, the one with the fewest cards wins it. Only one challenger per gap.</li>\n      <li><b>Free card (3 tokens):</b> before the song is played, trade 3 tokens for a card that goes straight into your timeline. You still play your turn afterwards.</li>\n    </ul>\n    <h3>Co-op</h3>\n    <p>Everyone plays as one team on a shared timeline. Agree on each answer together. You have 5 lives and lose one for every wrong card. Reach the target before they run out.</p>\n  ",ko:"\n    <h3>목표</h3>\n    <p>노래를 발매 연도 순서대로 타임라인에 모으세요. 목표 카드 수에 가장 먼저 도달한 사람이 이깁니다.</p>\n    <h3>내 차례</h3>\n    <ol>\n      <li>레코드를 눌러 노래를 들어요.</li>\n      <li>언제 나온 노래인지 생각해 보고, 내 타임라인에서 맞는 자리를 누르세요.</li>\n      <li>연도가 공개돼요. 자리가 맞으면 카드를 가져가고, 틀리면 카드는 버려집니다.</li>\n    </ol>\n    <p>같은 해에 나온 노래끼리는 앞뒤 어느 쪽에 놓아도 정답이에요. 정확한 연도가 아니라 순서만 맞히면 됩니다.</p>\n    <h3>토큰</h3>\n    <p>모두 토큰 2개로 시작하고, 최대 5개까지 가질 수 있어요.</p>\n    <ul>\n      <li><b>토큰 얻기:</b> 공개 전에 제목과 가수를 말하세요. 카드가 공개되면 다 같이 맞았는지 판단해요.</li>\n      <li><b>건너뛰기 (토큰 1개):</b> 지금 노래를 버리고 새 노래를 받아요.</li>\n      <li><b>챌린지 (토큰 1개):</b> 다른 사람이 카드를 놓은 뒤, 내 이름을 누르고 다른 자리를 고르세요. 그 사람이 틀리고 내가 맞히면 카드를 가로챕니다. 여러 명이 챌린지하면 카드가 가장 적은 사람이 가져가요. 한 자리에는 한 명만 챌린지할 수 있어요.</li>\n      <li><b>무료 카드 (토큰 3개):</b> 노래를 재생하기 전에 토큰 3개를 내고 카드 한 장을 바로 타임라인에 넣어요. 그다음 원래 차례를 그대로 진행해요.</li>\n    </ul>\n    <h3>협동</h3>\n    <p>모두 한 팀이 되어 하나의 타임라인을 함께 만들어요. 답은 다 같이 상의해서 정하세요. 목숨 5개로 시작하고, 틀릴 때마다 하나씩 잃어요. 목숨이 다 떨어지기 전에 목표를 달성하세요.</p>\n  "};
+const L={
+en:{tagline:'Hear a clip, place it in your timeline. Pass the phone around.',resumeTitle:'Game in progress',resumeGo:'Resume game',resumeDrop:'Discard',
+deck:'Deck',deckIntl:'English',deckKr:'Korean',deckBoth:'Both',mode:'Mode',comp:'Competitive',coop:'Co-op',players:'Players',addP:'+ Add player',
+useTok:'Use tokens<small>Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.</small>',
+goal:'Cards to win',clip:'Clip seconds',start:'Start game',credit:"Clips are 30-second previews from Apple's iTunes Search.",howTo:'How to play',back:'Back',
+whenReleased:'When was this released?',playClip:'Play clip',pause:'Pause',skipBtn:'Skip song<br><small>1 token</small>',buyBtn:'Free card<br><small>3 tokens</small>',
+tapWhere:'Tap where it goes in your timeline (oldest at top).',beforeReveal:'Before the reveal',anyChal:'Did anyone CHALLENGE?',
+chalNote:'Spend 1 token and pick where you think it really goes. Right spot steals the card.',reveal:'Reveal',nYes:'Yes, +1 token',nNo:'No',again:'Play again',
+deckNote:(n,d)=>n+' songs'+(d==='intl'?' · mostly English-language hits with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together'),
+modeComp:'Everyone builds their own timeline. First to the target wins.',
+modeCoop:'Play as one team on one shared timeline. You have 5 tokens as lives: lose one for every wrong card. Reach the target before they run out.',
+playerN:n=>'Player '+n,playerAria:n=>`Player ${n} name (up to 12 characters)`,removeP:'Remove player',team:'Team',lives:'Lives',
+notEnough:'Not enough songs for that many players and cards. Lower "Cards to win".',
+resumeCoop:(n,g,l)=>`Co-op · ${n} of ${g} cards · ${l} ${l===1?'life':'lives'} left`,resumeComp:(np,who,g)=>`${np} players · ${who}'s turn · first to ${g}`,
+teamPlay:'Team play',nextUp:'Next up',readyNext:'Ready for the next song?',passTo:n=>'Pass to '+n,listenTogether:'Listen together and agree where it goes.',
+playNext:'Play next song',imReady:"I'm ready",artAlt:t=>'Album art for '+t,
+freeCard:'Free card!',freeNote:'Traded 3 tokens. This card goes straight into your timeline.',loading:'Loading…',seeResults:'See results',backToSong:'Back to your song',
+loadingAnother:'Loading another song…',newSong:'New song. Tap the record to play',nowTap:'Now tap the record to play your song',loadingSong:'Loading song…',
+tapToPlay:'Tap the record to play',skipped:'Skipped',skipNote:'Spent 1 token. This card is discarded.',playing:'Playing…',tapReplay:'Tap to replay',
+pausedReplay:'Paused. Tap to replay',couldNotPlay:'Could not play. Tap again',loadFail:'Could not load songs. Check your internet connection.',
+before:y=>'Before '+y,after:y=>'After '+y,between:(a,b)=>'Between '+a+' and '+b,
+capped:(n,m)=>n+' already has '+m+' tokens, the maximum.',allTaken:'Every other spot is already taken.',noTokens:'No one else has a token.',
+pickSpot:n=>n+': tap where you think it goes',guessOf:n=>n+"'s guess",chalOf:n=>n+"'s challenge",
+chalMissed:n=>n+"'s challenge missed (−1 token)",stole:n=>n+' stole the card!',correct:'Correct!',notQuite:'Not quite',lastLife:'Last life lost!',
+lifeLeft:n=>'−1 life · '+n+' left',nextSong:'Next song',nextPlayer:'Next player',namedQ:n=>`Did ${n} call the title and artist before the reveal?`,
+actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Team: ${n} of ${g} cards`,boardLives:n=>`${n} of 5 lives left`,
+boardPlayer:(nm,n,g,t)=>`${nm}: ${n} of ${g} cards`+(t==null?'':', '+t+' tokens'),
+stopMusic:'Stop music',playMusic:'Play music',soClose:'So close!',beatDeck:'You beat the deck!',
+lostSub:(n,g)=>`${n} of ${g} cards before the lives ran out`,wonSub:(g,l)=>`${g} cards placed with ${l} ${l===1?'life':'lives'} to spare`,
+bestStreak:'Best streak',inARow:n=>`${n} ${n===1?'card':'cards'} in a row`,noneYet:'None this time',toughest:'Toughest miss',noMisses:'No misses!',
+teamTl:"Your team's timeline",wins:n=>n+' wins!',winSubTok:(c,t)=>`${c} ${c===1?'card':'cards'} with ${t} ${t===1?'token':'tokens'} left`,
+winSubNoTok:g=>`First to ${g} cards`,tokens:t=>`${t} ${t===1?'token':'tokens'}`,streakOf:(who,m)=>`${who} · ${m} in a row`,
+mostSteals:'Most steals',mostNamed:'Most songs named',countOf:(who,m)=>`${who} · ${m}`,tlOf:n=>n+"'s timeline",nPlayers:n=>n+' players',
+ordinal:n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}},
+ko:{tagline:'노래를 듣고 내 타임라인에 끼워 넣으세요. 폰을 돌려 가며 플레이해요.',resumeTitle:'진행 중인 게임',resumeGo:'이어서 하기',resumeDrop:'삭제',
+deck:'덱',deckIntl:'팝송',deckKr:'가요',deckBoth:'전체',mode:'모드',comp:'대결',coop:'협동',players:'플레이어',addP:'+ 플레이어 추가',
+useTok:'토큰 사용<small>토큰 2개로 시작해요. 제목과 가수를 맞히면 1개를 받고, 토큰으로 노래를 건너뛰거나 카드를 가로챌 수 있어요. 3개를 내면 무료 카드로 바꿀 수 있어요.</small>',
+goal:'목표 카드 수',clip:'재생 시간(초)',start:'게임 시작',credit:'노래는 Apple iTunes의 30초 미리듣기를 사용해요.',howTo:'게임 방법',back:'돌아가기',
+whenReleased:'이 노래는 언제 나왔을까요?',playClip:'노래 듣기',pause:'일시정지',skipBtn:'노래 건너뛰기<br><small>토큰 1개</small>',buyBtn:'무료 카드<br><small>토큰 3개</small>',
+tapWhere:'타임라인에서 들어갈 자리를 누르세요. (위쪽이 가장 오래된 노래)',beforeReveal:'공개 전',anyChal:'챌린지할 사람?',
+chalNote:'토큰 1개를 내고 진짜 자리라고 생각하는 곳을 고르세요. 맞히면 카드를 가로챕니다.',reveal:'공개',nYes:'네, 토큰 +1',nNo:'아니요',again:'다시 하기',
+deckNote:(n,d)=>n+'곡'+(d==='intl'?' · 미국 차트 중심의 영어 히트곡':d==='kr'?' · 1960년대부터 지금까지의 한국 히트곡':' · 두 덱을 섞어서 플레이'),
+modeComp:'각자 자기 타임라인을 만들어요. 목표 카드 수에 먼저 도달하면 승리!',
+modeCoop:'모두 한 팀이 되어 하나의 타임라인을 함께 만들어요. 토큰 5개가 목숨이 되고, 틀릴 때마다 하나씩 잃어요. 목숨이 다 떨어지기 전에 목표를 달성하세요.',
+playerN:n=>'플레이어 '+n,playerAria:n=>`플레이어 ${n} 이름 (최대 12자)`,removeP:'플레이어 삭제',team:'팀',lives:'목숨',
+notEnough:'플레이어 수와 목표 카드 수에 비해 노래가 부족해요. 목표 카드 수를 줄여 주세요.',
+resumeCoop:(n,g,l)=>`협동 · ${n}/${g}장 · 목숨 ${l}개 남음`,resumeComp:(np,who,g)=>`${np}명 · ${who} 차례 · 목표 ${g}장`,
+teamPlay:'팀 플레이',nextUp:'다음 차례',readyNext:'다음 노래 준비됐나요?',passTo:n=>n+'에게 넘겨주세요',listenTogether:'함께 듣고 어디에 넣을지 정하세요.',
+playNext:'다음 노래 듣기',imReady:'준비 완료',artAlt:t=>t+' 앨범 커버',
+freeCard:'무료 카드!',freeNote:'토큰 3개를 썼어요. 이 카드는 바로 타임라인에 들어가요.',loading:'불러오는 중…',seeResults:'결과 보기',backToSong:'내 노래로 돌아가기',
+loadingAnother:'다른 노래를 불러오는 중…',newSong:'새 노래예요. 레코드를 눌러 재생하세요',nowTap:'이제 레코드를 눌러 내 노래를 재생하세요',loadingSong:'노래를 불러오는 중…',
+tapToPlay:'레코드를 눌러 재생하세요',skipped:'건너뜀',skipNote:'토큰 1개를 썼어요. 이 카드는 버려집니다.',playing:'재생 중…',tapReplay:'눌러서 다시 듣기',
+pausedReplay:'일시정지됨. 눌러서 다시 듣기',couldNotPlay:'재생하지 못했어요. 다시 눌러 주세요',loadFail:'노래를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',
+before:y=>y+'년 이전',after:y=>y+'년 이후',between:(a,b)=>a+'년과 '+b+'년 사이',
+capped:(n,m)=>n+': 토큰이 이미 최대('+m+'개)예요.',allTaken:'남은 자리가 모두 찼어요.',noTokens:'토큰을 가진 다른 플레이어가 없어요.',
+pickSpot:n=>n+': 들어갈 자리를 누르세요',guessOf:n=>n+'의 선택',chalOf:n=>n+'의 챌린지',
+chalMissed:n=>n+' 챌린지 실패 (토큰 −1)',stole:n=>n+', 카드 가로채기 성공!',correct:'정답!',notQuite:'아쉬워요',lastLife:'마지막 목숨을 잃었어요!',
+lifeLeft:n=>'목숨 −1 · '+n+'개 남음',nextSong:'다음 노래',nextPlayer:'다음 플레이어',namedQ:n=>`${n}, 공개 전에 제목과 가수를 맞혔나요?`,
+actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`팀: ${n}/${g}장`,boardLives:n=>`목숨 5개 중 ${n}개 남음`,
+boardPlayer:(nm,n,g,t)=>`${nm}: ${n}/${g}장`+(t==null?'':', 토큰 '+t+'개'),
+stopMusic:'음악 끄기',playMusic:'음악 켜기',soClose:'아깝다!',beatDeck:'덱 클리어!',
+lostSub:(n,g)=>`목숨이 다하기 전까지 ${n}/${g}장`,wonSub:(g,l)=>`목숨 ${l}개를 남기고 ${g}장 완성!`,
+bestStreak:'최고 연속 정답',inARow:n=>`${n}장 연속`,noneYet:'이번엔 없음',toughest:'가장 크게 빗나간 노래',noMisses:'실수 없음!',
+teamTl:'우리 팀 타임라인',wins:n=>n+' 승리!',winSubTok:(c,t)=>`카드 ${c}장 · 토큰 ${t}개 남음`,
+winSubNoTok:g=>`가장 먼저 ${g}장 달성`,tokens:t=>`토큰 ${t}개`,streakOf:(who,m)=>`${who} · ${m}장 연속`,
+mostSteals:'최다 가로채기',mostNamed:'최다 곡 맞히기',countOf:(who,m)=>`${who} · ${m}회`,tlOf:n=>n+'의 타임라인',nPlayers:n=>n+'명 공동',
+ordinal:n=>n+'위'}
+};
+let lang=(()=>{try{const s=localStorage.getItem('th_lang');if(s==='en'||s==='ko')return s}catch(e){}return /^ko\b/i.test(navigator.language||'')?'ko':'en'})();
+function t(k,...a){const v=L[lang][k]??L.en[k];return typeof v==='function'?v(...a):v}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=el.dataset.th==='rules'?RULES[lang]:t(el.dataset.th));
+  document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('th_lang',lang)}catch(e){}
+  applyLang();setDeck(deckSel);setMode(mode);renderPlayers();showResume();$('setupErr').textContent=''});
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const show=id=>{clipStop();if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;keepAwake(id!=='setup'&&id!=='rules');placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
@@ -405,9 +492,9 @@ wideMQ.addEventListener('change',()=>{placeBoard(curScreen);renderBoard(curScree
 function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win'&&id!=='rules';b.classList.toggle('on',!!on);if(!on)return;
   const tile=(cls,label,name,score)=>`<span class="chip${cls}" aria-label="${label}"><span class="nm">${esc(name)}</span><span class="sc">${score}</span></span>`;
   let tiles;
-  if(G.coop)tiles=[tile(' team',`Team: ${G.players[0].tl.length} of ${G.goal} cards`,'Team',`<b>${G.players[0].tl.length}/${G.goal}</b>`),
-    tile('',`${G.lives} of 5 lives left`,'Lives',`<span class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`)];
-  else tiles=G.players.map((p,i)=>tile(i===G.cur?' cur':'',`${esc(p.name)}: ${p.tl.length} of ${G.goal} cards${G.tokens?', '+p.tok+' tokens':''}`,p.name,`<b>${p.tl.length}/${G.goal}</b>${G.tokens?`<span class="tok">${'<i></i>'.repeat(p.tok)}</span>`:''}`));
+  if(G.coop)tiles=[tile(' team',t('boardTeam',G.players[0].tl.length,G.goal),t('team'),`<b>${G.players[0].tl.length}/${G.goal}</b>`),
+    tile('',t('boardLives',G.lives),t('lives'),`<span class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`)];
+  else tiles=G.players.map((p,i)=>tile(i===G.cur?' cur':'',esc(t('boardPlayer',p.name,p.tl.length,G.goal,G.tokens?p.tok:null)),p.name,`<b>${p.tl.length}/${G.goal}</b>${G.tokens?`<span class="tok">${'<i></i>'.repeat(p.tok)}</span>`:''}`));
   const n=tiles.length,max=wideMQ.matches?3:(innerWidth>=520?4:3);
   b.style.setProperty('--cols',n===4?2:Math.min(n,max));
   b.innerHTML=tiles.join('');}
@@ -485,7 +572,7 @@ async function drawPlayable(){
     const song=G.deck.pop();
     try{await findPreview(song);markPlayed(song);return song}catch(e){/* skip songs with no clip */}
   }
-  throw new Error('Could not load songs. Check your internet connection.');
+  throw new Error(t('loadFail'));
 }
 
 /* save the game between turns so a refresh or closed tab doesn't lose it */
@@ -502,7 +589,7 @@ function loadSave(){try{const s=JSON.parse(localStorage.getItem(SKEY));return s&
 function showResume(){
   const s=loadSave();$('resume').hidden=!s;if(!s)return;
   const g=s.G,who=g.players[g.cur]||g.players[0];
-  $('resumeInfo').textContent=g.coop?`Co-op · ${g.players[0].tl.length} of ${g.goal} cards · ${g.lives} ${g.lives===1?'life':'lives'} left`:`${g.players.length} players · ${who.name}'s turn · first to ${g.goal}`;
+  $('resumeInfo').textContent=g.coop?t('resumeCoop',g.players[0].tl.length,g.goal,g.lives):t('resumeComp',g.players.length,who.name,g.goal);
 }
 $('resumeGo').onclick=()=>{
   const s=loadSave();if(!s){showResume();return}
@@ -537,17 +624,17 @@ const names=['',''];
 let mode='comp',deckSel='intl';
 function setDeck(d){deckSel=d;document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deck===d));
   const n=d==='intl'?SONGS.length:d==='kr'?KSONGS.length:SONGS.length+KSONGS.length;
-  $('deckNote').textContent=n+' songs'+(d==='intl'?' · mostly English-language hits with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together');}
+  $('deckNote').textContent=t('deckNote',n,d);}
 document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>setDeck(b.dataset.deck));
 function setMode(m){
   mode=m;
   $('mComp').setAttribute('aria-pressed',m==='comp');$('mCoop').setAttribute('aria-pressed',m==='coop');
   $('pWrap').hidden=m==='coop';
-  $('modeNote').textContent=m==='coop'?'Play as one team on one shared timeline. You have 5 tokens as lives: lose one for every wrong card. Reach the target before they run out.':'Everyone builds their own timeline. First to the target wins.';
+  $('modeNote').textContent=t(m==='coop'?'modeCoop':'modeComp');
 }
 $('mComp').onclick=()=>setMode('comp');$('mCoop').onclick=()=>setMode('coop');
 function renderPlayers(){
-  $('players').innerHTML=names.map((n,i)=>`<div class="row"><input data-i="${i}" placeholder="Player ${i+1}" value="${esc(n)}" maxlength="12" aria-label="Player ${i+1} name (up to 12 characters)">${names.length>2?`<button class="ghost x" type="button" data-rm="${i}" aria-label="Remove player">✕</button>`:''}</div>`).join('');
+  $('players').innerHTML=names.map((n,i)=>`<div class="row"><input data-i="${i}" placeholder="${esc(t('playerN',i+1))}" value="${esc(n)}" maxlength="12" aria-label="${esc(t('playerAria',i+1))}">${names.length>2?`<button class="ghost x" type="button" data-rm="${i}" aria-label="${esc(t('removeP'))}">✕</button>`:''}</div>`).join('');
 }
 $('players').addEventListener('input',e=>{if(e.target.dataset.i!=null)names[+e.target.dataset.i]=e.target.value});
 $('players').addEventListener('click',e=>{if(e.target.dataset.rm!=null){names.splice(+e.target.dataset.rm,1);renderPlayers()}});
@@ -562,8 +649,8 @@ $('start').onclick=()=>{
   const deck=buildDeck(pool);
   const coop=mode==='coop';
   const tokens=!coop&&$('useTok').checked;
-  const players=coop?[{name:'Team',tl:[deck.pop()],streak:0,best:0,steals:0,named:0,misses:0}]:names.map((n,i)=>({name:n.trim()||'Player '+(i+1),tl:[deck.pop()],tok:tokens?2:0,streak:0,best:0,steals:0,named:0,misses:0}));
-  if(deck.length<players.length*goal*0.6){$('setupErr').textContent='Not enough songs for that many players and cards. Lower "Cards to win".';return}
+  const players=coop?[{name:t('team'),tl:[deck.pop()],streak:0,best:0,steals:0,named:0,misses:0}]:names.map((n,i)=>({name:n.trim()||t('playerN',i+1),tl:[deck.pop()],tok:tokens?2:0,streak:0,best:0,steals:0,named:0,misses:0}));
+  if(deck.length<players.length*goal*0.6){$('setupErr').textContent=t('notEnough');return}
   $('setupErr').textContent='';
   players.forEach(p=>markPlayed(p.tl[0]));
   G={players,deck,goal,clip,cur:0,song:null,coop,lives:coop?5:0,tokens,toughest:null};
@@ -576,23 +663,23 @@ $('start').onclick=()=>{
 function scoresHTML(){return G.players.map(p=>`<li><span>${esc(p.name)}</span><b>${p.tl.length} / ${G.goal}${G.tokens?' · '+p.tok+' tokens':''}</b></li>`).join('')}
 function handoff(){
   const p=G.players[G.cur];
-  $('hWho').textContent=G.coop?'Team play':'Next up';
-  $('hTitle').textContent=G.coop?'Ready for the next song?':'Pass to '+p.name;
-  $('hSub').textContent=G.coop?'Listen together and agree where it goes.':'';$('hSub').hidden=!G.coop;
-  $('ready').textContent=G.coop?'Play next song':"I'm ready";
+  $('hWho').textContent=t(G.coop?'teamPlay':'nextUp');
+  $('hTitle').textContent=G.coop?t('readyNext'):t('passTo',p.name);
+  $('hSub').textContent=G.coop?t('listenTogether'):'';$('hSub').hidden=!G.coop;
+  $('ready').textContent=t(G.coop?'playNext':'imReady');
 
   show('handoff');
 }
 const MAXTOK=5;
 const insertSorted=(tl,c)=>{const at=tl.findIndex(x=>x.year>c.year);tl.splice(at<0?tl.length:at,0,c)};
-function setArt(img,song){img.removeAttribute('src');img.hidden=!song.art;img.onerror=()=>{img.hidden=true};if(song.art){img.src=song.art;img.alt='Album art for '+song.title}}
+function setArt(img,song){img.removeAttribute('src');img.hidden=!song.art;img.onerror=()=>{img.hidden=true};if(song.art){img.src=song.art;img.alt=t('artAlt',song.title)}}
 let fAudio=null;
-const fOwner={onStart(){$('fPlay').textContent='Pause'},onStop(){$('fPlay').textContent='Play clip'}};
-function stopFree(){if(pOwner===fOwner)clipStop();$('fPlay').textContent='Play clip'}
+const fOwner={onStart(){$('fPlay').textContent=t('pause')},onStop(){$('fPlay').textContent=t('playClip')}};
+function stopFree(){if(pOwner===fOwner)clipStop();$('fPlay').textContent=t('playClip')}
 function playFree(){
   if(!fAudio)return;
   if(pOwner===fOwner){clipStop();return}
-  clipPlay(fAudio,fOwner).catch(()=>{$('fPlay').textContent='Play clip'});
+  clipPlay(fAudio,fOwner).catch(()=>{$('fPlay').textContent=t('playClip')});
 }
 $('fPlay').onclick=playFree;
 function fillAside(c,tlHTML){
@@ -606,9 +693,9 @@ $('buy').onclick=async()=>{
   const p=G.players[G.cur];if(p.tok<3)return;
   p.tok-=3;stopAudio();$('buy').hidden=true;
   // reset the free-card screen, then load a playable card for it
-  G.aside='free';$('fHead').textContent='Free card!';$('fHead').className='verdict free';
-  $('fNote').textContent='Traded 3 tokens. This card goes straight into your timeline.';
-  $('fTitle').textContent='Loading…';$('fArtist').textContent='';$('fYear').textContent='';$('fArt').hidden=true;
+  G.aside='free';$('fHead').textContent=t('freeCard');$('fHead').className='verdict free';
+  $('fNote').textContent=t('freeNote');
+  $('fTitle').textContent=t('loading');$('fArtist').textContent='';$('fYear').textContent='';$('fArt').hidden=true;
   $('fPlay').hidden=true;$('fTl').innerHTML='';$('fBack').disabled=true;
   show('free');
   let c;
@@ -616,7 +703,7 @@ $('buy').onclick=async()=>{
   insertSorted(p.tl,c);renderBoard('free');
   fillAside(c,p.tl.map(x=>cardHTML(x,x===c?'free':'')).join(''));
   const won=p.tl.length>=G.goal;
-  $('fBack').textContent=won?'See results':'Back to your song';$('fBack').disabled=false;
+  $('fBack').textContent=t(won?'seeResults':'backToSong');$('fBack').disabled=false;
   if(fAudio)playFree();
   G.freeWon=won;
 };
@@ -624,26 +711,26 @@ $('fBack').onclick=async()=>{
   stopFree();
   const p=G.players[G.cur];
   if(G.aside==='skip'){
-    show('turn');$('tTl').innerHTML='';$('tStatus').textContent='Loading another song…';
+    show('turn');$('tTl').innerHTML='';$('tStatus').textContent=t('loadingAnother');
     try{G.song=await G.skipNext}catch(e){$('tStatus').innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
     G.played=false;
     renderSlots(p);updateSkip();
-    $('tStatus').textContent='New song. Tap the record to play';
+    $('tStatus').textContent=t('newSong');
     return;
   }
   if(G.freeWon){G.winner=p;return endGame()}
   show('turn');renderSlots(p);updateSkip();
-  $('tStatus').textContent='Now tap the record to play your song';
+  $('tStatus').textContent=t('nowTap');
 };
 $('ready').onclick=async()=>{
   const p=G.players[G.cur];
   $('tWho').textContent=p.name;
   $('tTl').innerHTML='';
-  $('tStatus').textContent='Loading song…';
+  $('tStatus').textContent=t('loadingSong');
   show('turn');
   try{G.song=await nextPromise}catch(e){$('tStatus').innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
   G.played=false;
-  $('tStatus').textContent='Tap the record to play';
+  $('tStatus').textContent=t('tapToPlay');
   renderSlots(p);
   updateSkip();
 };
@@ -653,24 +740,24 @@ $('skip').onclick=()=>{
   stopAudio();p.tok--;
   const c=G.song;G.aside='skip';
   G.skipNext=drawPlayable();G.skipNext.catch(()=>{});
-  $('fHead').textContent='Skipped';$('fHead').className='verdict skip';
-  $('fNote').textContent='Spent 1 token. This card is discarded.';
+  $('fHead').textContent=t('skipped');$('fHead').className='verdict skip';
+  $('fNote').textContent=t('skipNote');
   fillAside(c,p.tl.map(x=>cardHTML(x)).join(''));
-  $('fBack').textContent='Play next song';$('fBack').disabled=false;
+  $('fBack').textContent=t('playNext');$('fBack').disabled=false;
   show('free');
   if(fAudio)playFree();
 };
 const discOwner={
-  onStart(){$('disc').classList.add('spin');$('tStatus').textContent='Playing…';if(!G.played){G.played=true;updateSkip()}},
-  onStop(){$('disc').classList.remove('spin');$('tStatus').textContent='Tap to replay'}};
+  onStart(){$('disc').classList.add('spin');$('tStatus').textContent=t('playing');if(!G.played){G.played=true;updateSkip()}},
+  onStop(){$('disc').classList.remove('spin');$('tStatus').textContent=t('tapReplay')}};
 function stopAudio(){if(pOwner===discOwner)clipStop();$('disc').classList.remove('spin')}
 $('disc').onclick=()=>{
   if(!G||!G.song||!G.song.preview)return;
-  if(pOwner===discOwner){clipStop();$('tStatus').textContent='Paused. Tap to replay';return}
-  clipPlay(G.song.preview,discOwner).catch(()=>{$('tStatus').textContent='Could not play. Tap again'});
+  if(pOwner===discOwner){clipStop();$('tStatus').textContent=t('pausedReplay');return}
+  clipPlay(G.song.preview,discOwner).catch(()=>{$('tStatus').textContent=t('couldNotPlay')});
 };
 const STARS=[[2,-6,10,'#fff'],[22,-8,18,'#ffd23f'],[45,-6,10,'#22d3ee'],[68,-9,20,'#fff'],[92,-7,14,'#ffd23f'],[99,45,12,'#22d3ee'],[95,104,20,'#22d3ee'],[72,106,10,'#ffd23f'],[38,105,18,'#fff'],[10,104,12,'#22d3ee'],[1,50,14,'#ffd23f']];
-function cardHTML(c,cls=''){const extra=cls==='hit'?STARS.map(([x,y,s,col],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${col};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join(''):cls==='miss'?'<span class="tag">✕ Actually here</span>':'';return `<li class="card ${cls}"><span class="year">${esc(c.year)}</span><span><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></span>${extra}</li>`}
+function cardHTML(c,cls=''){const extra=cls==='hit'?STARS.map(([x,y,s,col],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${col};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join(''):cls==='miss'?`<span class="tag">${t('actuallyHere')}</span>`:'';return `<li class="card ${cls}"><span class="year">${esc(c.year)}</span><span><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></span>${extra}</li>`}
 /* a slot exists at the ends and wherever neighbouring cards have different years */
 const isSlot=(tl,i)=>i===0||i===tl.length||tl[i-1].year!==tl[i].year;
 const slotCount=tl=>{let n=0;for(let i=0;i<=tl.length;i++)if(isSlot(tl,i))n++;return n};
@@ -678,7 +765,7 @@ function renderSlots(p){
   const tl=p.tl;let h='';
   for(let i=0;i<=tl.length;i++){
     if(!isSlot(tl,i)){h+=cardHTML(tl[i]);continue}
-    const lab=i===0?'Before '+tl[0].year:i===tl.length?'After '+tl[i-1].year:'Between '+tl[i-1].year+' and '+tl[i].year;
+    const lab=i===0?t('before',tl[0].year):i===tl.length?t('after',tl[i-1].year):t('between',tl[i-1].year,tl[i].year);
     h+=`<li><button class="slot" type="button" data-s="${i}">${lab}</button></li>`;
     if(i<tl.length)h+=cardHTML(tl[i]);
   }
@@ -702,7 +789,7 @@ function setNamed(v){
   $('nYes').setAttribute('aria-pressed',v);$('nNo').setAttribute('aria-pressed',!v);
   const capped=v&&!G.namedApplied;
   if(!G.won&&!G.lost&&G.nextCur!=null)saveGame(G.nextCur);
-  $('nNote').hidden=!capped;$('nNote').textContent=p.name+' already has '+MAXTOK+' tokens, the maximum.';
+  $('nNote').hidden=!capped;$('nNote').textContent=t('capped',p.name,MAXTOK);
   renderBoard('reveal');
 }
 $('nYes').onclick=()=>setNamed(true);$('nNo').onclick=()=>setNamed(false);
@@ -711,15 +798,15 @@ function renderJudge(){
   const free=slotCount(cur.tl)-1-G.chal.length;
   if(free<=0)G.choosing=null;
   const can=free>0?G.players.filter(q=>q!==cur&&q.tok>0):[];
-  $('jChal').innerHTML=can.length?can.map(q=>{const k=G.players.indexOf(q),done=G.chal.some(c=>c.p===q);return `<button type="button" data-c="${k}"${done?' disabled':''}>${esc(q.name)}${done?' ✓':''}</button>`}).join(''):(free<=0?'<span class="modeNote">Every other spot is already taken.</span>':'<span class="modeNote">No one else has a token.</span>');
+  $('jChal').innerHTML=can.length?can.map(q=>{const k=G.players.indexOf(q),done=G.chal.some(c=>c.p===q);return `<button type="button" data-c="${k}"${done?' disabled':''}>${esc(q.name)}${done?' ✓':''}</button>`}).join(''):(free<=0?`<span class="modeNote">${t('allTaken')}</span>`:`<span class="modeNote">${t('noTokens')}</span>`);
   const ch=G.choosing!=null?G.players[G.choosing]:null;
-  $('jPick').hidden=!ch;if(ch)$('jPick').textContent=ch.name+': tap where you think it goes';
+  $('jPick').hidden=!ch;if(ch)$('jPick').textContent=t('pickSpot',ch.name);
   const tl=cur.tl;let s='';
   for(let i=0;i<=tl.length;i++){
     if(!isSlot(tl,i)){s+=cardHTML(tl[i]);continue}
-    const lab=i===0?'Before '+tl[0].year:i===tl.length?'After '+tl[i-1].year:'Between '+tl[i-1].year+' and '+tl[i].year;
-    if(i===G.pick)s+=`<li><button class="slot mine" type="button" disabled>${esc(cur.name)}'s guess</button></li>`;
-    else if(taken.has(i))s+=`<li><button class="slot taken" type="button" disabled>${esc(taken.get(i).name)}'s challenge</button></li>`;
+    const lab=i===0?t('before',tl[0].year):i===tl.length?t('after',tl[i-1].year):t('between',tl[i-1].year,tl[i].year);
+    if(i===G.pick)s+=`<li><button class="slot mine" type="button" disabled>${esc(t('guessOf',cur.name))}</button></li>`;
+    else if(taken.has(i))s+=`<li><button class="slot taken" type="button" disabled>${esc(t('chalOf',taken.get(i).name))}</button></li>`;
     else if(ch)s+=`<li><button class="slot" type="button" data-js="${i}">${lab}</button></li>`;
     if(i<tl.length)s+=cardHTML(tl[i]);
   }
@@ -728,7 +815,7 @@ function renderJudge(){
 $('jChal').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.c;if(k!=null){G.choosing=+k;renderJudge()}});
 $('jTl').addEventListener('click',e=>{const s=e.target.dataset.js;if(s!=null&&G.choosing!=null){G.chal.push({p:G.players[G.choosing],slot:+s});G.choosing=null;renderJudge()}});
 $('doReveal').onclick=()=>resolve();
-const rOwner={onStart(){$('rPlay').textContent='Pause'},onStop(){$('rPlay').textContent='Play clip'}};
+const rOwner={onStart(){$('rPlay').textContent=t('pause')},onStop(){$('rPlay').textContent=t('playClip')}};
 $('rPlay').onclick=()=>{if(pOwner===rOwner){clipStop();return}if(G.song&&G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{})};
 
 function resolve(){
@@ -739,7 +826,7 @@ function resolve(){
   // challengers each spend a token; the first that fits (fewest cards wins ties) steals
   let thief=null;
   if(!ok){const hits=G.chal.filter(c=>fits(y)(c.slot)).sort((a,b)=>a.p.tl.length-b.p.tl.length);thief=hits[0]?.p||null}
-  for(const c of G.chal){c.p.tok--;if(c.p!==thief)notes.push(['r',`${c.p.name}'s challenge missed (−1 token)`])}
+  for(const c of G.chal){c.p.tok--;if(c.p!==thief)notes.push(['r',t('chalMissed',c.p.name)])}
   let shown;
   if(ok){tl.splice(i,0,G.song);shown=tl.map(c=>cardHTML(c,c===G.song?'hit':''))}
   else{const at=tl.findIndex(c=>c.year>y);const pos=at<0?tl.length:at;shown=tl.map(c=>cardHTML(c));shown.splice(pos,0,cardHTML(G.song,'miss'))}
@@ -747,9 +834,9 @@ function resolve(){
   else{p.streak=0;p.misses++;
     const lo=i>0?tl[i-1].year:-Infinity,hi=i<tl.length?tl[i].year:Infinity,off=y<lo?lo-y:y-hi;
     if(!G.toughest||off>G.toughest.off)G.toughest={off,title:G.song.title,year:y}}
-  if(thief){insertSorted(thief.tl,G.song);thief.steals++;notes.push(['g',`${thief.name} stole the card!`])}
+  if(thief){insertSorted(thief.tl,G.song);thief.steals++;notes.push(['g',t('stole',thief.name)])}
   $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
-  $('rVerdict').textContent=ok?'Correct!':'Not quite';
+  $('rVerdict').textContent=t(ok?'correct':'notQuite');
   $('rVerdict').className='verdict '+(ok?'ok':'bad');
   $('rYear').textContent=y;setArt($('rArt'),G.song);
   $('rTitle').textContent=G.song.title;$('rArtist').textContent=G.song.artist;
@@ -759,18 +846,18 @@ function resolve(){
   if(G.coop&&!ok)G.lives--;
   const lost=G.coop&&G.lives<=0;
   $('rLife').hidden=!(G.coop&&!ok);
-  $('rLife').textContent=lost?'Last life lost!':'−1 life · '+G.lives+' left';
-  $('next').textContent=won||lost?'See results':G.coop?'Next song':'Next player';
+  $('rLife').textContent=lost?t('lastLife'):t('lifeLeft',G.lives);
+  $('next').textContent=t(won||lost?'seeResults':G.coop?'nextSong':'nextPlayer');
   G.won=won;G.lost=lost;
   G.nextCur=G.coop?0:(G.cur+1)%G.players.length;
   if(won||lost)clearSave();else saveGame(G.nextCur);
   nextPromise=drawPlayable();nextPromise.catch(()=>{});
   G.namedApplied=false;
-  $('rName').hidden=!G.tokens;$('nName').textContent=p.name;
+  $('rName').hidden=!G.tokens;$('nQ').textContent=t('namedQ',p.name);
   show('reveal');
   if(G.tokens)setNamed(false);
   celebrate(ok);
-  $('rPlay').hidden=!G.song.preview;$('rPlay').textContent='Play clip';
+  $('rPlay').hidden=!G.song.preview;$('rPlay').textContent=t('playClip');
   if(G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{});
 }
 function celebrate(ok){
@@ -809,7 +896,7 @@ const TROPHY=`<div class="trophy" aria-hidden="true"><svg viewBox="0 0 64 64"><d
 const ART_BG=[['#ff2d87','#8a3ffc'],['#22d3ee','#2563eb'],['#ffd23f','#ff7a1a'],['#8a3ffc','#22d3ee'],['#ff7a1a','#e11d48']];
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
-function leaders(key){const m=Math.max(...G.players.map(p=>p[key]||0));if(m<=0)return null;const who=G.players.filter(p=>p[key]===m);return {m,names:who.length<=2?who.map(p=>p.name).join(' & '):who.length+' players'}}
+function leaders(key){const m=Math.max(...G.players.map(p=>p[key]||0));if(m<=0)return null;const who=G.players.filter(p=>p[key]===m);return {m,names:who.length<=2?who.map(p=>p.name).join(' & '):t('nPlayers',who.length)}}
 function statBox(label,val){return `<div>${esc(label)}<b>${esc(val)}</b></div>`}
 function miniTimeline(tl){
   $('wTl').classList.toggle('many',tl.length>12);
@@ -818,7 +905,7 @@ function miniTimeline(tl){
   tl.forEach((c,i)=>{if(c.art)return;findPreview(c).then(()=>{const el=document.querySelector(`#wTl .art[data-i="${i}"]`);if(el&&c.art&&curScreen==='win')el.innerHTML=`<img src="${esc(c.art)}" alt="">`}).catch(()=>{})});
   $('wTl').querySelectorAll('img').forEach(im=>im.onerror=()=>{im.parentNode.textContent='♪'});
 }
-const mOwner={onStart(){$('wMusic').textContent='Stop music'},onStop(){clearInterval(mOwner.fade);player.volume=1;$('wMusic').textContent='Play music'}};
+const mOwner={onStart(){$('wMusic').textContent=t('stopMusic')},onStop(){clearInterval(mOwner.fade);player.volume=1;$('wMusic').textContent=t('playMusic')}};
 async function endMusic(s){
   const b=$('wMusic');b.hidden=true;
   try{
@@ -837,24 +924,24 @@ function endGame(kind='win'){
   let stats=[];
   if(coop){
     const n=team.tl.length;
-    $('wTitle').textContent=lost?'So close!':'You beat the deck!';
-    $('wSub').textContent=lost?`${n} of ${G.goal} cards before the lives ran out`:`${G.goal} cards placed with ${plural(G.lives,'life').replace('lifes','lives')} to spare`;
-    $('wScores').innerHTML=`<li class="${lost?'lost':'first'}"><span class="pl">${lost?'✕':'★'}</span><span class="nm">Team</span><span class="sc">${n} / ${G.goal}<small class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></small></span></li>`;
-    stats.push(statBox('Best streak',team.best?plural(team.best,'card')+' in a row':'None this time'));
-    stats.push(statBox('Toughest miss',G.toughest?`${G.toughest.title} (${G.toughest.year})`:'No misses!'));
-    $('wTlh').textContent="Your team's timeline";
+    $('wTitle').textContent=t(lost?'soClose':'beatDeck');
+    $('wSub').textContent=lost?t('lostSub',n,G.goal):t('wonSub',G.goal,G.lives);
+    $('wScores').innerHTML=`<li class="${lost?'lost':'first'}"><span class="pl">${lost?'✕':'★'}</span><span class="nm">${esc(t('team'))}</span><span class="sc">${n} / ${G.goal}<small class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></small></span></li>`;
+    stats.push(statBox(t('bestStreak'),team.best?t('inARow',team.best):t('noneYet')));
+    stats.push(statBox(t('toughest'),G.toughest?`${G.toughest.title} (${G.toughest.year})`:t('noMisses')));
+    $('wTlh').textContent=t('teamTl');
     miniTimeline(team.tl);
   }else{
     const w=G.winner;
     const rest=G.players.filter(p=>p!==w).sort((a,b)=>b.tl.length-a.tl.length||(b.tok||0)-(a.tok||0));
-    $('wTitle').textContent=w.name+' wins!';
-    $('wSub').textContent=G.tokens?`${plural(w.tl.length,'card')} with ${plural(w.tok,'token')} left`:`First to ${G.goal} cards`;
-    $('wScores').innerHTML=[w,...rest].map((p,k)=>`<li${k?'':' class="first"'}><span class="pl">${ordinal(k+1)}</span><span class="nm">${esc(p.name)}</span><span class="sc">${p.tl.length} / ${G.goal}${G.tokens?`<small>${plural(p.tok,'token')}</small>`:''}</span></li>`).join('');
-    const st=leaders('best');if(st)stats.push(statBox('Best streak',`${st.names} · ${st.m} in a row`));
+    $('wTitle').textContent=t('wins',w.name);
+    $('wSub').textContent=G.tokens?t('winSubTok',w.tl.length,w.tok):t('winSubNoTok',G.goal);
+    $('wScores').innerHTML=[w,...rest].map((p,k)=>`<li${k?'':' class="first"'}><span class="pl">${t('ordinal',k+1)}</span><span class="nm">${esc(p.name)}</span><span class="sc">${p.tl.length} / ${G.goal}${G.tokens?`<small>${t('tokens',p.tok)}</small>`:''}</span></li>`).join('');
+    const st=leaders('best');if(st)stats.push(statBox(t('bestStreak'),t('streakOf',st.names,st.m)));
     const sl=leaders('steals'),nm=leaders('named');
-    if(sl)stats.push(statBox('Most steals',`${sl.names} · ${sl.m}`));
-    else if(nm)stats.push(statBox('Most songs named',`${nm.names} · ${nm.m}`));
-    $('wTlh').textContent=w.name+"'s timeline";
+    if(sl)stats.push(statBox(t('mostSteals'),t('countOf',sl.names,sl.m)));
+    else if(nm)stats.push(statBox(t('mostNamed'),t('countOf',nm.names,nm.m)));
+    $('wTlh').textContent=t('tlOf',w.name);
     miniTimeline(w.tl);
   }
   $('wStats').innerHTML=stats.join('');
@@ -863,7 +950,7 @@ function endGame(kind='win'){
   endMusic(lost?END_SONGS.lose:END_SONGS.win);
 }
 $('again').onclick=()=>{show('setup');showResume()};
-showResume();
+applyLang();setDeck(deckSel);setMode(mode);renderPlayers();showResume();
 }
 </script>
 </body>
