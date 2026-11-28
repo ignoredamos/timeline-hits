@@ -180,7 +180,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <section id="handoff" class="screen">
   <span class="who" id="hWho"></span>
   <h2 id="hTitle"></h2>
-  <p class="sub" id="hSub">Others: no peeking at the screen.</p>
+  <p class="sub" id="hSub" hidden></p>
   <button class="primary" id="ready" type="button">I'm ready</button>
 </section>
 
@@ -379,8 +379,8 @@ function scoresHTML(){return G.players.map(p=>`<li><span>${esc(p.name)}</span><b
 function handoff(){
   const p=G.players[G.cur];
   $('hWho').textContent=G.coop?'Team play':'Next up';
-  $('hTitle').textContent=G.coop?'Ready for the next song?':'Pass the phone to '+p.name;
-  $('hSub').textContent=G.coop?'Listen together and agree where it goes.':'Others: no peeking at the screen.';
+  $('hTitle').textContent=G.coop?'Ready for the next song?':'Pass to '+p.name;
+  $('hSub').textContent=G.coop?'Listen together and agree where it goes.':'';$('hSub').hidden=!G.coop;
   $('ready').textContent=G.coop?'Play next song':"I'm ready";
 
   show('handoff');
