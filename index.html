@@ -204,7 +204,15 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .mini .t{font-size:12px;color:var(--mute);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini li>div:last-child{min-width:0}
 .wFoot{margin-top:22px;display:flex;flex-direction:column;gap:10px}
-.wMusic{min-height:44px;font-size:15px}
+.icoBtn{display:block;background:none;border:0;padding:0;margin:0 auto;min-height:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.icoBtn:focus-visible{outline:2px solid var(--cyan);outline-offset:6px}
+.icoBtn:empty{display:none}
+.icoBtn.tap .trophy,.icoBtn.tap .broken{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+.broken{position:relative;width:96px;height:96px;margin:4px auto 10px;animation:sway 3.2s ease-in-out infinite}
+.broken svg{width:100%;height:100%;filter:drop-shadow(0 0 14px rgba(255,77,109,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.broken,.icoBtn.tap .trophy,.icoBtn.tap .broken{animation:none}}
 @media(prefers-reduced-motion:reduce){.trophy,.podium li.first{animation:none}.podium li.first{box-shadow:0 0 0 1px var(--ok),0 0 22px 6px rgba(46,229,157,.55)}.trophy .star{animation:none;opacity:.9}}
 @media (min-width:900px) and (min-height:600px){
   #win{max-width:1180px}
@@ -368,14 +376,13 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 
 <section id="win" class="screen">
   <div class="wMain">
-    <div id="wTrophy"></div>
+    <button class="icoBtn" id="wTrophy" type="button"></button>
     <div class="wh"><h1 id="wTitle"></h1><p class="sub" id="wSub"></p></div>
     <ul class="podium" id="wScores"></ul>
     <div class="stats" id="wStats"></div>
   </div>
   <div class="wTl"><h2 class="tlh" id="wTlh"></h2><ul class="mini" id="wTl"></ul></div>
   <div class="wFoot">
-    <button class="ghost wMusic" id="wMusic" type="button" hidden>Stop music</button>
     <button class="primary" id="again" type="button" data-t="again">Play again</button>
   </div>
 </section>
@@ -894,6 +901,13 @@ $('next').onclick=()=>{
 const END_SONGS={win:{id:6781080744,title:'We Are The Champions',artist:'Queen',at:1,end:22},lose:{id:6781075002,title:'Another One Bites The Dust',artist:'Queen',at:0,end:14}};
 const TROPHY_STARS=[[-30,10,12,'#fff'],[-12,-14,18,'#ffd23f'],[50,-22,10,'#22d3ee'],[112,-8,20,'#fff'],[130,40,12,'#ffd23f'],[118,92,16,'#22d3ee'],[-20,84,16,'#ffd23f'],[-38,48,10,'#22d3ee'],[90,118,10,'#fff'],[8,116,12,'#fff']];
 const TROPHY=`<div class="trophy" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z" fill="url(#tg)"/><path d="M18 12H8c0 9 5 14 11 15M46 12h10c0 9-5 14-11 15" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><rect x="28" y="37" width="8" height="10" fill="#f59e0b"/><rect x="18" y="47" width="28" height="8" rx="3" fill="url(#tg)"/><path d="M26 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" transform="translate(6 0) scale(.85)" fill="#fff" opacity=".85"/></svg>${TROPHY_STARS.map(([x,y,s,c],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${c};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join('')}</div>`;
+const BROKEN=`<div class="broken"><svg viewBox="0 0 64 64"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d87"/><stop offset="1" stop-color="#8a3ffc"/></linearGradient>
+<mask id="chip"><rect width="64" height="64" fill="#fff"/><path d="M42 3 L62 10 L60 26 L50 20 L47 12 Z" fill="#000"/><path d="M47 12 L41 22 L38 27 L33 31 L30 37 L26 42 L22 51 L19 61" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs>
+<g mask="url(#chip)"><circle cx="32" cy="32" r="29" fill="#120a1f" stroke="#ff4d6d" stroke-width="2"/>
+<g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="16"/></g>
+<path d="M13 22 A21 21 0 0 1 24 12" stroke="rgba(255,255,255,.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="10" fill="url(#bl)"/><circle cx="32" cy="32" r="1.8" fill="#120a1f"/></g>
+<path d="M54 15 L58 19 L56 23 Z" fill="#120a1f" stroke="#ff4d6d" stroke-width="1.2" stroke-linejoin="round"/></svg></div>`;
 const ART_BG=[['#ff2d87','#8a3ffc'],['#22d3ee','#2563eb'],['#ffd23f','#ff7a1a'],['#8a3ffc','#22d3ee'],['#ff7a1a','#e11d48']];
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
@@ -906,22 +920,24 @@ function miniTimeline(tl){
   tl.forEach((c,i)=>{if(c.art)return;findPreview(c).then(()=>{const el=document.querySelector(`#wTl .art[data-i="${i}"]`);if(el&&c.art&&curScreen==='win')el.innerHTML=`<img src="${esc(c.art)}" alt="">`}).catch(()=>{})});
   $('wTl').querySelectorAll('img').forEach(im=>im.onerror=()=>{im.parentNode.textContent='♪'});
 }
-const mOwner={onStart(){$('wMusic').textContent=t('stopMusic')},onStop(){clearInterval(mOwner.fade);player.volume=1;$('wMusic').textContent=t('playMusic')}};
+const mOwner={onStart(){$('wTrophy').setAttribute('aria-label',t('stopMusic'))},onStop(){clearInterval(mOwner.fade);player.volume=1;$('wTrophy').setAttribute('aria-label',t('playMusic'))}};
 async function endMusic(s){
-  const b=$('wMusic');b.hidden=true;
+  endMusic.s=s;
   try{
     const url=await findPreview(s);if(curScreen!=='win')return;
-    b.hidden=false;b.onclick=()=>{if(pOwner===mOwner)clipStop();else endMusic(s)};
     await clipPlay(url,mOwner,s.at,s.end-s.at+.2);
     clearInterval(mOwner.fade);
     mOwner.fade=setInterval(()=>{const left=s.end-player.currentTime;if(pOwner===mOwner&&left<2.5)player.volume=Math.max(0,Math.min(1,left/2.5))},100);
-  }catch(e){b.hidden=true}
+  }catch(e){}
 }
+/* easter egg: tap the trophy (or broken record) to stop or restart the music */
+$('wTrophy').onclick=()=>{const b=$('wTrophy');b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');
+  if(pOwner===mOwner)clipStop();else if(endMusic.s)endMusic(endMusic.s)};
 function endGame(kind='win'){
   clearSave();
   const coop=kind!=='win',lost=kind==='coopLose';
   const team=G.players[0],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('wTrophy').innerHTML=lost?'':TROPHY;
+  $('wTrophy').innerHTML=lost?BROKEN:TROPHY;$('wTrophy').classList.remove('tap');$('wTrophy').setAttribute('aria-label',t('stopMusic'));
   let stats=[];
   if(coop){
     const n=team.tl.length;
