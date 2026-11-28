@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timeline Hits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: party game, loud and neon
+   IDEA: a club light show over a stack of bright music cards
+   PICTURE: a glowing vinyl that is the play button
+   COLOUR and TYPE: near-black night, hot pink, violet, cyan, sunny yellow; Archivo Black
+   LAYOUT: one column for a phone passed around a table, scoreboard pinned on top */
+:root{color-scheme:dark;--bg:#0b0618;--bg2:#1a0b33;--ink:#fff;--mute:#b9a8d9;--pink:#ff2d87;--violet:#8a3ffc;--cyan:#22d3ee;--yellow:#ffd23f;--orange:#ff7a1a;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.06);--ok:#2ee59d;--bad:#ff4d6d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 10% 0%,rgba(255,45,135,.35),transparent 60%),radial-gradient(90% 60% at 100% 30%,rgba(138,63,252,.35),transparent 60%),radial-gradient(80% 50% at 50% 110%,rgba(34,211,238,.25),transparent 60%),var(--bg);background-attachment:fixed}
+main{max-width:560px;margin:0 auto;padding:0 16px 60px}
+#setup{padding-top:24px}
+h1,h2,.year{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:44px;text-wrap:balance;background:linear-gradient(90deg,var(--pink),var(--yellow) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:30px;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 20px}
+.screen{display:none}.screen.on{display:block}
+button{font:600 16px Archivo,sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;padding:0 18px;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.primary{background:linear-gradient(90deg,var(--pink),var(--violet));width:100%;font-size:18px;min-height:56px;box-shadow:0 8px 28px rgba(255,45,135,.4)}
+.ghost{background:transparent;border:2px solid var(--line)}
+input{font:16px Archivo,sans-serif;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;width:100%}
+input::placeholder{color:var(--mute)}
+label{font-weight:600;display:block;margin:18px 0 6px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row input{flex:1}
+.row .x{width:48px;padding:0;flex:none}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 24px}
+.board{position:sticky;top:0;z-index:5;display:none;gap:6px;padding:8px 16px;margin:0 -16px 14px;background:rgba(11,6,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.board.on{display:grid}
+.chip{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:5px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:13px;font-weight:600;line-height:1.25;min-height:46px}
+.chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .sc{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px}
+.chip b{font-family:"Archivo Black",sans-serif;font-weight:400;font-variant-numeric:tabular-nums;color:var(--yellow)}
+.chip.cur{border-color:var(--pink);background:rgba(255,45,135,.18);box-shadow:0 0 16px rgba(255,45,135,.45)}
+.disc{width:min(70vw,260px);aspect-ratio:1;margin:24px auto;display:block;border-radius:50%;padding:0;background:conic-gradient(from 0deg,var(--pink),var(--violet),var(--cyan),var(--yellow),var(--pink));position:relative;box-shadow:0 0 40px rgba(255,45,135,.45),0 0 80px rgba(34,211,238,.25)}
+.disc::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,#fff 0 2.5%,var(--bg) 3% 17%,var(--pink) 17.5% 28%,#08040f 28.5%),#08040f}
+.disc::after{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.06) 3px 4px);mask:radial-gradient(circle,transparent 29%,#000 29.5%)}
+.disc.spin{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.disc.spin{animation:none}}
+.status{text-align:center;color:var(--mute);min-height:24px}
+.who{display:inline-block;background:var(--yellow);color:#1a0b33;border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.card{border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:center;color:#fff;border:2px solid transparent}
+.tl li.card:nth-of-type(4n+1){background:linear-gradient(135deg,#ff2d87,#c2185b)}
+.tl li.card:nth-of-type(4n+2){background:linear-gradient(135deg,#8a3ffc,#5b21b6)}
+.tl li.card:nth-of-type(4n+3){background:linear-gradient(135deg,#0ea5c6,#2563eb)}
+.tl li.card:nth-of-type(4n){background:linear-gradient(135deg,#ff7a1a,#e11d48)}
+.card .year{font-size:28px;flex:none;width:76px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.card .t{font-weight:600;line-height:1.25}.card .a{color:rgba(255,255,255,.8);font-size:14px}
+.card.new{border-color:var(--ok);box-shadow:0 0 0 3px rgba(46,229,157,.35)}
+.card.wrong{border-color:#fff;border-style:dashed;opacity:.75}
+.slot{display:block;width:100%;min-height:44px;margin:6px 0;background:transparent;border:2px dashed var(--line);color:var(--mute);font-size:14px}
+.slot:hover,.slot:focus-visible{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08)}
+.gap{height:10px}
+.verdict{font-family:"Archivo Black",sans-serif;font-size:38px;margin:4px 0}
+.verdict.skip{color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.45)}
+.verdict.free{color:var(--yellow);text-shadow:0 0 18px rgba(255,210,63,.45)}
+.card.free{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.35)}
+.fctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.fctl button{min-height:44px}
+.verdict.ok{color:var(--ok);text-shadow:0 0 18px rgba(46,229,157,.5)}.verdict.bad{color:var(--bad);text-shadow:0 0 18px rgba(255,77,109,.5)}
+.reveal{background:linear-gradient(135deg,rgba(255,45,135,.22),rgba(138,63,252,.22));border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.reveal .art{display:block;width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;margin:0 auto 14px;border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.12);background:var(--card)}
+.reveal .art[hidden]{display:none}
+.reveal .year{font-size:56px;color:var(--yellow)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.links a{color:var(--cyan);font-weight:600}
+.scores{list-style:none;padding:0;margin:16px 0}
+.scores li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.scores b{font-variant-numeric:tabular-nums;color:var(--yellow)}
+.small{font-size:13px;color:var(--mute);margin-top:24px}
+.err{color:var(--bad);font-weight:600}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:0}
+.flash.ok{background:radial-gradient(circle at 50% 30%,rgba(46,229,157,.45),transparent 70%);animation:flash .9s ease-out}
+.flash.bad{background:rgba(255,20,50,.38);box-shadow:inset 0 0 120px 40px rgba(255,0,40,.85);animation:hit .7s steps(1,end) forwards,flash 1.1s .35s ease-out forwards}
+@keyframes hit{0%{opacity:1}12%{opacity:.15}24%{opacity:1}36%{opacity:.2}48%{opacity:.9}100%{opacity:.9}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(6px)}30%,50%,70%{transform:translateX(-12px)}40%,60%{transform:translateX(12px)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.reveal.bad{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad),0 0 30px rgba(255,77,109,.45)}
+.reveal.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok),0 0 30px rgba(46,229,157,.4)}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:5px;border-radius:16px;background:var(--card);border:2px solid var(--line);margin:4px 0 6px}
+.mode.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mode button{min-height:44px;background:transparent;color:var(--mute)}
+.mode button[aria-pressed=true]{background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff}
+.modeNote{font-size:14px;color:var(--mute);margin:0 0 8px}
+.lives{color:var(--pink);letter-spacing:2px;font-size:18px;text-shadow:0 0 10px rgba(255,45,135,.6)}
+.lives i{font-style:normal;color:rgba(255,255,255,.18);text-shadow:none}
+.chip.team{border-color:var(--cyan);background:rgba(34,211,238,.12)}
+.lifelost{display:block;margin-top:6px;font-weight:600;color:var(--bad)}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;margin:4px 0 14px;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;min-height:0;accent-color:var(--pink);flex:none}
+.check small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tok{display:inline-flex;gap:3px}
+.tok i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.panel .q{font-weight:600;margin:0 0 10px}
+.chal{display:flex;flex-wrap:wrap;gap:8px}
+.chal button{background:rgba(255,45,135,.16);border:2px solid var(--pink)}
+.chal button[disabled]{opacity:.4}
+.slot.taken,.slot.mine{border-style:solid;color:var(--ink);opacity:.75;cursor:default}
+.slot.mine{border-color:var(--yellow)}.slot.taken{border-color:var(--pink)}
+.notes{list-style:none;padding:0;margin:0 0 8px;font-weight:600}
+.notes li{padding:3px 0}.notes .g{color:var(--ok)}.notes .r{color:var(--bad)}.notes .y{color:var(--yellow)}
+.side{display:flex;gap:8px;justify-content:center;margin:4px 0 0}
+.side button{flex:1 1 0;max-width:220px;padding:0 10px;line-height:1.2}
+.side button{min-height:52px;font-size:15px}
+.side small{font-weight:400;color:var(--mute);font-size:12px}
+@media(prefers-reduced-motion:reduce){.shake,.pop{animation:none}.flash.bad{animation:flash 1s ease-out forwards}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas><div class="flash" id="flash"></div>
+<main>
+<div class="board" id="board" aria-label="Scores"></div>
+
+<section id="setup" class="screen on">
+  <h1>Timeline Hits</h1>
+  <p class="sub">Hear a clip, place it in your timeline. Pass the phone around.</p>
+  <label>Deck</label>
+  <div class="mode three" role="group" aria-label="Song deck">
+    <button type="button" data-deck="intl" aria-pressed="true">International</button>
+    <button type="button" data-deck="kr" aria-pressed="false">Korean</button>
+    <button type="button" data-deck="both" aria-pressed="false">Both</button>
+  </div>
+  <p class="modeNote" id="deckNote"></p>
+  <label>Mode</label>
+  <div class="mode" role="group" aria-label="Game mode">
+    <button type="button" id="mComp" aria-pressed="true">Competitive</button>
+    <button type="button" id="mCoop" aria-pressed="false">Co-op</button>
+  </div>
+  <p class="modeNote" id="modeNote">Everyone builds their own timeline. First to the target wins.</p>
+  <div id="pWrap">
+  <label>Players</label>
+  <div id="players"></div>
+  <button class="ghost" id="addP" type="button">+ Add player</button>
+  <label class="check" for="useTok"><input type="checkbox" id="useTok" checked><span>Use tokens<small>Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.</small></span></label>
+  </div>
+  <div class="opts">
+    <div><label for="goal">Cards to win</label><input id="goal" type="number" min="3" max="20" value="10" inputmode="numeric"></div>
+    <div><label for="clip">Clip seconds</label><input id="clip" type="number" min="5" max="30" value="20" inputmode="numeric"></div>
+  </div>
+  <button class="primary" id="start" type="button">Start game</button>
+  <p class="err" id="setupErr"></p>
+  <p class="small">Clips are 30-second previews from Apple's iTunes Search. Each card links to the full song on Spotify after it's revealed.</p>
+</section>
+
+<section id="handoff" class="screen">
+  <span class="who" id="hWho"></span>
+  <h2 id="hTitle"></h2>
+  <p class="sub" id="hSub">Others: no peeking at the screen.</p>
+  <button class="primary" id="ready" type="button">I'm ready</button>
+</section>
+
+<section id="turn" class="screen">
+  <span class="who" id="tWho"></span>
+  <h2>When was this released?</h2>
+  <button class="disc" id="disc" type="button" aria-label="Play clip"></button>
+  <p class="status" id="tStatus">Tap the record to play</p>
+  <div class="side"><button class="ghost" id="skip" type="button" hidden>Skip song<br><small>1 token</small></button><button class="ghost" id="buy" type="button" hidden>Free card<br><small>3 tokens</small></button></div>
+  <p class="sub" style="margin-bottom:0">Tap where it goes in your timeline (oldest at top).</p>
+  <ul class="tl" id="tTl"></ul>
+</section>
+
+<section id="judge" class="screen">
+  <span class="who" id="jWho"></span>
+  <h2>Before the reveal</h2>
+  <div class="panel">
+    <p class="q">Anyone shout “HITSTER”?</p>
+    <p class="modeNote">Spend 1 token and pick where you think it really goes. Right spot steals the card.</p>
+    <div class="chal" id="jChal"></div>
+    <p class="status" id="jPick" hidden></p>
+    <ul class="tl" id="jTl"></ul>
+  </div>
+  <button class="primary" id="doReveal" type="button">Reveal</button>
+</section>
+
+<section id="free" class="screen">
+  <p class="verdict free" id="fHead">Free card!</p>
+  <p class="modeNote" id="fNote">Traded 3 tokens. This card goes straight into your timeline.</p>
+  <div class="reveal">
+    <img class="art" id="fArt" alt="" hidden>
+    <div class="year" id="fYear"></div>
+    <div style="font-weight:600;font-size:20px" id="fTitle">Loading…</div>
+    <div class="a" id="fArtist"></div>
+    <div class="fctl"><button class="ghost" id="fPlay" type="button" hidden>Play clip</button><a id="fSpot" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a></div>
+  </div>
+  <ul class="tl" id="fTl"></ul>
+  <div class="gap"></div>
+  <button class="primary" id="fBack" type="button" disabled>Back to your song</button>
+</section>
+
+<section id="reveal" class="screen">
+  <p class="verdict" id="rVerdict"></p>
+  <p class="lifelost" id="rLife" hidden></p>
+  <ul class="notes" id="rNotes"></ul>
+  <div class="reveal">
+    <img class="art" id="rArt" alt="" hidden>
+    <div class="year" id="rYear"></div>
+    <div style="font-weight:600;font-size:20px" id="rTitle"></div>
+    <div class="a" id="rArtist"></div>
+    <div class="links"><a id="rSpot" href="#" target="_blank" rel="noopener">Open in Spotify ↗</a></div>
+  </div>
+  <div class="panel" id="rName" hidden>
+    <p class="q">Did <span id="nName"></span> call the title and artist before the reveal?</p>
+    <div class="mode" role="group" aria-label="Named the song correctly">
+      <button type="button" id="nYes" aria-pressed="false">Yes, +1 token</button>
+      <button type="button" id="nNo" aria-pressed="true">No</button>
+    </div>
+    <p class="modeNote" id="nNote" style="margin:8px 0 0" hidden></p>
+  </div>
+  <ul class="tl" id="rTl"></ul>
+  <div class="gap"></div>
+  <button class="primary" id="next" type="button">Next player</button>
+</section>
+
+<section id="win" class="screen">
+  <h1 id="wTitle"></h1>
+  <ul class="scores" id="wScores"></ul>
+  <button class="primary" id="again" type="button">Play again</button>
+</section>
+
+</main>
+<script>
+{
+const SONGS=[["Upside Down", "Diana Ross", 1980], ["The Rhythm of the Night", "Corona", 1993], ["Dancing On The Ceiling", "Lionel Richie", 1986], ["Walk Of Life", "Dire Straits", 1985], ["'74-'75", "The Connells", 1993], ["Guajira Guantanamera", "Joseito Fernández", 1941], ["Fly Away", "Lenny Kravitz", 1998], ["I Love It", "Icona Pop, Charli xcx", 2012], ["Rigoletto: \"La Donna E' Mobile\"", "Enrico Caruso", 1904], ["Auld Lang Syne", "Frank C. Stanley", 1907], ["Flashdance...What a Feeling", "Irene Cara", 1983], ["Big Yellow Taxi", "Joni Mitchell", 1970], ["(We're Gonna) Rock Around The Clock", "Bill Haley & His Comets", 1954], ["Life Is A Rollercoaster", "Ronan Keating", 2000], ["Dilemma", "Nelly, Kelly Rowland", 2002], ["Break My Heart", "Dua Lipa", 2020], ["How You Remind Me", "Nickelback", 2001], ["Over My Shoulder", "Mike + The Mechanics", 1995], ["Summertime Blues", "Eddie Cochran", 1958], ["Ring of Fire", "Johnny Cash", 1963], ["Purple Rain", "Prince", 1984], ["Fireflies", "Owl City", 2009], ["Happy", "Pharrell Williams", 2013], ["Raise Your Glass", "P!nk", 2010], ["I'm a Believer", "The Monkees", 1966], ["A Little Respect", "Erasure", 1988], ["Family Affair", "Mary J. Blige", 2001], ["Circles", "Post Malone", 2019], ["Dreams", "The Cranberries", 1992], ["Dear Jessie", "Madonna", 1989], ["Signed, Sealed, Delivered (I'm Yours)", "Stevie Wonder", 1970], ["Sweet Home Alabama", "Lynyrd Skynyrd", 1974], ["Ghetto Supastar (That is What You Are)", "Pras, Ol' Dirty Bastard, Mýa", 1998], ["Call on Me", "Eric Prydz", 2004], ["Don't Leave Me This Way", "Thelma Houston", 1976], ["Johnny B. Goode", "Chuck Berry", 1958], ["She Drives Me Crazy", "Fine Young Cannibals", 1988], ["Put Your Records On", "Corinne Bailey Rae", 2006], ["Hey Ya!", "Outkast", 2003], ["Shallow", "Lady Gaga, Bradley Cooper", 2018], ["There She Goes", "The La's", 1988], ["I Heard It Through The Grapevine", "Marvin Gaye", 1968], ["Habits (Stay High)", "Tove Lo", 2013], ["Oh, Pretty Woman", "Roy Orbison", 1964], ["Ready or Not", "Fugees", 1996], ["Escape", "Enrique Iglesias", 2001], ["Oops!...I Did It Again", "Britney Spears", 2000], ["Teenage Dirtbag", "Wheatus", 2000], ["One More Time", "Daft Punk", 2000], ["Jump Around", "House Of Pain", 1992], ["I Can See Clearly Now", "Johnny Nash", 1972], ["See You Later, Alligator", "Bill Haley & His Comets", 1956], ["Never Ending Story", "Limahl", 1984], ["Can't Hold Us", "Macklemore & Ryan Lewis, Ray Dalton", 2011], ["Torn", "Natalie Imbruglia", 1997], ["You Can Call Me Al", "Paul Simon", 1986], ["The Sign", "Ace of Base", 1993], ["Iris", "The Goo Goo Dolls", 1998], ["The Hustle", "Van McCoy", 1975], ["I've Got a Woman", "Ray Charles", 1954], ["More Than a Feeling", "Boston", 1976], ["Wonderwall", "Oasis", 1995], ["Crazy In Love", "Beyoncé, JAŸ-Z", 2003], ["No Diggity", "Blackstreet, Dr. Dre, Queen Pen", 1996], ["Everyday", "Buddy Holly, The Crickets", 1957], ["You Make Me Feel Like Dancing", "Leo Sayer", 1976], ["All of Me", "John Legend", 2013], ["Love Really Hurts Without You", "Billy Ocean", 1976], ["Somewhere Only We Know", "Keane", 2004], ["Right Here Waiting", "Richard Marx", 1989], ["San Francisco (Be Sure to Wear Flowers in Your Hair)", "Scott McKenzie", 1967], ["Rescue Me", "Fontella Bass", 1965], ["Sweet Dreams (Are Made of This)", "Eurythmics", 1983], ["Together Again", "Janet Jackson", 1997], ["Royals", "Lorde", 2012], ["Save Tonight", "Eagle-Eye Cherry", 1997], ["Everything Is Everything", "Ms. Lauryn Hill", 1998], ["FourFiveSeconds", "Rihanna, Kanye West, Paul McCartney", 2015], ["Let Me Entertain You", "Robbie Williams", 1997], ["Ca plane pour moi", "Plastic Bertrand", 1977], ["The Twist", "Chubby Checker", 1960], ["Your Love", "The Outfield", 1985], ["Where Is The Love?", "Black Eyed Peas", 2003], ["Levels", "Avicii", 2011], ["Informer", "Snow", 1992], ["Bette Davis Eyes", "Kim Carnes", 1981], ["Heaven", "Bryan Adams", 1983], ["Adore You", "Harry Styles", 2019], ["The Look", "Roxette", 1988], ["Learn to Fly", "Foo Fighters", 1999], ["Brother Louie", "Modern Talking", 1986], ["The Letter", "The Box Tops", 1967], ["Old Town Road", "Lil Nas X", 2018], ["Waterfalls", "TLC", 1994], ["How to Save a Life", "The Fray", 2005], ["Lady (Hear Me Tonight)", "Modjo", 2000], ["Forever Young", "Alphaville", 1984], ["Ain't That A Shame", "Fats Domino", 1955], ["Volare (Nel Blu di Pinto di Blu)", "Gipsy Kings", 1989], ["The Way I Are", "Timbaland, Keri Hilson, D.O.E.", 2007], ["She's so High", "Tal Bachman", 1999], ["Set Fire to the Rain", "Adele", 2011], ["Dancing In the Dark", "Bruce Springsteen", 1984], ["World Hold on (Children of the Sky)", "Bob Sinclar, Steve Edwards", 2006], ["Thunder", "Imagine Dragons", 2017], ["Rehab", "Amy Winehouse", 2006], ["Bleeding Love", "Leona Lewis", 2007], ["Chandelier", "Sia", 2014], ["Karma Chameleon", "Culture Club", 1983], ["We Didn't Start the Fire", "Billy Joel", 1989], ["How Bizarre", "OMC", 1995], ["Say You Won't Let Go", "James Arthur", 2016], ["Only Time", "Enya", 2000], ["I Got You Babe", "Sonny & Cher", 1965], ["Knock on Wood", "Eddie Floyd", 1966], ["Africa", "TOTO", 1982], ["If You Leave Me Now", "Chicago", 1976], ["The Locomotion", "Little Eva", 1962], ["Gimme! Gimme! Gimme! (A Man After Midnight)", "ABBA", 1979], ["It's a Heartache", "Bonnie Tyler", 1977], ["Easy", "Commodores", 1977], ["Sing For The Moment", "Eminem", 2002], ["Budapest", "George Ezra", 2013], ["Don't Stop Believin'", "Journey", 1981], ["Toosie Slide", "Drake", 2020], ["Dancing in the Moonlight", "Toploader", 2000], ["Smalltown Boy", "Bronski Beat", 1984], ["Still D.R.E.", "Dr. Dre, Snoop Dogg", 1999], ["Somebody That I Used To Know", "Gotye, Kimbra", 2011], ["We Are Family", "Sister Sledge", 1979], ["Regulate", "Warren G, Nate Dogg", 1994], ["Changes", "2Pac, Talent", 1998], ["The Lazy Song", "Bruno Mars", 2010], ["Murder On The Dancefloor", "Sophie Ellis-Bextor", 2001], ["Piece of My Heart", "Erma Franklin", 1967], ["Friday I'm In Love", "The Cure", 1992], ["Follow Me", "Uncle Kracker", 2000], ["Born To Be Wild", "Steppenwolf", 1968], ["Jailhouse Rock", "Elvis Presley", 1957], ["Señorita", "Shawn Mendes, Camila Cabello", 2019], ["Waka Waka (This Time for Africa)", "Shakira, Freshlyground", 2010], ["Under the Bridge", "Red Hot Chili Peppers", 1991], ["Because the Night", "Patti Smith", 1978], ["Tainted Love", "Gloria Jones", 1964], ["Got My Mind Set on You", "George Harrison", 1987], ["Narcotic", "Liquido", 1998], ["Use Somebody", "Kings of Leon", 2008], ["You Get What You Give", "New Radicals", 1998], ["Only You", "Yazoo", 1982], ["Do Wah Diddy Diddy", "Manfred Mann", 1964], ["Più bella cosa", "Eros Ramazzotti", 1996], ["You Make My Dreams (Come True)", "Daryl Hall & John Oates", 1980], ["Return of the Mack", "Mark Morrison", 1996], ["Mercy", "Duffy", 2008], ["Say It Right", "Nelly Furtado", 2006], ["Manic Monday", "The Bangles", 1986], ["Holding Back the Years", "Simply Red", 1985], ["Nah Neh Nah", "Vaya Con Dios", 1990], ["Make Your Own Kind Of Music", "Cass Elliot", 1969], ["Jolene", "Dolly Parton", 1973], ["La Bamba", "Ritchie Valens", 1958], ["Wrecking Ball", "Miley Cyrus", 2013], ["A Thousand Miles", "Vanessa Carlton", 2002], ["Dream Lover", "Bobby Darin", 1959], ["Start Me Up", "The Rolling Stones", 1981], ["No More \"I Love You's\"", "Annie Lennox", 1995], ["Stupidisco", "Junior Jack", 2004], ["Pata Pata", "Miriam Makeba", 1967], ["Walking in Memphis", "Marc Cohn", 1991], ["Show Me Heaven", "Maria McKee", 1990], ["Heartbeats", "The Knife", 2002], ["In Da Club", "50 Cent", 2003], ["Baby Can I Hold You", "Tracy Chapman", 1988], ["You Can Get It If You Really Want", "Jimmy Cliff", 1972], ["Don't You Want Me", "The Human League", 1981], ["Girlfriend", "Avril Lavigne", 2007], ["Feel It Still", "Portugal. The Man", 2017], ["Sweet Child O' Mine", "Guns N' Roses", 1987], ["She – Tous les visages de l'amour", "Charles Aznavour", 1974], ["Waiting On the World to Change", "John Mayer", 2006], ["I Wanna Dance with Somebody (Who Loves Me)", "Whitney Houston", 1987], ["Alive", "Pearl Jam", 1991], ["Euphoria", "Loreen", 2012], ["December, 1963 (Oh What a Night!)", "The Four Seasons", 1975], ["Mr. Jones", "Counting Crows", 1993], ["You Make Me Feel (Mighty Real)", "Sylvester", 1978], ["Everybody Hurts", "R.E.M.", 1992], ["I Got You (I Feel Good)", "James Brown & The Famous Flames", 1965], ["Under Pressure", "Queen, David Bowie", 1981], ["Waiting for a Star to Fall", "Boy Meets Girl", 1988], ["With A Little Help From My Friends", "Joe Cocker", 1968], ["You're So Vain", "Carly Simon", 1972], ["Geronimo", "Sheppard", 2014], ["Happy Together", "The Turtles", 1967], ["Turn Me On", "Norah Jones", 2001], ["Baby, I Love Your Way/Freebird", "Will To Power", 1988], ["Pop Corn", "Gershon Kingsley", 1969], ["Come As You Are", "Nirvana", 1991], ["Basket Case", "Green Day", 1994], ["Firework", "Katy Perry", 2010], ["Up Around The Bend", "Creedence Clearwater Revival", 1970], ["Move on Up", "Curtis Mayfield", 1970], ["Believe", "Cher", 1998], ["Respect", "Aretha Franklin", 1967], ["Surfin' U.S.A.", "The Beach Boys", 1963], ["Lovefool", "The Cardigans", 1996], ["In the Mood", "Glenn Miller", 1939], ["That's Amore", "Dean Martin", 1953], ["Be-Bop-A-Lula", "Gene Vincent & His Blue Caps", 1956], ["Tequila", "The Champs", 1958], ["Good Golly Miss Molly", "Little Richard", 1958], ["The Wanderer", "Dion", 1961], ["Surfin' Bird", "The Trashmen", 1963], ["I Can't Help Myself (Sugar Pie, Honey Bunch)", "Four Tops", 1965], ["When a Man Loves a Woman", "Percy Sledge", 1966], ["Girl, You'll Be A Woman Soon", "Neil Diamond", 1967], ["Build Me Up Buttercup", "The Foundations", 1968], ["Come Together", "The Beatles", 1969], ["Sugar Sugar", "The Archies", 1969], ["Your Song", "Elton John", 1970], ["In the Summertime", "Mungo Jerry", 1970], ["Life on Mars?", "David Bowie", 1971], ["Live And Let Die", "Wings", 1973], ["You're The First, The Last, My Everything", "Barry White", 1974], ["I Love Rock N Roll", "The Arrows", 1975], ["Let's Stick Together", "Bryan Ferry", 1976], ["Disco Inferno", "The Trammps", 1976], ["Born to Be Alive", "Patrick Hernandez", 1978], ["Le Freak", "CHIC", 1978], ["Escape (The Pina Colada Song)", "Rupert Holmes", 1979], ["Cruel to Be Kind", "Nick Lowe", 1979], ["Celebration", "Kool & The Gang", 1980], ["Super Freak", "Rick James", 1981], ["White Wedding", "Billy Idol", 1982], ["Gloria", "Laura Branigan", 1982], ["Give It Up", "KC & The Sunshine Band", 1982], ["Every Breath You Take", "The Police", 1983], ["Higher Love", "Steve Winwood", 1986], ["Hungry Eyes", "Eric Carmen", 1987], ["Sweetest Thing", "U2", 1998], ["Lambada", "Kaoma", 1989], ["I Drove All Night", "Cyndi Lauper", 1989], ["Nothing Compares 2 U", "Sinéad O'Connor", 1990], ["Ice Ice Baby", "Vanilla Ice", 1990], ["The Best", "Tina Turner", 1989], ["Iron Lion Zion", "Bob Marley & The Wailers", 1992], ["Sing Hallelujah!", "Dr. Alban", 1992], ["Mr. Vain", "Culture Beat", 1993], ["I'd Do Anything For Love (But I Won't Do That)", "Meat Loaf", 1993], ["Self Esteem", "The Offspring", 1994], ["Hand in My Pocket", "Alanis Morissette", 1995], ["Mysterious Girl", "Peter Andre", 1995], ["Dance into the Light", "Phil Collins", 1996], ["Bitter Sweet Symphony", "The Verve", 1997], ["Praise You", "Fatboy Slim", 1998], ["911", "Wyclef Jean, Mary J. Blige", 2000], ["Seven Nation Army", "The White Stripes", 2003], ["Numb / Encore", "JAŸ-Z, Linkin Park", 2004], ["Talk", "Coldplay", 2005], ["Gold Digger", "Kanye West, Jamie Foxx", 2005], ["Crazy", "Gnarls Barkley", 2006], ["Human", "The Killers", 2008], ["Poker Face", "Lady Gaga", 2008], ["Sweet About Me", "Gabriella Cilmi", 2008], ["You've Got The Love", "Florence + The Machine", 2009], ["Whatcha Say", "Jason Derulo", 2009], ["Dancing On My Own", "Robyn", 2010], ["Price Tag", "Jessie J, B.o.B", 2011], ["Moves Like Jagger", "Maroon 5, Christina Aguilera", 2011], ["Riptide", "Vance Joy", 2013], ["All About That Bass", "Meghan Trainor", 2014], ["Shut Up and Dance", "WALK THE MOON", 2014], ["Lush Life", "Zara Larsson", 2015], ["Don't Call Me Up", "Mabel", 2019], ["Blinding Lights", "The Weeknd", 2019], ["Everywhere", "Fleetwood Mac", 1987], ["(What A) Wonderful World", "Sam Cooke", 1960], ["The Whole of the Moon", "The Waterboys", 1985], ["Dance Monkey", "Tones And I", 2019], ["Ain't Nobody", "Rufus, Chaka Khan", 1983], ["You Can't Hurry Love", "The Supremes", 1966], ["Buffalo Stance", "Neneh Cherry", 1988], ["Jump (For My Love)", "The Pointer Sisters", 1983], ["Since U Been Gone", "Kelly Clarkson", 2004], ["Dynamite", "Taio Cruz", 2010], ["No One", "Alicia Keys", 2007], ["Two Princes", "Spin Doctors", 1991], ["Don't Dream It's Over", "Crowded House", 1986], ["Someone You Loved", "Lewis Capaldi", 2018], ["Closing Time", "Semisonic", 1998], ["Anyone", "Justin Bieber", 2021], ["drivers license", "Olivia Rodrigo", 2021], ["Tubthumping", "Chumbawamba", 1997], ["bad guy", "Billie Eilish", 2019], ["Scars To Your Beautiful", "Alessia Cara", 2015], ["These Boots Are Made For Walkin'", "Nancy Sinatra", 1966], ["I Try", "Macy Gray", 1999], ["Lollipop", "The Chordettes", 1958], ["Me Gustas Tu", "Manu Chao", 2001], ["The Shoop Shoop Song (It's in His Kiss)", "Betty Everett", 1964], ["Feeling Good", "Nina Simone", 1965], ["Swanee", "Al Jolson", 1920], ["Ain't Misbehavin'", "Fats Waller", 1929], ["Minnie the Moocher", "Cab Calloway", 1931], ["Sing, Sing, Sing", "Benny Goodman", 1937], ["Over the Rainbow", "Judy Garland", 1939], ["Boogie Woogie Bugle Boy", "The Andrews Sisters", 1941], ["Take the \"A\" Train", "Duke Ellington", 1941], ["Choo Choo Ch'Boogie", "Louis Jordan", 1946], ["Hound Dog", "Big Mama Thornton", 1953], ["Shake, Rattle and Roll", "Big Joe Turner", 1954], ["Sh-Boom", "The Chords", 1954], ["Earth Angel", "The Penguins", 1954], ["Blue Suede Shoes", "Carl Perkins", 1956], ["Great Balls of Fire", "Jerry Lee Lewis", 1957], ["Bye Bye Love", "The Everly Brothers", 1957], ["Fever", "Peggy Lee", 1958], ["Yakety Yak", "The Coasters", 1958], ["Rockin' Robin", "Bobby Day", 1958], ["Stand by Me", "Ben E. King", 1961], ["Twist and Shout", "The Isley Brothers", 1962], ["Be My Baby", "The Ronettes", 1963], ["Louie Louie", "The Kingsmen", 1963], ["My Girl", "The Temptations", 1964], ["Dancing in the Street", "Martha and the Vandellas", 1964], ["Unchained Melody", "The Righteous Brothers", 1965], ["Ain't No Mountain High Enough", "Marvin Gaye & Tammi Terrell", 1967], ["Somebody to Love", "Jefferson Airplane", 1967], ["Mrs. Robinson", "Simon & Garfunkel", 1968], ["(Sittin' On) The Dock of the Bay", "Otis Redding", 1968], ["Ain't No Sunshine", "Bill Withers", 1971], ["Let's Stay Together", "Al Green", 1971], ["Take Me Home, Country Roads", "John Denver", 1971], ["Rock and Roll All Nite", "KISS", 1975], ["Car Wash", "Rose Royce", 1976], ["Hotel California", "Eagles", 1976], ["September", "Earth, Wind & Fire", 1978], ["I Will Survive", "Gloria Gaynor", 1978], ["Heart of Glass", "Blondie", 1978], ["Rapper's Delight", "The Sugarhill Gang", 1979], ["Hot Stuff", "Donna Summer", 1979], ["Jessie's Girl", "Rick Springfield", 1981], ["Billie Jean", "Michael Jackson", 1982], ["Eye of the Tiger", "Survivor", 1982], ["Footloose", "Kenny Loggins", 1984], ["Ghostbusters", "Ray Parker Jr.", 1984], ["Walk This Way", "Run-D.M.C., Aerosmith", 1986], ["Livin' on a Prayer", "Bon Jovi", 1986], ["(You Gotta) Fight for Your Right (To Party!)", "Beastie Boys", 1986], ["Push It", "Salt-N-Pepa", 1988], ["Don't Worry, Be Happy", "Bobby McFerrin", 1988], ["Gonna Make You Sweat (Everybody Dance Now)", "C+C Music Factory", 1990], ["U Can't Touch This", "MC Hammer", 1990], ["Baby Got Back", "Sir Mix-a-Lot", 1992], ["Gangsta's Paradise", "Coolio", 1995], ["Semi-Charmed Life", "Third Eye Blind", 1997], ["Hypnotize", "The Notorious B.I.G.", 1997], ["MMMBop", "Hanson", 1997], ["I Want It That Way", "Backstreet Boys", 1999], ["Livin' la Vida Loca", "Ricky Martin", 1999], ["All Star", "Smash Mouth", 1999], ["Bye Bye Bye", "*NSYNC", 2000], ["The Middle", "Jimmy Eat World", 2001], ["Yeah!", "Usher, Lil Jon, Ludacris", 2004], ["Hollaback Girl", "Gwen Stefani", 2005], ["Dirty Little Secret", "The All-American Rejects", 2005], ["Hey There Delilah", "Plain White T's", 2005], ["SexyBack", "Justin Timberlake", 2006], ["Low", "Flo Rida, T-Pain", 2007], ["Love Story", "Taylor Swift", 2008], ["Hey, Soul Sister", "Train", 2009], ["TiK ToK", "Kesha", 2009], ["Pumped Up Kicks", "Foster the People", 2010], ["Party Rock Anthem", "LMFAO", 2011], ["Ho Hey", "The Lumineers", 2012], ["Counting Stars", "OneRepublic", 2013], ["Timber", "Pitbull, Kesha", 2013], ["Stressed Out", "Twenty One Pilots", 2015], ["Closer", "The Chainsmokers, Halsey", 2016], ["HUMBLE.", "Kendrick Lamar", 2017], ["7 rings", "Ariana Grande", 2019], ["Sucker", "Jonas Brothers", 2019], ["WAP", "Cardi B, Megan Thee Stallion", 2020], ["Mood", "24kGoldn, iann dior", 2020], ["ROCKSTAR", "DaBaby, Roddy Ricch", 2020], ["Leave the Door Open", "Silk Sonic", 2021], ["Fancy Like", "Walker Hayes", 2021], ["abcdefu", "GAYLE", 2021], ["About Damn Time", "Lizzo", 2022], ["Bad Habit", "Steve Lacy", 2022], ["golden hour", "JVKE", 2022], ["Stick Season", "Noah Kahan", 2022], ["Kill Bill", "SZA", 2022], ["Last Night", "Morgan Wallen", 2023], ["Paint The Town Red", "Doja Cat", 2023], ["Fast Car", "Luke Combs", 2023], ["Lose Control", "Teddy Swims", 2023], ["greedy", "Tate McRae", 2023], ["Ella Baila Sola", "Eslabon Armado, Peso Pluma", 2023], ["Daylight", "David Kushner", 2023], ["Lovin On Me", "Jack Harlow", 2023], ["Beautiful Things", "Benson Boone", 2024], ["Espresso", "Sabrina Carpenter", 2024], ["Good Luck, Babe!", "Chappell Roan", 2024], ["A Bar Song (Tipsy)", "Shaboozey", 2024], ["Back to Friends", "sombr", 2024], ["Ordinary", "Alex Warren", 2025]].map(([title,artist,year,u])=>({title,artist,year,u:!!u}));
+
+const KSONGS=[["Camellia Lady (동백 아가씨)", "Lee Mi-ja", 1964, 1639565194], ["Foggy Jangchung Park (안개 낀 장충단 공원)", "Bae Ho", 1967, 1828101250], ["Nim-a (님아)", "Pearl Sisters", 1968, 1454930923], ["My Love Is Far Away (님은 먼 곳에)", "Kim Chu-ja", 1970, 1461045037], ["Morning Dew (아침 이슬)", "Yang Hee-eun", 1971, 1454098987], ["You and Me (님과 함께)", "Nam Jin", 1972, 1638587741], ["Hometown Station (고향역)", "Na Hoon-a", 1972, 1588279769], ["Farewell (이별)", "Patti Kim", 1973, 1715223039], ["Beauty (미인)", "Shin Jung-hyeon", 1974, 1461058287], ["To the Happy Land (행복의 나라로)", "Hahn Dae-soo", 1974, 1642178780], ["Whale Hunting (고래사냥)", "Song Chang-sik", 1975, 1621411404], ["Come Back to Busan Port (돌아와요 부산항에)", "Cho Yong-pil", 1976, 1451025188], ["Already (아니 벌써)", "Sanulrim", 1977, 1780362832], ["You Wouldn't Know (당신은 모르실거야)", "Hye Eun-yi", 1977, 1545083533], ["Short Hair (단발머리)", "Cho Yong-pil", 1980, 310139457], ["The Woman Outside the Window (창밖의 여자)", "Cho Yong-pil", 1980, 310139455], ["Ah! Korea (아! 대한민국)", "Jung Soo-ra", 1983, 1602655598], ["To J (J에게)", "Lee Sun-hee", 1984, 351093754], ["That's My Only World (그것만이 내 세상)", "Deulgukhwa", 1985, 1804595888], ["Heeya (희야)", "Boohwal", 1986, 1662102901], ["Like Rain, Like Music (비처럼 음악처럼)", "Kim Hyun-sik", 1986, 1811576506], ["Last Night's Story (어젯밤 이야기)", "Sobangcha", 1987, 1618867163], ["Gwanghwamun Love Song (광화문 연가)", "Lee Moon-sae", 1988, 1455176635], ["To You (그대에게)", "Muhan Gwedo", 1988, 1677088154], ["Wishlist (희망사항)", "Byun Jin-sub", 1989, 1617968192], ["Pierrot Smiles at Us (삐에로는 우릴 보고 웃지)", "Kim Wan-sun", 1990, 1804724992], ["Invisible Love (보이지 않는 사랑)", "Shin Seung-hun", 1991, 1728633794], ["It Was Love (사랑했지만)", "Kim Kwang-seok", 1991, 1501119439], ["Nan Arayo (난 알아요)", "Seo Taiji and Boys", 1992, 1614225468], ["Hayeoga (하여가)", "Seo Taiji and Boys", 1993, 1631077829], ["Excuse (핑계)", "Kim Gun-mo", 1993, 1728633018], ["In Summer (여름 안에서)", "Deux", 1994, 1804601893], ["One and a Half (일과 이분의 일)", "Two Two", 1994, 1602573369], ["Around Thirty (서른 즈음에)", "Kim Kwang-seok", 1994, 1501124618], ["Memory of the Wind (기억의 습작)", "Exhibition", 1994, 1562088525], ["Come Back Home", "Seo Taiji and Boys", 1995, 1622325831], ["Wrongful Encounter (잘못된 만남)", "Kim Gun-mo", 1995, 1728627771], ["Eve's Warning (이브의 경고)", "Park Mi-kyung", 1995, 1728627287], ["Beautiful Farewell (아름다운 이별)", "Kim Gun-mo", 1995, 1740282094], ["Warrior's Descendant (전사의 후예)", "H.O.T.", 1996, 1060456814], ["Candy (캔디)", "H.O.T.", 1996, 1060455878], ["Speed Up Losers (말달리자)", "Crying Nut", 1996, 307671248], ["Woman on the Beach (해변의 여인)", "Cool", 1997, 955116481], ["Tell Me", "Jinusean", 1997, 1342475376], ["I'm Your Girl", "S.E.S.", 1997, 1060481744], ["School Anthem (학원별곡)", "Sechs Kies", 1997, 1463773585], ["Dreams Come True", "S.E.S.", 1998, 1060484510], ["Couple (커플)", "Sechs Kies", 1998, 1463773208], ["Na Na Na (나나나)", "Yoo Seung-jun", 1998, 1619263861], ["Poison (포이즌)", "Uhm Jung-hwa", 1998, 1700430885], ["To My Boyfriend (내 남자 친구에게)", "Fin.K.L", 1998, 1456211562], ["Pure Love (순정)", "Koyote", 1998, 1419892108], ["To Heaven", "Jo Sung-mo", 1998, 1692523913], ["T.O.P.", "Shinhwa", 1999, 1060492867], ["Wa (와)", "Lee Jung-hyun", 1999, 1617083098], ["Lies (거짓말)", "g.o.d", 2000, 1671922071], ["Run to You", "DJ DOC", 2000, 307391499], ["Magic Carpet Ride (매직 카펫 라이드)", "Jaurim", 2000, 1486551895], ["For You (너를 위해)", "Yim Jae-beom", 2000, 1559870893], ["Aloha (아로하)", "Cool", 2001, 955125265], ["Good Person (좋은 사람)", "Toy", 2001, 1623110533], ["Fix My Makeup (화장을 고치고)", "Wax", 2001, 137586447], ["No. 1", "BoA", 2002, 1061506229], ["Champion (챔피언)", "PSY", 2002, 1574482348], ["Never Ending Story", "Boohwal", 2002, 1645514289], ["My Memory (마이 메모리)", "Ryu · Winter Sonata OST", 2002, 1270608822], ["I Miss You (보고 싶다)", "Kim Bum-soo", 2002, 1662298789], ["10 Minutes", "Lee Hyori", 2003, 1397154168], ["Break Away", "Big Mama", 2003, 1695496913], ["It's Raining", "Rain", 2004, 1698696429], ["Hug", "TVXQ", 2004, 1077705899], ["Timeless", "SG Wannabe", 2004, 1617997270], ["Ring My Bell", "Dynamic Duo", 2004, 1688124640], ["Snow Flower (눈의 꽃)", "Park Hyo-shin", 2004, 1449538002], ["Fly", "Epik High", 2005, 1610095601], ["U", "Super Junior", 2006, 1078511118], ["I'm a Butterfly (나는 나비)", "YB", 2006, 1892253035], ["Perhaps Love (사랑인가요)", "Howl & J · Princess Hours OST", 2006, 1451918194], ["Tell Me", "Wonder Girls", 2007, 1698697000], ["Lies (거짓말)", "BIGBANG", 2007, 1330947216], ["Into the New World (다시 만난 세계)", "Girls' Generation", 2007, 854886013], ["Sonata of Temptation (유혹의 소나타)", "Ivy", 2007, 1804698129], ["Shabang Shabang (샤방샤방)", "Park Hyun-bin", 2008, 1547855590], ["So Hot", "Wonder Girls", 2008, 1698682668], ["Nobody", "Wonder Girls", 2008, 1699171680], ["Haru Haru (하루하루)", "BIGBANG", 2008, 1346470976], ["Mirotic (주문 - MIROTIC)", "TVXQ", 2008, 1062469154], ["Replay (누난 너무 예뻐)", "SHINee", 2008, 854928929], ["U-Go-Girl", "Lee Hyori", 2008, 1688124068], ["Cheap Coffee (싸구려 커피)", "Kiha & The Faces", 2008, 1450774551], ["Like Being Shot by a Bullet (총 맞은 것처럼)", "Baek Ji-young", 2008, 385691425], ["One", "Epik High", 2008, 1610080658], ["Gee", "Girls' Generation", 2009, 854911644], ["Genie (소원을 말해봐)", "Girls' Generation", 2009, 854915055], ["Sorry, Sorry", "Super Junior", 2009, 854890251], ["Ring Ding Dong", "SHINee", 2009, 854916106], ["I Don't Care", "2NE1", 2009, 1339060469], ["Fire", "2NE1", 2009, 1339060468], ["Abracadabra", "Brown Eyed Girls", 2009, 1804699150], ["Bo Peep Bo Peep", "T-ARA", 2009, 1804714422], ["Mister (미스터)", "KARA", 2009, 1386119205], ["Heartbreaker", "G-DRAGON", 2009, 1337476500], ["Again & Again", "2PM", 2009, 313380064], ["Love Battery (사랑의 배터리)", "Hong Jin-young", 2009, 1562005525], ["Lollipop", "BIGBANG & 2NE1", 2009, 1339060475], ["Paradise", "T-Max · Boys Over Flowers OST", 2009, 1805728261], ["Because I'm Stupid (내 머리가 나빠서)", "SS501 · Boys Over Flowers OST", 2009, 1805728265], ["Girls Who Can't Break Up (헤어지지 못하는 여자, 떠나가지 못하는 남자)", "Leessang", 2009, 339950183], ["Good Day (좋은 날)", "IU", 2010, 409076748], ["Bad Girl Good Girl", "miss A", 2010, 1698413099], ["Lucifer", "SHINee", 2010, 854891852], ["Americano (아메리카노)", "10cm", 2010, 1809805021], ["That Woman (그 여자)", "Baek Ji-young · Secret Garden OST", 2010, 1247818429], ["I Am the Best (내가 제일 잘 나가)", "2NE1", 2011, 1338689927], ["Mr. Simple", "Super Junior", 2011, 854896138], ["Roly-Poly", "T-ARA", 2011, 1804698378], ["Bubble Pop!", "HyunA", 2011, 1343090224], ["Hot Summer", "f(x)", 2011, 854892830], ["Fiction", "BEAST", 2011, 1343103406], ["Be My Baby", "Wonder Girls", 2011, 1698733201], ["That Man (그 남자)", "Hyun Bin · Secret Garden OST", 2011, 1489906078], ["Gangnam Style (강남스타일)", "PSY", 2012, 1445144527], ["Fantastic Baby", "BIGBANG", 2012, 580508544], ["Cherry Blossom Ending (벚꽃 엔딩)", "Busker Busker", 2012, 1570572282], ["The Chaser", "INFINITE", 2012, 1476348499], ["Nike Shoes", "Beenzino", 2012, 1585115805], ["Nillili Mambo (닐리리맘보)", "Block B", 2012, 571166039], ["Growl (으르렁)", "EXO", 2013, 854908245], ["Bar Bar Bar (빠빠빠)", "Crayon Pop", 2013, 1515640822], ["Crooked (삐딱하게)", "G-DRAGON", 2013, 1348147334], ["Bounce", "Cho Yong-pil", 2013, 1764114948], ["BAAAM", "Dynamic Duo", 2013, 1619465459], ["Up & Down (위아래)", "EXID", 2014, 913346311], ["Something", "Girl's Day", 2014, 1453486569], ["200%", "AKMU", 2014, 1316852697], ["Wi ing Wi ing (위잉위잉)", "HYUKOH", 2014, 1450779338], ["Touch My Body", "SISTAR", 2014, 901251398], ["Every Moment of You (너의 모든 순간)", "Sung Si-kyung · My Love from the Star OST", 2014, 1859791980], ["Yanghwa BRDG (양화대교)", "Zion.T", 2014, 1607289319], ["Bang Bang Bang (뱅뱅뱅)", "BIGBANG", 2015, 1313176083], ["Ice Cream Cake", "Red Velvet", 2015, 977068453], ["Shake It", "SISTAR", 2015, 1010514955], ["Um Oh Ah Yeh (음오아예)", "MAMAMOO", 2015, 1579993595], ["Just Right (딱 좋아)", "GOT7", 2015, 1697531173], ["Pick Me", "PRODUCE 101", 2015, 1610987485], ["Don't Worry (걱정말아요 그대)", "Lee Juck · Reply 1988 OST", 2015, 1639308035], ["A Little Girl (소녀)", "Oh Hyuk · Reply 1988 OST", 2015, 1639308044], ["Okey Dokey (오키도키)", "ZICO & MINO", 2015, 1569920267], ["Fire (불타오르네)", "BTS", 2016, 1598662129], ["Cheer Up", "TWICE", 2016, 1555389973], ["TT", "TWICE", 2016, 1555401122], ["Whistle (휘파람)", "BLACKPINK", 2016, 1315917629], ["Rough (시간을 달려서)", "GFRIEND", 2016, 1754048194], ["Very Nice (아주 NICE)", "SEVENTEEN", 2016, 1130828898], ["Always", "Yoon Mi-rae · Descendants of the Sun OST", 2016, 1265767389], ["Everytime", "CHEN & Punch · Descendants of the Sun OST", 2016, 1265779183], ["You Are My Everything", "Gummy · Descendants of the Sun OST", 2016, 1265782595], ["Stay With Me", "CHANYEOL & Punch · Goblin OST", 2016, 1569279827], ["Beautiful", "Crush · Goblin OST", 2016, 1569280565], ["I Miss You", "Soyou · Goblin OST", 2016, 1569743540], ["Forever", "BewhY", 2016, 1615701147], ["All I Wanna Do", "Jay Park", 2016, 1580386679], ["DNA", "BTS", 2017, 1596529066], ["Spring Day (봄날)", "BTS", 2017, 1596529381], ["Red Flavor (빨간 맛)", "Red Velvet", 2017, 1256504651], ["Gashina (가시나)", "SUNMI", 2017, 1273937462], ["Palette (팔레트)", "IU", 2017, 1229073310], ["Really Really", "WINNER", 2017, 1222795860], ["Rollin' (롤린)", "Brave Girls", 2017, 1638035098], ["DDU-DU DDU-DU (뚜두뚜두)", "BLACKPINK", 2018, 1551479993], ["Love Scenario (사랑을 했다)", "iKON", 2018, 1339623399], ["BBoom BBoom (뿜뿜)", "MOMOLAND", 2018, 1330921814], ["Starry Night (별이 빛나는 밤)", "MAMAMOO", 2018, 1676209349], ["What is Love?", "TWICE", 2018, 1555390083], ["Fiance (아낙네)", "MINO", 2018, 1442864549], ["Boy With Luv (작은 것들을 위한 시)", "BTS", 2019, 1599172208], ["FANCY", "TWICE", 2019, 1555390187], ["Psycho", "Red Velvet", 2019, 1491888506], ["DALLA DALLA (달라달라)", "ITZY", 2019, 1608248898], ["Blueming", "IU", 2019, 1488300930], ["Gotta Go (벌써 12시)", "CHUNG HA", 2019, 1569281536], ["Time of Our Life (한 페이지가 될 수 있게)", "DAY6", 2019, 1689325541], ["All About You (그대라는 시)", "TAEYEON · Hotel del Luna OST", 2019, 1804658810], ["Meteor", "Changmo", 2019, 1580386189], ["Dynamite", "BTS", 2020, 1596532400], ["How You Like That", "BLACKPINK", 2020, 1533894669], ["Any Song (아무노래)", "ZICO", 2020, 1494673344], ["Beach Again (다시 여기 바닷가)", "SSAK3", 2020, 1524236597], ["Don't Touch Me", "Refund Sisters", 2020, 1534995286], ["God's Menu (神메뉴)", "Stray Kids", 2020, 1608251966], ["NUNU NANA (눈누난나)", "Jessi", 2020, 1525184770], ["Give You My Heart (마음을 드려요)", "IU · Crash Landing on You OST", 2020, 1499290393], ["Start Over (시작)", "Gaho · Itaewon Class OST", 2020, 1503651370], ["Sweet Night", "V · Itaewon Class OST", 2020, 1502526569], ["Aloha (아로하)", "Cho Jung-seok · Hospital Playlist OST", 2020, 1570389411], ["Butter", "BTS", 2021, 1627575769], ["Next Level", "aespa", 2021, 1567326688], ["Celebrity", "IU", 2021, 1550907178], ["Traffic Light (신호등)", "Lee Mujin", 2021, 1567544638], ["Love Always Runs Away (사랑은 늘 도망가)", "Lim Young Woong", 2021, 6806907324], ["MONEY", "LISA", 2021, 1695485157], ["Christmas Tree", "V · Our Beloved Summer OST", 2021, 1601381961], ["Way Back Then", "Jung Jae-il · Squid Game OST", 2021, 1585115804], ["LOVE DIVE", "IVE", 2022, 1616804152], ["Hype Boy", "NewJeans", 2022, 1635469851], ["Ditto", "NewJeans", 2022, 1657231962], ["TOMBOY", "(G)I-DLE", 2022, 1802621240], ["ANTIFRAGILE", "LE SSERAFIM", 2022, 1647830390], ["Candy", "NCT DREAM", 2022, 1658222132], ["Shut Down", "BLACKPINK", 2022, 1644440674], ["Love, Maybe (사랑인가 봐)", "MeloMance · Business Proposal OST", 2022, 1609910933], ["Super Shy", "NewJeans", 2023, 1692686518], ["I AM", "IVE", 2023, 1680047366], ["Queencard (퀸카)", "(G)I-DLE", 2023, 1802620989], ["Cupid", "FIFTY FIFTY", 2023, 1762365714], ["Seven", "Jung Kook", 2023, 1694929739], ["Super (손오공)", "SEVENTEEN", 2023, 1681324047], ["Get A Guitar", "RIIZE", 2023, 1715939316], ["Drowning", "WOODZ", 2023, 1683448656], ["Magnetic", "ILLIT", 2024, 1734500896], ["Supernova", "aespa", 2024, 1773694544], ["Love wins all", "IU", 2024, 1726888402], ["Welcome to the Show", "DAY6", 2024, 1732319011], ["APT.", "ROSÉ & Bruno Mars", 2024, 1773452221], ["HOME SWEET HOME", "G-DRAGON", 2024, 1780635199], ["Sudden Shower (소나기)", "ECLIPSE · Lovely Runner OST", 2024, 1739750624], ["Love You With All My Heart (미안해 미워해 사랑해)", "Crush · Queen of Tears OST", 2024, 1736887939], ["like JENNIE", "JENNIE", 2025, 1800281048], ["Golden", "HUNTR/X", 2025, 1820264150], ["Soda Pop", "Saja Boys", 2025, 1820264147]].map(([title,artist,year,id])=>({title,artist,year,id,k:1}));
+/* Songs whose hit was a later re-recording or remix: prefer that version when iTunes has it */
+const PREFER={'Sweetest Thing':/single mix/i,'Push It':/remix/i};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=id=>{if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));renderBoard(id);window.scrollTo(0,0)};
+function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win';b.classList.toggle('on',!!on);if(!on)return;
+  const tile=(cls,label,name,score)=>`<span class="chip${cls}" aria-label="${label}"><span class="nm">${esc(name)}</span><span class="sc">${score}</span></span>`;
+  let tiles;
+  if(G.coop)tiles=[tile(' team',`Team: ${G.players[0].tl.length} of ${G.goal} cards`,'Team',`<b>${G.players[0].tl.length}/${G.goal}</b>`),
+    tile('',`${G.lives} of 5 lives left`,'Lives',`<span class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`)];
+  else tiles=G.players.map((p,i)=>tile(i===G.cur?' cur':'',`${esc(p.name)}: ${p.tl.length} of ${G.goal} cards${G.tokens?', '+p.tok+' tokens':''}`,p.name,`<b>${p.tl.length}/${G.goal}</b>${G.tokens?`<span class="tok">${'<i></i>'.repeat(p.tok)}</span>`:''}`));
+  const n=tiles.length,max=innerWidth>=520?4:3;
+  b.style.setProperty('--cols',n===4?2:Math.min(n,max));
+  b.innerHTML=tiles.join('');}
+
+let G=null,audio=null,stopTimer=null,nextPromise=null;
+
+function jsonp(url){
+  return new Promise((res,rej)=>{
+    const cb='cb_'+Math.random().toString(36).slice(2);
+    const s=document.createElement('script');
+    const t=setTimeout(()=>{done();rej(new Error('timeout'))},8000);
+    function done(){clearTimeout(t);delete window[cb];s.remove()}
+    window[cb]=d=>{done();res(d)};
+    s.onerror=()=>{done();rej(new Error('network'))};
+    s.src=url+'&callback='+cb;document.head.appendChild(s);
+  });
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+async function findPreview(song){
+  if(song.preview)return song.preview;
+  if(song.id){
+    const d=await jsonp('https://itunes.apple.com/lookup?id='+song.id+'&country=US&entity=song');
+    const r=(d.results||[]).find(x=>x.trackId===song.id&&x.previewUrl);
+    if(!r)throw new Error('no preview');
+    song.art=(r.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/600x600bb.');
+    if(song.art)new Image().src=song.art;
+    return song.preview=r.previewUrl;
+  }
+  const q=encodeURIComponent(song.artist+' '+song.title);
+  const d=await jsonp('https://itunes.apple.com/search?term='+q+'&entity=song&limit=15');
+  const a=norm(song.artist).split(' ')[0],t=norm(song.title).split(' ').filter(w=>w.length>2)[0]||norm(song.title);
+  const tag=/(\(|\[| - )[^)\]]*\b(live|demo|karaoke|instrumental|acoustic|re-?recorded)\b/i;
+  const liveAlbum=/\blive (at|in|from|on)\b|\bkaraoke\b|\btribute\b/i;
+  const hits=(d.results||[]).filter(r=>r.previewUrl&&!tag.test(r.trackName)&&!liveAlbum.test(r.collectionName||''));
+  const want=PREFER[song.title];
+  const ok=r=>norm(r.artistName).includes(a)&&norm(r.trackName).includes(t);
+  const best=(want&&hits.find(r=>ok(r)&&want.test(r.trackName)))||hits.find(ok)||hits.find(r=>norm(r.artistName).includes(a));
+  if(!best)throw new Error('no preview');
+  song.art=(best.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/600x600bb.');
+  if(song.art)new Image().src=song.art;
+  return song.preview=best.previewUrl;
+}
+async function drawPlayable(){
+  for(let tries=0;tries<6&&G.deck.length;tries++){
+    const song=G.deck.pop();
+    try{await findPreview(song);return song}catch(e){/* skip songs with no clip */}
+  }
+  throw new Error('Could not load songs. Check your internet connection.');
+}
+
+/* setup */
+const names=['',''];
+let mode='comp',deckSel='intl';
+function setDeck(d){deckSel=d;document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deck===d));
+  const n=d==='intl'?SONGS.length:d==='kr'?KSONGS.length:SONGS.length+KSONGS.length;
+  $('deckNote').textContent=n+' songs'+(d==='intl'?' · Hitster-style mix with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together');}
+document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>setDeck(b.dataset.deck));
+function setMode(m){
+  mode=m;
+  $('mComp').setAttribute('aria-pressed',m==='comp');$('mCoop').setAttribute('aria-pressed',m==='coop');
+  $('pWrap').hidden=m==='coop';
+  $('modeNote').textContent=m==='coop'?'Play as one team on one shared timeline. You have 5 tokens as lives: lose one for every wrong card. Reach the target before they run out.':'Everyone builds their own timeline. First to the target wins.';
+}
+$('mComp').onclick=()=>setMode('comp');$('mCoop').onclick=()=>setMode('coop');
+function renderPlayers(){
+  $('players').innerHTML=names.map((n,i)=>`<div class="row"><input data-i="${i}" placeholder="Player ${i+1}" value="${esc(n)}" maxlength="12" aria-label="Player ${i+1} name (up to 12 characters)">${names.length>2?`<button class="ghost x" type="button" data-rm="${i}" aria-label="Remove player">✕</button>`:''}</div>`).join('');
+}
+$('players').addEventListener('input',e=>{if(e.target.dataset.i!=null)names[+e.target.dataset.i]=e.target.value});
+$('players').addEventListener('click',e=>{if(e.target.dataset.rm!=null){names.splice(+e.target.dataset.rm,1);renderPlayers()}});
+$('addP').onclick=()=>{if(names.length<8){names.push('');renderPlayers()}};
+renderPlayers();
+setDeck('intl');
+
+$('start').onclick=()=>{
+  const goal=Math.min(20,Math.max(3,+$('goal').value||10));
+  const clip=Math.min(30,Math.max(5,+$('clip').value||20));
+  const pool=deckSel==='intl'?SONGS:deckSel==='kr'?KSONGS:SONGS.concat(KSONGS);
+  const deck=shuffle(pool.map(s=>({...s})));
+  const coop=mode==='coop';
+  const tokens=!coop&&$('useTok').checked;
+  const players=coop?[{name:'Team',tl:[deck.pop()]}]:names.map((n,i)=>({name:n.trim()||'Player '+(i+1),tl:[deck.pop()],tok:tokens?2:0}));
+  if(deck.length<players.length*goal*0.6){$('setupErr').textContent='Not enough songs for that many players and cards. Lower "Cards to win".';return}
+  $('setupErr').textContent='';
+  G={players,deck,goal,clip,cur:0,song:null,coop,lives:coop?5:0,tokens};
+  nextPromise=drawPlayable();
+  handoff();
+};
+
+/* turn flow */
+function scoresHTML(){return G.players.map(p=>`<li><span>${esc(p.name)}</span><b>${p.tl.length} / ${G.goal}${G.tokens?' · '+p.tok+' tokens':''}</b></li>`).join('')}
+function handoff(){
+  const p=G.players[G.cur];
+  $('hWho').textContent=G.coop?'Team play':'Next up';
+  $('hTitle').textContent=G.coop?'Ready for the next song?':'Pass the phone to '+p.name;
+  $('hSub').textContent=G.coop?'Listen together and agree where it goes.':'Others: no peeking at the screen.';
+  $('ready').textContent=G.coop?'Play next song':"I'm ready";
+
+  show('handoff');
+}
+const MAXTOK=5;
+const insertSorted=(tl,c)=>{const at=tl.findIndex(x=>x.year>c.year);tl.splice(at<0?tl.length:at,0,c)};
+function setArt(img,song){img.removeAttribute('src');img.hidden=!song.art;img.onerror=()=>{img.hidden=true};if(song.art){img.src=song.art;img.alt='Album art for '+song.title}}
+let fAudio=null,fTimer=null;
+function stopFree(){if(fAudio)fAudio.pause();clearTimeout(fTimer);$('fPlay').textContent='Play clip'}
+function playFree(){
+  if(!fAudio)return;
+  if(!fAudio.paused){stopFree();return}
+  fAudio.currentTime=0;
+  fAudio.play().then(()=>{$('fPlay').textContent='Pause';fTimer=setTimeout(stopFree,G.clip*1000)}).catch(()=>{$('fPlay').textContent='Play clip'});
+}
+$('fPlay').onclick=playFree;
+function fillAside(c,tlHTML){
+  stopFree();
+  $('fYear').textContent=c.year;$('fTitle').textContent=c.title;$('fArtist').textContent=c.artist;
+  setArt($('fArt'),c);
+  $('fSpot').href='https://open.spotify.com/search/'+encodeURIComponent(c.title+' '+c.artist);$('fSpot').hidden=false;
+  $('fTl').innerHTML=tlHTML;
+  fAudio=c.preview?new Audio(c.preview):null;$('fPlay').hidden=!fAudio;
+}
+$('buy').onclick=async()=>{
+  const p=G.players[G.cur];if(p.tok<3)return;
+  p.tok-=3;stopAudio();$('buy').hidden=true;
+  // reset the free-card screen, then load a playable card for it
+  G.aside='free';$('fHead').textContent='Free card!';$('fHead').className='verdict free';
+  $('fNote').textContent='Traded 3 tokens. This card goes straight into your timeline.';
+  $('fTitle').textContent='Loading…';$('fArtist').textContent='';$('fYear').textContent='';$('fArt').hidden=true;
+  $('fPlay').hidden=true;$('fSpot').hidden=true;$('fTl').innerHTML='';$('fBack').disabled=true;
+  show('free');
+  let c;
+  try{c=await drawPlayable()}catch(e){c=G.deck.pop()}
+  insertSorted(p.tl,c);renderBoard('free');
+  fillAside(c,p.tl.map(x=>cardHTML(x,x===c?'free':'')).join(''));
+  const won=p.tl.length>=G.goal;
+  $('fBack').textContent=won?'See results':'Back to your song';$('fBack').disabled=false;
+  if(fAudio)playFree();
+  G.freeWon=won;
+};
+$('fBack').onclick=async()=>{
+  stopFree();
+  const p=G.players[G.cur];
+  if(G.aside==='skip'){
+    show('turn');$('tTl').innerHTML='';$('tStatus').textContent='Loading another song…';
+    try{G.song=await G.skipNext}catch(e){$('tStatus').innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
+    audio=new Audio(G.song.preview);audio.preload='auto';G.played=false;
+    renderSlots(p);updateSkip();
+    $('tStatus').textContent='New song. Tap the record to play';
+    return;
+  }
+  if(G.freeWon){G.winner=p;return endGame()}
+  show('turn');renderSlots(p);updateSkip();
+  $('tStatus').textContent='Now tap the record to play your song';
+};
+$('ready').onclick=async()=>{
+  const p=G.players[G.cur];
+  $('tWho').textContent=p.name;
+  $('tTl').innerHTML='';
+  $('tStatus').textContent='Loading song…';
+  show('turn');
+  try{G.song=await nextPromise}catch(e){$('tStatus').innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
+  audio=new Audio(G.song.preview);audio.preload='auto';G.played=false;
+  $('tStatus').textContent='Tap the record to play';
+  renderSlots(p);
+  updateSkip();
+};
+function updateSkip(){const p=G.players[G.cur];$('skip').hidden=!(G.tokens&&p.tok>=1);$('buy').hidden=!(G.tokens&&p.tok>=3&&!G.played)}
+$('skip').onclick=()=>{
+  const p=G.players[G.cur];if(!G.tokens||p.tok<1)return;
+  stopAudio();p.tok--;
+  const c=G.song;G.aside='skip';
+  G.skipNext=drawPlayable();G.skipNext.catch(()=>{});
+  $('fHead').textContent='Skipped';$('fHead').className='verdict skip';
+  $('fNote').textContent='Spent 1 token. This card is discarded.';
+  fillAside(c,p.tl.map(x=>cardHTML(x)).join(''));
+  $('fBack').textContent='Play next song';$('fBack').disabled=false;
+  show('free');
+  if(fAudio)playFree();
+};
+function stopAudio(){if(audio){audio.pause()}clearTimeout(stopTimer);$('disc').classList.remove('spin')}
+$('disc').onclick=()=>{
+  if(!audio)return;
+  if(!audio.paused){stopAudio();$('tStatus').textContent='Paused. Tap to replay';return}
+  audio.currentTime=0;
+  audio.play().then(()=>{
+    $('disc').classList.add('spin');$('tStatus').textContent='Playing…';
+    if(!G.played){G.played=true;updateSkip()}
+    stopTimer=setTimeout(()=>{stopAudio();$('tStatus').textContent='Tap to replay'},G.clip*1000);
+  }).catch(()=>{$('tStatus').textContent='Could not play. Tap again'});
+};
+function cardHTML(c,cls=''){return `<li class="card ${cls}"><span class="year">${esc(c.year)}</span><span><div class="t">${esc(c.title)}</div><div class="a">${esc(c.artist)}</div></span></li>`}
+function renderSlots(p){
+  const tl=p.tl;let h='';
+  for(let i=0;i<=tl.length;i++){
+    const lab=i===0?'Before '+tl[0].year:i===tl.length?'After '+tl[i-1].year:'Between '+tl[i-1].year+' and '+tl[i].year;
+    h+=`<li><button class="slot" type="button" data-s="${i}">${lab}</button></li>`;
+    if(i<tl.length)h+=cardHTML(tl[i]);
+  }
+  $('tTl').innerHTML=h;
+}
+$('tTl').addEventListener('click',e=>{const s=e.target.dataset.s;if(s!=null)place(+s)});
+
+function place(i){
+  stopAudio();
+  G.pick=i;G.chal=[];G.choosing=null;
+  const p=G.players[G.cur];
+  if(!G.tokens||!G.players.some(q=>q!==p&&q.tok>0))return resolve();
+  $('jWho').textContent=p.name;
+  renderJudge();show('judge');
+}
+/* naming is judged after the reveal, once the table can see the card */
+function setNamed(v){
+  const p=G.players[G.cur];
+  if(v&&!G.namedApplied&&p.tok<MAXTOK){p.tok++;G.namedApplied=true}
+  if(!v&&G.namedApplied){p.tok--;G.namedApplied=false}
+  $('nYes').setAttribute('aria-pressed',v);$('nNo').setAttribute('aria-pressed',!v);
+  const capped=v&&!G.namedApplied;
+  $('nNote').hidden=!capped;$('nNote').textContent=p.name+' already has '+MAXTOK+' tokens, the maximum.';
+  renderBoard('reveal');
+}
+$('nYes').onclick=()=>setNamed(true);$('nNo').onclick=()=>setNamed(false);
+function renderJudge(){
+  const cur=G.players[G.cur],taken=new Map(G.chal.map(c=>[c.slot,c.p]));
+  const free=cur.tl.length+1-1-G.chal.length;
+  if(free<=0)G.choosing=null;
+  const can=free>0?G.players.filter(q=>q!==cur&&q.tok>0):[];
+  $('jChal').innerHTML=can.length?can.map(q=>{const k=G.players.indexOf(q),done=G.chal.some(c=>c.p===q);return `<button type="button" data-c="${k}"${done?' disabled':''}>${esc(q.name)}${done?' ✓':''}</button>`}).join(''):(free<=0?'<span class="modeNote">Every other spot is already taken.</span>':'<span class="modeNote">No one else has a token.</span>');
+  const ch=G.choosing!=null?G.players[G.choosing]:null;
+  $('jPick').hidden=!ch;if(ch)$('jPick').textContent=ch.name+': tap where you think it goes';
+  const tl=cur.tl;let s='';
+  for(let i=0;i<=tl.length;i++){
+    const lab=i===0?'Before '+tl[0].year:i===tl.length?'After '+tl[i-1].year:'Between '+tl[i-1].year+' and '+tl[i].year;
+    if(i===G.pick)s+=`<li><button class="slot mine" type="button" disabled>${esc(cur.name)}'s guess</button></li>`;
+    else if(taken.has(i))s+=`<li><button class="slot taken" type="button" disabled>${esc(taken.get(i).name)}'s challenge</button></li>`;
+    else if(ch)s+=`<li><button class="slot" type="button" data-js="${i}">${lab}</button></li>`;
+    if(i<tl.length)s+=cardHTML(tl[i]);
+  }
+  $('jTl').innerHTML=s;
+}
+$('jChal').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.c;if(k!=null){G.choosing=+k;renderJudge()}});
+$('jTl').addEventListener('click',e=>{const s=e.target.dataset.js;if(s!=null&&G.choosing!=null){G.chal.push({p:G.players[G.choosing],slot:+s});G.choosing=null;renderJudge()}});
+$('doReveal').onclick=()=>resolve();
+
+function resolve(){
+  const i=G.pick,p=G.players[G.cur],tl=p.tl,y=G.song.year;
+  const fits=v=>j=>(j===0||tl[j-1].year<=v)&&(j===tl.length||tl[j].year>=v);
+  const ok=fits(y)(i);
+  const notes=[];
+  // challengers each spend a token; the first that fits (fewest cards wins ties) steals
+  let thief=null;
+  if(!ok){const hits=G.chal.filter(c=>fits(y)(c.slot)).sort((a,b)=>a.p.tl.length-b.p.tl.length);thief=hits[0]?.p||null}
+  for(const c of G.chal){c.p.tok--;if(c.p!==thief)notes.push(['r',`${c.p.name}'s challenge missed (−1 token)`])}
+  let shown;
+  if(ok){tl.splice(i,0,G.song);shown=tl.map(c=>cardHTML(c,c===G.song?'new':''))}
+  else{const at=tl.findIndex(c=>c.year>y);const pos=at<0?tl.length:at;shown=tl.map(c=>cardHTML(c));shown.splice(pos,0,cardHTML(G.song,'wrong'))}
+  if(thief){insertSorted(thief.tl,G.song);notes.push(['g',`${thief.name} stole the card!`])}
+  $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
+  $('rVerdict').textContent=ok?'Correct!':'Not quite';
+  $('rVerdict').className='verdict '+(ok?'ok':'bad');
+  $('rYear').textContent=y;setArt($('rArt'),G.song);
+  $('rTitle').textContent=G.song.title;$('rArtist').textContent=G.song.artist;
+  $('rSpot').href='https://open.spotify.com/search/'+encodeURIComponent(G.song.title+' '+G.song.artist);
+  $('rTl').innerHTML=shown.join('');
+  G.winner=p.tl.length>=G.goal?p:(thief&&thief.tl.length>=G.goal?thief:null);
+  const won=!!G.winner;
+  if(G.coop&&!ok)G.lives--;
+  const lost=G.coop&&G.lives<=0;
+  $('rLife').hidden=!(G.coop&&!ok);
+  $('rLife').textContent=lost?'Last life lost!':'−1 life · '+G.lives+' left';
+  $('next').textContent=won||lost?'See results':G.coop?'Next song':'Next player';
+  G.won=won;G.lost=lost;
+  nextPromise=drawPlayable();nextPromise.catch(()=>{});
+  G.namedApplied=false;
+  $('rName').hidden=!G.tokens;$('nName').textContent=p.name;
+  show('reveal');
+  if(G.tokens)setNamed(false);
+  celebrate(ok);
+}
+function celebrate(ok){
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const f=$('flash');f.className='flash';void f.offsetWidth;f.className='flash '+(ok?'ok':'bad');
+  const card=document.querySelector('#reveal .reveal'),v=$('rVerdict');
+  card.classList.remove('ok','bad','shake');v.classList.remove('shake','pop');void card.offsetWidth;
+  card.classList.add(ok?'ok':'bad');
+  if(ok){v.classList.add('pop');if(!calm)confetti()}
+  else{card.classList.add('shake');cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+}
+function confetti(){
+  const c=$('fx'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
+  c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.scale(dpr,dpr);
+  const cols=['#ff2d87','#8a3ffc','#22d3ee','#ffd23f','#2ee59d','#ff7a1a','#fff'];
+  const P=[];for(let i=0;i<160;i++){const left=i%2===0;P.push({x:left?-10:innerWidth+10,y:innerHeight*0.55,vx:(left?1:-1)*(4+Math.random()*9),vy:-(9+Math.random()*10),r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:3+Math.random()*5,c:cols[i%cols.length]})}
+  const t0=performance.now();cancelAnimationFrame(confetti.raf);
+  (function step(t){x.clearRect(0,0,innerWidth,innerHeight);const age=(t-t0)/1000;
+    for(const p of P){p.vy+=.35;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-age/2.6);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+    if(age<2.6)confetti.raf=requestAnimationFrame(step);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
+}
+$('next').onclick=()=>{
+  if(G.coop&&(G.won||G.lost)){
+    const n=G.players[0].tl.length;
+    $('wTitle').textContent=G.won?'You win together!':'Out of lives';
+    $('wScores').innerHTML=`<li><span>Cards in your timeline</span><b>${n} / ${G.goal}</b></li><li><span>Lives left</span><b>${G.lives} / 5</b></li>`;
+    show('win');if(G.won)confetti();return;
+  }
+  if(G.won)return endGame();
+  G.cur=(G.cur+1)%G.players.length;
+  handoff();
+};
+function endGame(){
+  $('wTitle').textContent=G.winner.name+' wins!';
+  $('wScores').innerHTML=scoresHTML();
+  show('win');confetti();
+}
+$('again').onclick=()=>show('setup');
+}
+</script>
+</body>
+</html>
