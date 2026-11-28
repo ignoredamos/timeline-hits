@@ -334,7 +334,16 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const show=id=>{clipStop();if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
-document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
+document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;keepAwake(id!=='setup');placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
+/* keep the screen on while a game is in progress (ignored where unsupported) */
+let wake=null;
+async function keepAwake(on){
+  try{
+    if(on&&!wake&&'wakeLock' in navigator&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}
+    if(!on&&wake){const w=wake;wake=null;await w.release()}
+  }catch(e){wake=null}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake(curScreen!=='setup')});
 const wideMQ=matchMedia('(min-width:900px) and (min-height:600px)');
 let curScreen='setup';
 function placeBoard(id){
