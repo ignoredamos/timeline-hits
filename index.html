@@ -94,6 +94,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .reveal.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok),0 0 30px rgba(46,229,157,.4)}
 .mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:5px;border-radius:16px;background:var(--card);border:2px solid var(--line);margin:4px 0 6px}
 .mode.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mode button{padding:0 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mode button{min-height:44px;background:transparent;color:var(--mute)}
 .mode button[aria-pressed=true]{background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff}
 .modeNote{font-size:14px;color:var(--mute);margin:0 0 8px}
@@ -132,7 +133,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <p class="sub">Hear a clip, place it in your timeline. Pass the phone around.</p>
   <label>Deck</label>
   <div class="mode three" role="group" aria-label="Song deck">
-    <button type="button" data-deck="intl" aria-pressed="true">International</button>
+    <button type="button" data-deck="intl" aria-pressed="true">English</button>
     <button type="button" data-deck="kr" aria-pressed="false">Korean</button>
     <button type="button" data-deck="both" aria-pressed="false">Both</button>
   </div>
@@ -307,7 +308,7 @@ const names=['',''];
 let mode='comp',deckSel='intl';
 function setDeck(d){deckSel=d;document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deck===d));
   const n=d==='intl'?SONGS.length:d==='kr'?KSONGS.length:SONGS.length+KSONGS.length;
-  $('deckNote').textContent=n+' songs'+(d==='intl'?' · Hitster-style mix with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together');}
+  $('deckNote').textContent=n+' songs'+(d==='intl'?' · mostly English-language hits, Hitster-style with an American lean':d==='kr'?' · Korean hits from the 1960s to today':' · both decks shuffled together');}
 document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>setDeck(b.dataset.deck));
 function setMode(m){
   mode=m;
