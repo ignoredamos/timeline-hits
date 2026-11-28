@@ -174,7 +174,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   </div>
   <button class="primary" id="start" type="button">Start game</button>
   <p class="err" id="setupErr"></p>
-  <p class="small">Clips are 30-second previews from Apple's iTunes Search. Each card links to the full song on Spotify after it's revealed.</p>
+  <p class="small">Clips are 30-second previews from Apple's iTunes Search.</p>
 </section>
 
 <section id="handoff" class="screen">
@@ -222,7 +222,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
     <div class="year" id="fYear"></div>
     <div style="font-weight:600;font-size:20px" id="fTitle">Loading…</div>
     <div class="a" id="fArtist"></div>
-    <div class="fctl"><button class="ghost" id="fPlay" type="button" hidden>Play clip</button><a id="fSpot" href="#" target="_blank" rel="noopener" hidden>Open in Spotify ↗</a></div>
+    <div class="fctl"><button class="ghost" id="fPlay" type="button" hidden>Play clip</button></div>
   </div>
   </div>
   <div class="colR"><ul class="tl" id="fTl"></ul></div>
@@ -239,7 +239,6 @@ label{font-weight:600;display:block;margin:18px 0 6px}
     <div class="year" id="rYear"></div>
     <div style="font-weight:600;font-size:20px" id="rTitle"></div>
     <div class="a" id="rArtist"></div>
-    <div class="links"><a id="rSpot" href="#" target="_blank" rel="noopener">Open in Spotify ↗</a></div>
   </div>
   <div class="panel" id="rName" hidden>
     <p class="q">Did <span id="nName"></span> call the title and artist before the reveal?</p>
@@ -401,7 +400,6 @@ function fillAside(c,tlHTML){
   stopFree();
   $('fYear').textContent=c.year;$('fTitle').textContent=c.title;$('fArtist').textContent=c.artist;
   setArt($('fArt'),c);
-  $('fSpot').href='https://open.spotify.com/search/'+encodeURIComponent(c.title+' '+c.artist);$('fSpot').hidden=false;
   $('fTl').innerHTML=tlHTML;
   fAudio=c.preview?new Audio(c.preview):null;$('fPlay').hidden=!fAudio;
 }
@@ -412,7 +410,7 @@ $('buy').onclick=async()=>{
   G.aside='free';$('fHead').textContent='Free card!';$('fHead').className='verdict free';
   $('fNote').textContent='Traded 3 tokens. This card goes straight into your timeline.';
   $('fTitle').textContent='Loading…';$('fArtist').textContent='';$('fYear').textContent='';$('fArt').hidden=true;
-  $('fPlay').hidden=true;$('fSpot').hidden=true;$('fTl').innerHTML='';$('fBack').disabled=true;
+  $('fPlay').hidden=true;$('fTl').innerHTML='';$('fBack').disabled=true;
   show('free');
   let c;
   try{c=await drawPlayable()}catch(e){c=G.deck.pop()}
@@ -545,7 +543,6 @@ function resolve(){
   $('rVerdict').className='verdict '+(ok?'ok':'bad');
   $('rYear').textContent=y;setArt($('rArt'),G.song);
   $('rTitle').textContent=G.song.title;$('rArtist').textContent=G.song.artist;
-  $('rSpot').href='https://open.spotify.com/search/'+encodeURIComponent(G.song.title+' '+G.song.artist);
   $('rTl').innerHTML=shown.join('');
   G.winner=p.tl.length>=G.goal?p:(thief&&thief.tl.length>=G.goal?thief:null);
   const won=!!G.winner;
