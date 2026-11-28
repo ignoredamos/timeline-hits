@@ -693,7 +693,7 @@ $('next').onclick=()=>{
   handoff();
 };
 /* end screen */
-const END_SONGS={win:{id:6781080744,title:'We Are The Champions',artist:'Queen',at:0},lose:{id:6781075002,title:'Another One Bites The Dust',artist:'Queen',at:0}};
+const END_SONGS={win:{id:6781080744,title:'We Are The Champions',artist:'Queen',at:1,end:22},lose:{id:6781075002,title:'Another One Bites The Dust',artist:'Queen',at:0,end:14}};
 const TROPHY_STARS=[[-30,10,12,'#fff'],[-12,-14,18,'#ffd23f'],[50,-22,10,'#22d3ee'],[112,-8,20,'#fff'],[130,40,12,'#ffd23f'],[118,92,16,'#22d3ee'],[-20,84,16,'#ffd23f'],[-38,48,10,'#22d3ee'],[90,118,10,'#fff'],[8,116,12,'#fff']];
 const TROPHY=`<div class="trophy" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z" fill="url(#tg)"/><path d="M18 12H8c0 9 5 14 11 15M46 12h10c0 9-5 14-11 15" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><rect x="28" y="37" width="8" height="10" fill="#f59e0b"/><rect x="18" y="47" width="28" height="8" rx="3" fill="url(#tg)"/><path d="M26 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" transform="translate(6 0) scale(.85)" fill="#fff" opacity=".85"/></svg>${TROPHY_STARS.map(([x,y,s,c],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${c};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join('')}</div>`;
 const ART_BG=[['#ff2d87','#8a3ffc'],['#22d3ee','#2563eb'],['#ffd23f','#ff7a1a'],['#8a3ffc','#22d3ee'],['#ff7a1a','#e11d48']];
@@ -714,9 +714,9 @@ async function endMusic(s){
   try{
     const url=await findPreview(s);if(curScreen!=='win')return;
     b.hidden=false;b.onclick=()=>{if(pOwner===mOwner)clipStop();else endMusic(s)};
-    await clipPlay(url,mOwner,s.at,31-s.at);
+    await clipPlay(url,mOwner,s.at,s.end-s.at+.2);
     clearInterval(mOwner.fade);
-    mOwner.fade=setInterval(()=>{const left=(player.duration||30)-player.currentTime;if(pOwner===mOwner&&left<3)player.volume=Math.max(0,Math.min(1,left/3))},100);
+    mOwner.fade=setInterval(()=>{const left=s.end-player.currentTime;if(pOwner===mOwner&&left<2.5)player.volume=Math.max(0,Math.min(1,left/2.5))},100);
   }catch(e){b.hidden=true}
 }
 function endGame(kind='win'){
