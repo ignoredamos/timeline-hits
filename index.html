@@ -194,6 +194,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .stats:empty{display:none}
 .stats div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
 .stats b{display:block;color:#fff;font-size:15px;margin-top:2px}
+.stats small{display:block;color:var(--bad);font-weight:600;font-size:13px;margin-top:2px}
 .tlh{margin:24px 0 10px;font-size:18px}
 .mini{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .mini li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
@@ -420,7 +421,7 @@ actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Team: ${n} of ${g} cards`,boa
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n} of ${g} cards`+(t==null?'':', '+t+' tokens'),
 stopMusic:'Stop music',playMusic:'Play music',soClose:'So close!',beatDeck:'You beat the deck!',
 lostSub:(n,g)=>`${n} of ${g} cards before the lives ran out`,wonSub:(g,l)=>`${g} cards placed with ${l} ${l===1?'life':'lives'} to spare`,
-bestStreak:'Best streak',inARow:n=>`${n} ${n===1?'card':'cards'} in a row`,noneYet:'None this time',toughest:'Toughest miss',noMisses:'No misses!',
+bestStreak:'Best streak',inARow:n=>`${n} ${n===1?'card':'cards'} in a row`,noneYet:'None this time',toughest:'Biggest miss',yearsOff:n=>`${n} ${n===1?'year':'years'} off`,noMisses:'No misses!',
 teamTl:"Your team's timeline",wins:n=>n+' wins!',winSubTok:(c,t)=>`${c} ${c===1?'card':'cards'} with ${t} ${t===1?'token':'tokens'} left`,
 winSubNoTok:g=>`First to ${g} cards`,tokens:t=>`${t} ${t===1?'token':'tokens'}`,streakOf:(who,m)=>`${who} · ${m} in a row`,
 mostSteals:'Most steals',mostNamed:'Most songs named',countOf:(who,m)=>`${who} · ${m}`,tlOf:n=>n+"'s timeline",nPlayers:n=>n+' players',
@@ -453,7 +454,7 @@ actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`팀: ${n}/${g}장`,boardLives
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n}/${g}장`+(t==null?'':', 토큰 '+t+'개'),
 stopMusic:'음악 끄기',playMusic:'음악 켜기',soClose:'아깝다!',beatDeck:'덱 클리어!',
 lostSub:(n,g)=>`목숨이 다하기 전까지 ${n}/${g}장`,wonSub:(g,l)=>`목숨 ${l}개를 남기고 ${g}장 완성!`,
-bestStreak:'최고 연속 정답',inARow:n=>`${n}장 연속`,noneYet:'이번엔 없음',toughest:'가장 크게 빗나간 노래',noMisses:'실수 없음!',
+bestStreak:'최고 연속 정답',inARow:n=>`${n}장 연속`,noneYet:'이번엔 없음',toughest:'가장 크게 빗나간 노래',yearsOff:n=>`${n}년 차이`,noMisses:'실수 없음!',
 teamTl:'우리 팀 타임라인',wins:n=>n+' 승리!',winSubTok:(c,t)=>`카드 ${c}장 · 토큰 ${t}개 남음`,
 winSubNoTok:g=>`가장 먼저 ${g}장 달성`,tokens:t=>`토큰 ${t}개`,streakOf:(who,m)=>`${who} · ${m}장 연속`,
 mostSteals:'최다 가로채기',mostNamed:'최다 곡 맞히기',countOf:(who,m)=>`${who} · ${m}회`,tlOf:n=>n+'의 타임라인',nPlayers:n=>n+'명 공동',
@@ -897,7 +898,7 @@ const ART_BG=[['#ff2d87','#8a3ffc'],['#22d3ee','#2563eb'],['#ffd23f','#ff7a1a'],
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 function leaders(key){const m=Math.max(...G.players.map(p=>p[key]||0));if(m<=0)return null;const who=G.players.filter(p=>p[key]===m);return {m,names:who.length<=2?who.map(p=>p.name).join(' & '):t('nPlayers',who.length)}}
-function statBox(label,val){return `<div>${esc(label)}<b>${esc(val)}</b></div>`}
+function statBox(label,val,sub){return `<div>${esc(label)}<b>${esc(val)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`}
 function miniTimeline(tl){
   $('wTl').classList.toggle('many',tl.length>12);
   $('wTl').innerHTML=tl.map((c,i)=>{const [a,b]=ART_BG[i%5];return `<li><div class="art" style="background:linear-gradient(135deg,${a},${b})" data-i="${i}">${c.art?`<img src="${esc(c.art)}" alt="">`:'♪'}</div><div><div class="y">${esc(c.year)}</div><div class="t">${esc(c.title)}</div></div></li>`}).join('');
@@ -928,7 +929,7 @@ function endGame(kind='win'){
     $('wSub').textContent=lost?t('lostSub',n,G.goal):t('wonSub',G.goal,G.lives);
     $('wScores').innerHTML=`<li class="${lost?'lost':'first'}"><span class="pl">${lost?'✕':'★'}</span><span class="nm">${esc(t('team'))}</span><span class="sc">${n} / ${G.goal}<small class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></small></span></li>`;
     stats.push(statBox(t('bestStreak'),team.best?t('inARow',team.best):t('noneYet')));
-    stats.push(statBox(t('toughest'),G.toughest?`${G.toughest.title} (${G.toughest.year})`:t('noMisses')));
+    stats.push(statBox(t('toughest'),G.toughest?`${G.toughest.title} (${G.toughest.year})`:t('noMisses'),G.toughest?t('yearsOff',G.toughest.off):''));
     $('wTlh').textContent=t('teamTl');
     miniTimeline(team.tl);
   }else{
