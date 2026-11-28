@@ -146,6 +146,52 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   .split .reveal .year{font-size:44px}
   .split .verdict{font-size:32px;margin:0}
 }
+/* end screen */
+#win .wh{text-align:center}
+#win .wh h1{display:inline-block}
+#win .wh .sub{margin:6px 0 0;font-size:15px}
+.trophy{position:relative;width:96px;height:96px;margin:4px auto 10px;animation:bob 2.6s ease-in-out infinite}
+.trophy svg{width:100%;height:100%;filter:drop-shadow(0 0 14px rgba(255,210,63,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.trophy .star{position:absolute;pointer-events:none;margin:-8px 0 0 -8px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff);animation:twinkle 1.8s ease-in-out infinite}
+.podium{list-style:none;padding:0;margin:22px 0 0}
+.podium li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line)}
+.podium .pl{font:400 18px "Archivo Black",sans-serif;width:42px;flex:none;color:var(--mute)}
+.podium .nm{flex:1;min-width:0;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium .sc{text-align:right;color:var(--yellow);font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.podium .sc small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.podium li.first{background:linear-gradient(135deg,rgba(46,229,157,.25),rgba(34,211,238,.12));border-color:var(--ok);animation:bob 2.6s ease-in-out infinite,glowG 2.6s ease-in-out infinite;margin-bottom:12px}
+.podium li.first .pl{color:var(--yellow);font-size:22px}
+.podium li.first .nm{font-size:19px}
+.podium li.lost{background:linear-gradient(135deg,rgba(255,77,109,.22),rgba(122,31,58,.25));border-color:var(--bad);box-shadow:0 0 0 1px var(--bad),0 0 20px 4px rgba(255,77,109,.35)}
+.podium .sc .lives{font-size:14px;color:var(--pink);letter-spacing:2px}
+#win .wMain{padding-top:16px}
+.stats{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.stats:empty{display:none}
+.stats div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.stats b{display:block;color:#fff;font-size:15px;margin-top:2px}
+.tlh{margin:24px 0 10px;font-size:18px}
+.mini{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mini li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
+.mini .art{width:46px;height:46px;border-radius:8px;flex:none;display:grid;place-items:center;overflow:hidden;color:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.mini .art img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .y{font:400 15px "Archivo Black",sans-serif}
+.mini .t{font-size:12px;color:var(--mute);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini li>div:last-child{min-width:0}
+.wFoot{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.wMusic{min-height:44px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.trophy,.podium li.first{animation:none}.podium li.first{box-shadow:0 0 0 1px var(--ok),0 0 22px 6px rgba(46,229,157,.55)}.trophy .star{animation:none;opacity:.9}}
+@media (min-width:900px) and (min-height:600px){
+  #win{max-width:1180px}
+  #win.on{display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:48px;align-items:start}
+  #win .wMain{grid-column:1;grid-row:1}
+  #win .wFoot{grid-column:1;grid-row:2}
+  #win .wTl{grid-column:2;grid-row:1/span 2}
+  #win .tlh{margin-top:6px}
+  #win .mini{gap:10px}
+  #win .mini.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #win .mini .art{width:64px;height:64px}
+  #win .mini .y{font-size:20px}#win .mini .t{font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){.shake,.pop{animation:none}.flash.bad{animation:flash 1s ease-out forwards}}
 </style>
 </head>
@@ -263,9 +309,17 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 </section>
 
 <section id="win" class="screen">
-  <h1 id="wTitle"></h1>
-  <ul class="scores" id="wScores"></ul>
-  <button class="primary" id="again" type="button">Play again</button>
+  <div class="wMain">
+    <div id="wTrophy"></div>
+    <div class="wh"><h1 id="wTitle"></h1><p class="sub" id="wSub"></p></div>
+    <ul class="podium" id="wScores"></ul>
+    <div class="stats" id="wStats"></div>
+  </div>
+  <div class="wTl"><h2 class="tlh" id="wTlh"></h2><ul class="mini" id="wTl"></ul></div>
+  <div class="wFoot">
+    <button class="ghost wMusic" id="wMusic" type="button" hidden>Stop music</button>
+    <button class="primary" id="again" type="button">Play again</button>
+  </div>
 </section>
 
 </main>
@@ -304,16 +358,19 @@ let G=null,nextPromise=null;
 let player=new Audio();player.preload='auto';
 let pTimer=null,pOwner=null;
 function clipStop(){player.pause();clearTimeout(pTimer);const o=pOwner;pOwner=null;if(o&&o.onStop)o.onStop()}
-async function clipPlay(url,owner){
+async function clipPlay(url,owner,at=0,len=G.clip){
   clipStop();
-  const start=async()=>{if(player.getAttribute('src')!==url)player.src=url;try{player.currentTime=0}catch(e){}await player.play()};
+  const start=async()=>{if(player.getAttribute('src')!==url)player.src=url;player.volume=1;
+    try{player.currentTime=at}catch(e){}
+    if(at&&player.readyState<1)player.addEventListener('loadedmetadata',()=>{try{if(player.currentTime<at-.5)player.currentTime=at}catch(e){}},{once:true});
+    await player.play()};
   try{await start()}
   catch(e){ // rebuild the element once and retry
     try{player.removeAttribute('src');player.load()}catch(_){}
     player=new Audio();player.preload='auto';await start();
   }
   pOwner=owner;if(owner.onStart)owner.onStart();
-  pTimer=setTimeout(clipStop,G.clip*1000);
+  pTimer=setTimeout(clipStop,len*1000);
 }
 
 function jsonp(url){
@@ -401,11 +458,11 @@ $('start').onclick=()=>{
   const deck=buildDeck(pool);
   const coop=mode==='coop';
   const tokens=!coop&&$('useTok').checked;
-  const players=coop?[{name:'Team',tl:[deck.pop()]}]:names.map((n,i)=>({name:n.trim()||'Player '+(i+1),tl:[deck.pop()],tok:tokens?2:0}));
+  const players=coop?[{name:'Team',tl:[deck.pop()],streak:0,best:0,steals:0,named:0,misses:0}]:names.map((n,i)=>({name:n.trim()||'Player '+(i+1),tl:[deck.pop()],tok:tokens?2:0,streak:0,best:0,steals:0,named:0,misses:0}));
   if(deck.length<players.length*goal*0.6){$('setupErr').textContent='Not enough songs for that many players and cards. Lower "Cards to win".';return}
   $('setupErr').textContent='';
   players.forEach(p=>markPlayed(p.tl[0]));
-  G={players,deck,goal,clip,cur:0,song:null,coop,lives:coop?5:0,tokens};
+  G={players,deck,goal,clip,cur:0,song:null,coop,lives:coop?5:0,tokens,toughest:null};
   nextPromise=drawPlayable();
   handoff();
 };
@@ -580,7 +637,11 @@ function resolve(){
   let shown;
   if(ok){tl.splice(i,0,G.song);shown=tl.map(c=>cardHTML(c,c===G.song?'hit':''))}
   else{const at=tl.findIndex(c=>c.year>y);const pos=at<0?tl.length:at;shown=tl.map(c=>cardHTML(c));shown.splice(pos,0,cardHTML(G.song,'miss'))}
-  if(thief){insertSorted(thief.tl,G.song);notes.push(['g',`${thief.name} stole the card!`])}
+  if(ok){p.streak++;p.best=Math.max(p.best,p.streak)}
+  else{p.streak=0;p.misses++;
+    const lo=i>0?tl[i-1].year:-Infinity,hi=i<tl.length?tl[i].year:Infinity,off=y<lo?lo-y:y-hi;
+    if(!G.toughest||off>G.toughest.off)G.toughest={off,title:G.song.title,year:y}}
+  if(thief){insertSorted(thief.tl,G.song);thief.steals++;notes.push(['g',`${thief.name} stole the card!`])}
   $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
   $('rVerdict').textContent=ok?'Correct!':'Not quite';
   $('rVerdict').className='verdict '+(ok?'ok':'bad');
@@ -624,20 +685,71 @@ function confetti(){
     if(age<2.6)confetti.raf=requestAnimationFrame(step);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
 }
 $('next').onclick=()=>{
-  if(G.coop&&(G.won||G.lost)){
-    const n=G.players[0].tl.length;
-    $('wTitle').textContent=G.won?'You win together!':'Out of lives';
-    $('wScores').innerHTML=`<li><span>Cards in your timeline</span><b>${n} / ${G.goal}</b></li><li><span>Lives left</span><b>${G.lives} / 5</b></li>`;
-    show('win');if(G.won)confetti();return;
-  }
+  const p=G.players[G.cur];
+  if(G.tokens&&$('nYes').getAttribute('aria-pressed')==='true')p.named++;
+  if(G.coop&&(G.won||G.lost))return endGame(G.won?'coopWin':'coopLose');
   if(G.won)return endGame();
   G.cur=(G.cur+1)%G.players.length;
   handoff();
 };
-function endGame(){
-  $('wTitle').textContent=G.winner.name+' wins!';
-  $('wScores').innerHTML=scoresHTML();
-  show('win');confetti();
+/* end screen */
+const END_SONGS={win:{id:6781080744,title:'We Are The Champions',artist:'Queen',at:0},lose:{id:6781075002,title:'Another One Bites The Dust',artist:'Queen',at:0}};
+const TROPHY_STARS=[[-30,10,12,'#fff'],[-12,-14,18,'#ffd23f'],[50,-22,10,'#22d3ee'],[112,-8,20,'#fff'],[130,40,12,'#ffd23f'],[118,92,16,'#22d3ee'],[-20,84,16,'#ffd23f'],[-38,48,10,'#22d3ee'],[90,118,10,'#fff'],[8,116,12,'#fff']];
+const TROPHY=`<div class="trophy" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z" fill="url(#tg)"/><path d="M18 12H8c0 9 5 14 11 15M46 12h10c0 9-5 14-11 15" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><rect x="28" y="37" width="8" height="10" fill="#f59e0b"/><rect x="18" y="47" width="28" height="8" rx="3" fill="url(#tg)"/><path d="M26 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" transform="translate(6 0) scale(.85)" fill="#fff" opacity=".85"/></svg>${TROPHY_STARS.map(([x,y,s,c],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${c};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join('')}</div>`;
+const ART_BG=[['#ff2d87','#8a3ffc'],['#22d3ee','#2563eb'],['#ffd23f','#ff7a1a'],['#8a3ffc','#22d3ee'],['#ff7a1a','#e11d48']];
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+function leaders(key){const m=Math.max(...G.players.map(p=>p[key]||0));if(m<=0)return null;const who=G.players.filter(p=>p[key]===m);return {m,names:who.length<=2?who.map(p=>p.name).join(' & '):who.length+' players'}}
+function statBox(label,val){return `<div>${esc(label)}<b>${esc(val)}</b></div>`}
+function miniTimeline(tl){
+  $('wTl').classList.toggle('many',tl.length>12);
+  $('wTl').innerHTML=tl.map((c,i)=>{const [a,b]=ART_BG[i%5];return `<li><div class="art" style="background:linear-gradient(135deg,${a},${b})" data-i="${i}">${c.art?`<img src="${esc(c.art)}" alt="">`:'♪'}</div><div><div class="y">${esc(c.year)}</div><div class="t">${esc(c.title)}</div></div></li>`}).join('');
+  // starting cards were never played, so fetch their art now
+  tl.forEach((c,i)=>{if(c.art)return;findPreview(c).then(()=>{const el=document.querySelector(`#wTl .art[data-i="${i}"]`);if(el&&c.art&&curScreen==='win')el.innerHTML=`<img src="${esc(c.art)}" alt="">`}).catch(()=>{})});
+  $('wTl').querySelectorAll('img').forEach(im=>im.onerror=()=>{im.parentNode.textContent='♪'});
+}
+const mOwner={onStart(){$('wMusic').textContent='Stop music'},onStop(){clearInterval(mOwner.fade);player.volume=1;$('wMusic').textContent='Play music'}};
+async function endMusic(s){
+  const b=$('wMusic');b.hidden=true;
+  try{
+    const url=await findPreview(s);if(curScreen!=='win')return;
+    b.hidden=false;b.onclick=()=>{if(pOwner===mOwner)clipStop();else endMusic(s)};
+    await clipPlay(url,mOwner,s.at,31-s.at);
+    clearInterval(mOwner.fade);
+    mOwner.fade=setInterval(()=>{const left=(player.duration||30)-player.currentTime;if(pOwner===mOwner&&left<3)player.volume=Math.max(0,Math.min(1,left/3))},100);
+  }catch(e){b.hidden=true}
+}
+function endGame(kind='win'){
+  const coop=kind!=='win',lost=kind==='coopLose';
+  const team=G.players[0],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('wTrophy').innerHTML=lost?'':TROPHY;
+  let stats=[];
+  if(coop){
+    const n=team.tl.length;
+    $('wTitle').textContent=lost?'So close!':'You beat the deck!';
+    $('wSub').textContent=lost?`${n} of ${G.goal} cards before the lives ran out`:`${G.goal} cards placed with ${plural(G.lives,'life').replace('lifes','lives')} to spare`;
+    $('wScores').innerHTML=`<li class="${lost?'lost':'first'}"><span class="pl">${lost?'✕':'★'}</span><span class="nm">Team</span><span class="sc">${n} / ${G.goal}<small class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></small></span></li>`;
+    stats.push(statBox('Best streak',team.best?plural(team.best,'card')+' in a row':'None this time'));
+    stats.push(statBox('Toughest miss',G.toughest?`${G.toughest.title} (${G.toughest.year})`:'No misses!'));
+    $('wTlh').textContent="Your team's timeline";
+    miniTimeline(team.tl);
+  }else{
+    const w=G.winner;
+    const rest=G.players.filter(p=>p!==w).sort((a,b)=>b.tl.length-a.tl.length||(b.tok||0)-(a.tok||0));
+    $('wTitle').textContent=w.name+' wins!';
+    $('wSub').textContent=G.tokens?`${plural(w.tl.length,'card')} with ${plural(w.tok,'token')} left`:`First to ${G.goal} cards`;
+    $('wScores').innerHTML=[w,...rest].map((p,k)=>`<li${k?'':' class="first"'}><span class="pl">${ordinal(k+1)}</span><span class="nm">${esc(p.name)}</span><span class="sc">${p.tl.length} / ${G.goal}${G.tokens?`<small>${plural(p.tok,'token')}</small>`:''}</span></li>`).join('');
+    const st=leaders('best');if(st)stats.push(statBox('Best streak',`${st.names} · ${st.m} in a row`));
+    const sl=leaders('steals'),nm=leaders('named');
+    if(sl)stats.push(statBox('Most steals',`${sl.names} · ${sl.m}`));
+    else if(nm)stats.push(statBox('Most songs named',`${nm.names} · ${nm.m}`));
+    $('wTlh').textContent=w.name+"'s timeline";
+    miniTimeline(w.tl);
+  }
+  $('wStats').innerHTML=stats.join('');
+  show('win');
+  if(!lost&&!calm)confetti();
+  endMusic(lost?END_SONGS.lose:END_SONGS.win);
 }
 $('again').onclick=()=>show('setup');
 }
