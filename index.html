@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timeline Hits</title>
+<meta name="theme-color" content="#0b0618">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Timeline Hits">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +95,18 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .scores li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .scores b{font-variant-numeric:tabular-nums;color:var(--yellow)}
 .small{font-size:13px;color:var(--mute);margin-top:24px}
+.rulesLink{text-align:center;margin-top:8px}
+.link{background:none;min-height:40px;padding:0 8px;color:var(--mute);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.resume{background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(138,63,252,.16));border:1px solid var(--cyan);border-radius:16px;padding:14px 16px;margin:4px 0 18px}
+.resume b{display:block;font-size:17px}.resume span{color:var(--mute);font-size:14px}
+.resume .row{display:flex;gap:10px;margin-top:12px}.resume .row button{flex:1;min-height:48px;font-size:16px;box-shadow:none}
+#rules h2{margin:8px 0 6px}
+.rulesBody h3{font:400 17px "Archivo Black",sans-serif;margin:22px 0 6px;color:var(--yellow)}
+.rulesBody p,.rulesBody li{color:#e9e0fb;line-height:1.55}
+.rulesBody p{margin:0 0 8px}
+.rulesBody ol,.rulesBody ul{margin:0 0 8px;padding-left:22px}.rulesBody li{margin-bottom:6px}
+.rulesBody b{color:#fff}
+#rulesBack{margin-top:22px}
 .err{color:var(--bad);font-weight:600}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 .flash{position:fixed;inset:0;pointer-events:none;z-index:19;opacity:0}
@@ -131,7 +151,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 /* Wide screens (landscape tablets, laptops, TVs): controls left, timeline right. Phones are unaffected. */
 @media (min-width:900px) and (min-height:600px){
   main{max-width:1180px;padding-top:16px}
-  #setup,#handoff,#win{max-width:560px;margin:0 auto}
+  #setup,#handoff,#win,#rules{max-width:560px;margin:0 auto}
   .screen.split.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
   .split .colL{grid-column:1;grid-row:1;position:sticky;top:16px}
   .split .foot{grid-column:1;grid-row:2;position:sticky;top:16px;align-self:start}
@@ -203,6 +223,10 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <section id="setup" class="screen on">
   <h1>Timeline Hits</h1>
   <p class="sub">Hear a clip, place it in your timeline. Pass the phone around.</p>
+  <div class="resume" id="resume" hidden>
+    <b>Game in progress</b><span id="resumeInfo"></span>
+    <div class="row"><button class="primary" id="resumeGo" type="button">Resume game</button><button class="ghost" id="resumeDrop" type="button">Discard</button></div>
+  </div>
   <label>Deck</label>
   <div class="mode three" role="group" aria-label="Song deck">
     <button type="button" data-deck="intl" aria-pressed="true">English</button>
@@ -229,6 +253,33 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <button class="primary" id="start" type="button">Start game</button>
   <p class="err" id="setupErr"></p>
   <p class="small">Clips are 30-second previews from Apple's iTunes Search.</p>
+  <p class="small rulesLink"><button class="link" id="rulesOpen" type="button">How to play</button></p>
+</section>
+
+<section id="rules" class="screen">
+  <h2>How to play</h2>
+  <div class="rulesBody">
+    <h3>The goal</h3>
+    <p>Build a timeline of songs in order of release year. The first player to reach the target number of cards wins.</p>
+    <h3>Your turn</h3>
+    <ol>
+      <li>Tap the record to hear a song. Don't show anyone the screen.</li>
+      <li>Decide when it came out, then tap the gap in your timeline where it fits.</li>
+      <li>The year is revealed. If it's in the right spot, you keep the card. If not, it's discarded.</li>
+    </ol>
+    <p>Songs from the same year can go on either side of each other. You never have to guess the exact year, only the order.</p>
+    <h3>Tokens</h3>
+    <p>Everyone starts with 2 tokens and can hold up to 5.</p>
+    <ul>
+      <li><b>Earn one</b> by calling out the title and artist before the reveal. The group judges it once the card is shown.</li>
+      <li><b>Skip (1 token):</b> discard the song and get a new one.</li>
+      <li><b>Challenge (1 token):</b> after a player places a card, tap your name and pick a different gap. If they're wrong and you're right, you steal the card. If several players challenge, the one with the fewest cards wins it. Only one challenger per gap.</li>
+      <li><b>Free card (3 tokens):</b> before the song is played, trade 3 tokens for a card that goes straight into your timeline. You still play your turn afterwards.</li>
+    </ul>
+    <h3>Co-op</h3>
+    <p>Everyone plays as one team on a shared timeline. Agree on each answer together. You have 5 lives and lose one for every wrong card. Reach the target before they run out.</p>
+  </div>
+  <button class="primary" id="rulesBack" type="button">Back</button>
 </section>
 
 <section id="handoff" class="screen">
@@ -334,7 +385,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const show=id=>{clipStop();if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
-document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;keepAwake(id!=='setup');placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
+document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;keepAwake(id!=='setup'&&id!=='rules');placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
 /* keep the screen on while a game is in progress (ignored where unsupported) */
 let wake=null;
 async function keepAwake(on){
@@ -343,7 +394,7 @@ async function keepAwake(on){
     if(!on&&wake){const w=wake;wake=null;await w.release()}
   }catch(e){wake=null}
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake(curScreen!=='setup')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake(curScreen!=='setup'&&curScreen!=='rules')});
 const wideMQ=matchMedia('(min-width:900px) and (min-height:600px)');
 let curScreen='setup';
 function placeBoard(id){
@@ -351,7 +402,7 @@ function placeBoard(id){
   if(col){if(b.parentElement!==col)col.prepend(b)}else if(b.parentElement!==m)m.prepend(b);
 }
 wideMQ.addEventListener('change',()=>{placeBoard(curScreen);renderBoard(curScreen)});
-function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win';b.classList.toggle('on',!!on);if(!on)return;
+function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win'&&id!=='rules';b.classList.toggle('on',!!on);if(!on)return;
   const tile=(cls,label,name,score)=>`<span class="chip${cls}" aria-label="${label}"><span class="nm">${esc(name)}</span><span class="sc">${score}</span></span>`;
   let tiles;
   if(G.coop)tiles=[tile(' team',`Team: ${G.players[0].tl.length} of ${G.goal} cards`,'Team',`<b>${G.players[0].tl.length}/${G.goal}</b>`),
@@ -437,6 +488,50 @@ async function drawPlayable(){
   throw new Error('Could not load songs. Check your internet connection.');
 }
 
+/* save the game between turns so a refresh or closed tab doesn't lose it */
+const SKEY='th_save';
+const slim=s=>({title:s.title,artist:s.artist,year:s.year,id:s.id,...(s.k?{k:1}:{}),...(s.art?{art:s.art}:{})});
+function saveGame(cur){
+  try{
+    const players=G.players.map(p=>({...p,tl:p.tl.map(slim)}));
+    localStorage.setItem(SKEY,JSON.stringify({v:1,at:Date.now(),deckSel,G:{players,deck:G.deck.map(slim),goal:G.goal,clip:G.clip,cur,coop:G.coop,lives:G.lives,tokens:G.tokens,toughest:G.toughest}}));
+  }catch(e){}
+}
+function clearSave(){try{localStorage.removeItem(SKEY)}catch(e){}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SKEY));return s&&s.v===1&&s.G&&s.G.players?s:null}catch(e){return null}}
+function showResume(){
+  const s=loadSave();$('resume').hidden=!s;if(!s)return;
+  const g=s.G,who=g.players[g.cur]||g.players[0];
+  $('resumeInfo').textContent=g.coop?`Co-op · ${g.players[0].tl.length} of ${g.goal} cards · ${g.lives} ${g.lives===1?'life':'lives'} left`:`${g.players.length} players · ${who.name}'s turn · first to ${g.goal}`;
+}
+$('resumeGo').onclick=()=>{
+  const s=loadSave();if(!s){showResume();return}
+  G={...s.G,song:null};deckSel=s.deckSel||deckSel;
+  nextPromise=drawPlayable();nextPromise.catch(()=>{});
+  handoff();
+};
+$('resumeDrop').onclick=()=>{clearSave();showResume()};
+$('rulesOpen').onclick=()=>show('rules');
+$('rulesBack').onclick=()=>{show('setup');showResume()};
+
+/* sound effects, generated in code (no audio files) */
+let sfxCtx=null;
+function sfx(ok){
+  try{
+    sfxCtx=sfxCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const c=sfxCtx;if(c.state==='suspended')c.resume();
+    const t=c.currentTime+.01,out=c.createGain();
+    const note=(f,start,len,type='triangle',to=null)=>{
+      const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,start);
+      if(to)o.frequency.exponentialRampToValueAtTime(to,start+len);
+      g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(1,start+.012);g.gain.exponentialRampToValueAtTime(.001,start+len);
+      o.connect(g);g.connect(out);o.start(start);o.stop(start+len+.05)};
+    if(ok){out.gain.value=.22;out.connect(c.destination);note(880,t,.16);note(1318.5,t+.11,.32)}
+    else{const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;out.gain.value=.16;out.connect(lp);lp.connect(c.destination);
+      note(196,t,.42,'sawtooth',98);note(207.7,t,.42,'sawtooth',104)}
+  }catch(e){}
+}
+
 /* setup */
 const names=['',''];
 let mode='comp',deckSel='intl';
@@ -472,6 +567,7 @@ $('start').onclick=()=>{
   $('setupErr').textContent='';
   players.forEach(p=>markPlayed(p.tl[0]));
   G={players,deck,goal,clip,cur:0,song:null,coop,lives:coop?5:0,tokens,toughest:null};
+  saveGame(0);
   nextPromise=drawPlayable();
   handoff();
 };
@@ -605,6 +701,7 @@ function setNamed(v){
   if(!v&&G.namedApplied){p.tok--;G.namedApplied=false}
   $('nYes').setAttribute('aria-pressed',v);$('nNo').setAttribute('aria-pressed',!v);
   const capped=v&&!G.namedApplied;
+  if(!G.won&&!G.lost&&G.nextCur!=null)saveGame(G.nextCur);
   $('nNote').hidden=!capped;$('nNote').textContent=p.name+' already has '+MAXTOK+' tokens, the maximum.';
   renderBoard('reveal');
 }
@@ -665,6 +762,8 @@ function resolve(){
   $('rLife').textContent=lost?'Last life lost!':'−1 life · '+G.lives+' left';
   $('next').textContent=won||lost?'See results':G.coop?'Next song':'Next player';
   G.won=won;G.lost=lost;
+  G.nextCur=G.coop?0:(G.cur+1)%G.players.length;
+  if(won||lost)clearSave();else saveGame(G.nextCur);
   nextPromise=drawPlayable();nextPromise.catch(()=>{});
   G.namedApplied=false;
   $('rName').hidden=!G.tokens;$('nName').textContent=p.name;
@@ -675,6 +774,7 @@ function resolve(){
   if(G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{});
 }
 function celebrate(ok){
+  sfx(ok);
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const f=$('flash');f.className='flash';void f.offsetWidth;f.className='flash '+(ok?'ok':'bad');
   const card=document.querySelector('#reveal .reveal'),v=$('rVerdict');
@@ -699,6 +799,7 @@ $('next').onclick=()=>{
   if(G.coop&&(G.won||G.lost))return endGame(G.won?'coopWin':'coopLose');
   if(G.won)return endGame();
   G.cur=(G.cur+1)%G.players.length;
+  saveGame(G.cur);
   handoff();
 };
 /* end screen */
@@ -729,6 +830,7 @@ async function endMusic(s){
   }catch(e){b.hidden=true}
 }
 function endGame(kind='win'){
+  clearSave();
   const coop=kind!=='win',lost=kind==='coopLose';
   const team=G.players[0],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('wTrophy').innerHTML=lost?'':TROPHY;
@@ -760,7 +862,8 @@ function endGame(kind='win'){
   if(!lost&&!calm)confetti();
   endMusic(lost?END_SONGS.lose:END_SONGS.win);
 }
-$('again').onclick=()=>show('setup');
+$('again').onclick=()=>{show('setup');showResume()};
+showResume();
 }
 </script>
 </body>
