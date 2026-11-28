@@ -96,7 +96,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .scores b{font-variant-numeric:tabular-nums;color:var(--yellow)}
 .small{font-size:13px;color:var(--mute);margin-top:24px}
 .rulesLink{text-align:center;margin-top:8px}
-.langSw{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px}
+.langSw{display:flex;justify-content:center;gap:4px;margin:4px 0 8px}
 .langSw button{min-height:34px;padding:0 12px;font-size:13px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--mute)}
 .langSw button[aria-pressed="true"]{background:var(--card);border-color:var(--cyan);color:#fff}
 :lang(ko) .rulesBody p,:lang(ko) .rulesBody li{word-break:keep-all}
@@ -188,6 +188,19 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .podium li.first .pl{color:var(--yellow);font-size:22px}
 .podium li.first .nm{font-size:19px}
 .podium li.lost{background:linear-gradient(135deg,rgba(255,77,109,.22),rgba(122,31,58,.25));border-color:var(--bad);box-shadow:0 0 0 1px var(--bad),0 0 20px 4px rgba(255,77,109,.35)}
+.podium li.coopRes{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:16px 18px}
+.crCards,.crLives{display:flex;flex-direction:column;min-width:0}
+.crCards,.crLives{align-self:stretch;justify-content:space-between}
+.crLives{align-items:flex-end;text-align:right}
+.crHearts{padding-top:8px}
+.crBig{font:400 44px/1 "Archivo Black","Black Han Sans",sans-serif;color:var(--yellow)}
+.crBig small{font-size:22px;color:var(--mute);margin-left:2px}
+.crLbl{color:#e9e0fb;font-size:14px;font-weight:600;margin-top:6px}
+.crBar{display:block;grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:2px;overflow:hidden}
+.crBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--cyan))}
+.lost .crBar i{background:linear-gradient(90deg,var(--pink),var(--bad))}
+.crHearts{font-size:26px;letter-spacing:3px;color:var(--pink);text-shadow:0 0 10px rgba(255,45,135,.6);line-height:1}
+.crHearts i{font-style:normal;color:rgba(255,255,255,.18);text-shadow:none}
 .podium .sc .lives{font-size:14px;color:var(--pink);letter-spacing:2px}
 #win .wMain{padding-top:16px}
 .stats{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
@@ -235,7 +248,6 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <div class="board" id="board" aria-label="Scores"></div>
 
 <section id="setup" class="screen on">
-  <div class="langSw" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
   <h1>Timeline Hits</h1>
   <p class="sub" data-t="tagline">Hear the hit. Build your timeline.</p>
   <div class="resume" id="resume" hidden>
@@ -269,6 +281,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <p class="err" id="setupErr"></p>
   <p class="small" data-t="credit">Clips are 30-second previews from Apple's iTunes Search.</p>
   <p class="small rulesLink"><button class="link" id="rulesOpen" type="button" data-t="howTo">How to play</button></p>
+  <div class="langSw" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
 </section>
 
 <section id="rules" class="screen">
@@ -427,7 +440,7 @@ lifeLeft:n=>'−1 life · '+n+' left',nextSong:'Next song',nextPlayer:'Next play
 actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Team: ${n} of ${g} cards`,boardLives:n=>`${n} of 5 lives left`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n} of ${g} cards`+(t==null?'':', '+t+' tokens'),
 stopMusic:'Stop music',playMusic:'Play music',soClose:'So close!',beatDeck:'You beat the deck!',
-lostSub:(n,g)=>`${n} of ${g} cards before the lives ran out`,wonSub:(g,l)=>`${g} cards placed with ${l} ${l===1?'life':'lives'} to spare`,
+lostSub:'Out of lives',wonSub:'Teamwork pays off!',cardsPlaced:'cards placed',cardsShort:n=>`${n} ${n===1?'card':'cards'} short`,livesLeft:n=>n?`${n} ${n===1?'life':'lives'} left`:'No lives left',
 bestStreak:'Best streak',inARow:n=>`${n} ${n===1?'card':'cards'} in a row`,noneYet:'None this time',toughest:'Biggest miss',yearsOff:n=>`${n} ${n===1?'year':'years'} off`,noMisses:'No misses!',
 teamTl:"Your team's timeline",wins:n=>n+' wins!',winSubTok:(c,t)=>`${c} ${c===1?'card':'cards'} with ${t} ${t===1?'token':'tokens'} left`,
 winSubNoTok:g=>`First to ${g} cards`,tokens:t=>`${t} ${t===1?'token':'tokens'}`,streakOf:(who,m)=>`${who} · ${m} in a row`,
@@ -460,7 +473,7 @@ lifeLeft:n=>'목숨 −1 · '+n+'개 남음',nextSong:'다음 노래',nextPlayer
 actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`팀: ${n}/${g}장`,boardLives:n=>`목숨 5개 중 ${n}개 남음`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n}/${g}장`+(t==null?'':', 토큰 '+t+'개'),
 stopMusic:'음악 끄기',playMusic:'음악 켜기',soClose:'아깝다!',beatDeck:'덱 클리어!',
-lostSub:(n,g)=>`목숨이 다하기 전까지 ${n}/${g}장`,wonSub:(g,l)=>`목숨 ${l}개를 남기고 ${g}장 완성!`,
+lostSub:'목숨을 모두 잃었어요',wonSub:'팀워크 최고!',cardsPlaced:'완성한 카드',cardsShort:n=>`${n}장 모자라요`,livesLeft:n=>n?`목숨 ${n}개 남음`:'남은 목숨 없음',
 bestStreak:'최고 연속 정답',inARow:n=>`${n}장 연속`,noneYet:'이번엔 없음',toughest:'가장 크게 빗나간 노래',yearsOff:n=>`${n}년 차이`,noMisses:'실수 없음!',
 teamTl:'우리 팀 타임라인',wins:n=>n+' 승리!',winSubTok:(c,t)=>`카드 ${c}장 · 토큰 ${t}개 남음`,
 winSubNoTok:g=>`가장 먼저 ${g}장 달성`,tokens:t=>`토큰 ${t}개`,streakOf:(who,m)=>`${who} · ${m}장 연속`,
@@ -942,8 +955,8 @@ function endGame(kind='win'){
   if(coop){
     const n=team.tl.length;
     $('wTitle').textContent=t(lost?'soClose':'beatDeck');
-    $('wSub').textContent=lost?t('lostSub',n,G.goal):t('wonSub',G.goal,G.lives);
-    $('wScores').innerHTML=`<li class="${lost?'lost':'first'}"><span class="pl">${lost?'✕':'★'}</span><span class="nm">${esc(t('team'))}</span><span class="sc">${n} / ${G.goal}<small class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></small></span></li>`;
+    $('wSub').textContent=t(lost?'lostSub':'wonSub');
+    $('wScores').innerHTML=`<li class="coopRes ${lost?'lost':'first'}"><div class="crCards"><span class="crBig">${n}<small>/${G.goal}</small></span><span class="crLbl">${esc(lost?t('cardsShort',G.goal-n):t('cardsPlaced'))}</span></div><div class="crLives"><span class="crHearts">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span><span class="crLbl">${esc(t('livesLeft',G.lives))}</span></div><span class="crBar"><i style="width:${Math.round(100*Math.min(n,G.goal)/G.goal)}%"></i></span></li>`;
     stats.push(statBox(t('bestStreak'),team.best?t('inARow',team.best):t('noneYet')));
     stats.push(statBox(t('toughest'),G.toughest?`${G.toughest.title} (${G.toughest.year})`:t('noMisses'),G.toughest?t('yearsOff',G.toughest.off):''));
     $('wTlh').textContent=t('teamTl');
