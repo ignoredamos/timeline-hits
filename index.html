@@ -192,6 +192,8 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .chal{display:flex;flex-wrap:wrap;gap:8px}
 .chal button{background:rgba(255,45,135,.16);border:2px solid var(--pink)}
 .chal button[disabled]{opacity:.4}
+.chalOpen{display:inline-flex;align-items:center;gap:10px;margin:14px 0;padding:0 20px;min-height:48px;border-radius:99px;background:rgba(255,45,135,.16);border:2px solid var(--pink);color:var(--ink,#fff);font-weight:700;font-size:16px}
+.chalOpen::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-3px) rotate(45deg)}
 .slot.taken,.slot.mine{border-style:solid;color:var(--ink);opacity:.75;cursor:default}
 .slot.mine{border-color:var(--yellow)}.slot.taken{border-color:var(--pink)}
 .notes{list-style:none;padding:0;margin:0 0 8px;font-weight:600}
@@ -387,7 +389,8 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <div class="colL">
   <span class="who" id="jWho"></span>
   <h2 data-t="beforeReveal">Before the reveal</h2>
-  <div class="panel">
+  <button class="chalOpen" id="chalOpen" type="button" data-t="chalOpen">Challenge?</button>
+  <div class="panel" id="chalPanel">
     <p class="q" data-t="anyChal">Did anyone CHALLENGE?</p>
     <p class="modeNote" data-t="chalNote">Spend 1 token and pick where you think it really goes. Right spot steals the card.</p>
     <div class="chal" id="jChal"></div>
@@ -468,7 +471,7 @@ deck:'Deck',deckIntl:'English',deckKr:'Korean',deckBoth:'Both',mode:'Mode',comp:
 useTokLbl:'Use tokens',useTokNote:'Start with 2. Earn one for naming the artist and title. Spend one to skip or steal, or three for a free card.',
 goal:'Cards to win',clip:'Clip seconds',start:'Start game',credit:"Clips are 30-second previews from Apple's iTunes Search.",howTo:'How to play',back:'Back',
 whenReleased:'When was this released?',playClip:'Play clip',pause:'Pause',skipBtn:'Skip song<br><small>1 token</small>',buyBtn:'Free card<br><small>3 tokens</small>',
-tapWhere:'Tap where it goes in your timeline.',beforeReveal:'Before the reveal',anyChal:'Did anyone CHALLENGE?',
+tapWhere:'Tap where it goes in your timeline.',beforeReveal:'Before the reveal',anyChal:'Did anyone CHALLENGE?',chalOpen:'Challenge?',
 chalNote:'Spend 1 token and pick where you think it really goes. Right spot steals the card.',reveal:'Reveal',nYes:'Yes, +1 token',nNo:'No',again:'Play again',
 deckNote:(n,d)=>n+' songs'+(d==='intl'?' · hits from the 1900s to today':d==='kr'?' · hits from the 1960s to today':' · both decks shuffled together'),
 modeComp:'Everyone builds their own timeline. First to the target wins.',
@@ -501,7 +504,7 @@ deck:'덱',deckIntl:'팝송',deckKr:'가요',deckBoth:'전체',mode:'모드',com
 useTokLbl:'토큰 사용',useTokNote:'2개로 시작해요. 가수와 제목을 맞히면 1개를 받아요. 1개로 건너뛰기·가로채기, 3개로 무료 카드를 받을 수 있어요.',
 goal:'목표 카드 수',clip:'재생 시간(초)',start:'게임 시작',credit:'노래는 Apple iTunes의 30초 미리듣기를 사용해요.',howTo:'게임 방법',back:'돌아가기',
 whenReleased:'이 노래는 언제 나왔을까요?',playClip:'노래 듣기',pause:'일시정지',skipBtn:'노래 건너뛰기<br><small>토큰 1개</small>',buyBtn:'무료 카드<br><small>토큰 3개</small>',
-tapWhere:'타임라인에서 들어갈 자리를 누르세요.',beforeReveal:'공개 전',anyChal:'챌린지할 사람?',
+tapWhere:'타임라인에서 들어갈 자리를 누르세요.',beforeReveal:'공개 전',anyChal:'챌린지할 사람?',chalOpen:'챌린지?',
 chalNote:'토큰 1개를 내고 진짜 자리라고 생각하는 곳을 고르세요. 맞히면 카드를 가로챕니다.',reveal:'공개',nYes:'네, 토큰 +1',nNo:'아니요',again:'다시 하기',
 deckNote:(n,d)=>n+'곡'+(d==='intl'?' · 1900년대부터 지금까지의 히트곡':d==='kr'?' · 1960년대부터 지금까지의 히트곡':' · 두 덱을 섞어서 플레이'),
 modeComp:'각자 자기 타임라인을 만들어요. 목표 카드 수에 먼저 도달하면 승리!',
@@ -855,7 +858,7 @@ $('tTl').addEventListener('click',e=>{const s=e.target.dataset.s;if(s!=null)plac
 
 function place(i){
   stopAudio();
-  G.pick=i;G.chal=[];G.choosing=null;
+  G.pick=i;G.chal=[];G.choosing=null;G.chalShown=false;
   const p=G.players[G.cur];
   if(!G.tokens||!G.players.some(q=>q!==p&&q.tok>0))return resolve();
   $('jWho').textContent=p.name;
@@ -879,6 +882,8 @@ function renderJudge(){
   if(free<=0)G.choosing=null;
   const can=free>0?G.players.filter(q=>q!==cur&&q.tok>0):[];
   $('jChal').innerHTML=can.length?can.map(q=>{const k=G.players.indexOf(q),done=G.chal.some(c=>c.p===q);return `<button type="button" data-c="${k}"${done?' disabled':''}>${esc(q.name)}${done?' ✓':''}</button>`}).join(''):(free<=0?`<span class="modeNote">${t('allTaken')}</span>`:`<span class="modeNote">${t('noTokens')}</span>`);
+  const open=G.chalShown||G.chal.length>0;
+  $('chalOpen').hidden=open||!can.length;$('chalPanel').hidden=!open;
   const ch=G.choosing!=null?G.players[G.choosing]:null;
   $('jPick').hidden=!ch;if(ch)$('jPick').textContent=t('pickSpot',ch.name);
   const tl=cur.tl;let s='';
@@ -894,6 +899,7 @@ function renderJudge(){
 }
 $('jChal').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.c;if(k!=null){G.choosing=+k;renderJudge()}});
 $('jTl').addEventListener('click',e=>{const s=e.target.dataset.js;if(s!=null&&G.choosing!=null){G.chal.push({p:G.players[G.choosing],slot:+s});G.choosing=null;renderJudge()}});
+$('chalOpen').onclick=()=>{G.chalShown=true;renderJudge()};
 $('doReveal').onclick=()=>resolve();
 const rOwner={onStart(){badge('r',false)},onStop(){badge('r',!!(G.song&&G.song.preview))}};
 cardTap($('rCard'),()=>{if(pOwner===rOwner){clipStop();return}if(G.song&&G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{badge('r',true)})});
