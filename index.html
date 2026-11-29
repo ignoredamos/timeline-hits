@@ -88,6 +88,14 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .reveal{background:linear-gradient(135deg,rgba(255,45,135,.22),rgba(138,63,252,.22));border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
 .reveal .art{display:block;width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;margin:0 auto 14px;border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.12);background:var(--card)}
 .reveal .art[hidden]{display:none}
+.reveal{position:relative}
+.tapCard{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.tapCard:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.artWrap{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.artWrap.noart{position:static}
+.playBadge{position:absolute;right:22px;bottom:30px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding-left:3px;box-sizing:border-box;font-size:18px;color:#fff;background:rgba(11,6,24,.72);border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+.artWrap.noart .playBadge{top:14px;right:14px;bottom:auto}
+.playBadge[hidden]{display:none}
 .reveal .year{font-size:56px;color:var(--yellow)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .links a{color:var(--cyan);font-weight:600}
@@ -350,12 +358,11 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <div class="colL">
   <p class="verdict free" id="fHead">Free card!</p>
   <p class="modeNote" id="fNote">Traded 3 tokens. This card goes straight into your timeline.</p>
-  <div class="reveal">
-    <img class="art" id="fArt" alt="" hidden>
+  <div class="reveal tapCard" id="fCard" role="button" tabindex="0">
+    <div class="artWrap noart" id="fWrap"><img class="art" id="fArt" alt="" hidden><span class="playBadge" id="fBadge" aria-hidden="true" hidden>▶</span></div>
     <div class="year" id="fYear"></div>
     <div style="font-weight:600;font-size:20px" id="fTitle">Loading…</div>
     <div class="a" id="fArtist"></div>
-    <div class="fctl"><button class="ghost" id="fPlay" type="button" hidden>Play clip</button></div>
   </div>
   </div>
   <div class="colR"><ul class="tl" id="fTl"></ul></div>
@@ -367,12 +374,11 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <p class="verdict" id="rVerdict"></p>
   <p class="lifelost" id="rLife" hidden></p>
   <ul class="notes" id="rNotes"></ul>
-  <div class="reveal">
-    <img class="art" id="rArt" alt="" hidden>
+  <div class="reveal tapCard" id="rCard" role="button" tabindex="0">
+    <div class="artWrap noart" id="rWrap"><img class="art" id="rArt" alt="" hidden><span class="playBadge" id="rBadge" aria-hidden="true" hidden>▶</span></div>
     <div class="year" id="rYear"></div>
     <div style="font-weight:600;font-size:20px" id="rTitle"></div>
     <div class="a" id="rArtist"></div>
-    <div class="fctl"><button class="ghost" id="rPlay" type="button">Play clip</button></div>
   </div>
   <div class="panel" id="rName" hidden>
     <p class="q" id="nQ"></p>
@@ -523,7 +529,8 @@ function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win'
 let G=null,nextPromise=null;
 /* One shared audio element for every clip. Creating a new Audio() per song made
    phones run out of media players after ~15-30 songs, so clips stopped playing. */
-let player=new Audio();player.preload='auto';
+const onEnded=()=>{if(pOwner)clipStop()};
+let player=new Audio();player.preload='auto';player.addEventListener('ended',onEnded);
 let pTimer=null,pOwner=null;
 function clipStop(){player.pause();clearTimeout(pTimer);const o=pOwner;pOwner=null;if(o&&o.onStop)o.onStop()}
 async function clipPlay(url,owner,at=0,len=G.clip){
@@ -535,7 +542,7 @@ async function clipPlay(url,owner,at=0,len=G.clip){
   try{await start()}
   catch(e){ // rebuild the element once and retry
     try{player.removeAttribute('src');player.load()}catch(_){}
-    player=new Audio();player.preload='auto';await start();
+    player=new Audio();player.preload='auto';player.addEventListener('ended',onEnded);await start();
   }
   pOwner=owner;if(owner.onStart)owner.onStart();
   pTimer=setTimeout(clipStop,len*1000);
@@ -693,22 +700,24 @@ function handoff(){
 }
 const MAXTOK=5;
 const insertSorted=(tl,c)=>{const at=tl.findIndex(x=>x.year>c.year);tl.splice(at<0?tl.length:at,0,c)};
-function setArt(img,song){img.removeAttribute('src');img.hidden=!song.art;img.onerror=()=>{img.hidden=true};if(song.art){img.src=song.art;img.alt=t('artAlt',song.title)}}
+function setArt(img,song){const w=img.parentNode;img.removeAttribute('src');img.hidden=!song.art;w.classList.toggle('noart',img.hidden);img.onerror=()=>{img.hidden=true;w.classList.add('noart')};if(song.art){img.src=song.art;img.alt=t('artAlt',song.title)}}
+function badge(x,show){$(x+'Badge').hidden=!show;$(x+'Card').setAttribute('aria-label',t(show?'playClip':'pause'))}
+function cardTap(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
 let fAudio=null;
-const fOwner={onStart(){$('fPlay').textContent=t('pause')},onStop(){$('fPlay').textContent=t('playClip')}};
-function stopFree(){if(pOwner===fOwner)clipStop();$('fPlay').textContent=t('playClip')}
+const fOwner={onStart(){badge('f',false)},onStop(){badge('f',!!fAudio)}};
+function stopFree(){if(pOwner===fOwner)clipStop();badge('f',!!fAudio)}
 function playFree(){
   if(!fAudio)return;
   if(pOwner===fOwner){clipStop();return}
-  clipPlay(fAudio,fOwner).catch(()=>{$('fPlay').textContent=t('playClip')});
+  clipPlay(fAudio,fOwner).catch(()=>{badge('f',true)});
 }
-$('fPlay').onclick=playFree;
+cardTap($('fCard'),playFree);
 function fillAside(c,tlHTML){
   stopFree();
   $('fYear').textContent=c.year;$('fTitle').textContent=c.title;$('fArtist').textContent=c.artist;
   setArt($('fArt'),c);
   $('fTl').innerHTML=tlHTML;
-  fAudio=c.preview||null;$('fPlay').hidden=!fAudio;
+  fAudio=c.preview||null;badge('f',!!fAudio);
 }
 $('buy').onclick=async()=>{
   const p=G.players[G.cur];if(p.tok<3)return;
@@ -716,8 +725,8 @@ $('buy').onclick=async()=>{
   // reset the free-card screen, then load a playable card for it
   G.aside='free';$('fHead').textContent=t('freeCard');$('fHead').className='verdict free';
   $('fNote').textContent=t('freeNote');
-  $('fTitle').textContent=t('loading');$('fArtist').textContent='';$('fYear').textContent='';$('fArt').hidden=true;
-  $('fPlay').hidden=true;$('fTl').innerHTML='';$('fBack').disabled=true;
+  $('fTitle').textContent=t('loading');$('fArtist').textContent='';$('fYear').textContent='';$('fArt').hidden=true;$('fWrap').classList.add('noart');
+  fAudio=null;badge('f',false);$('fTl').innerHTML='';$('fBack').disabled=true;
   show('free');
   let c;
   try{c=await drawPlayable()}catch(e){c=G.deck.pop()}
@@ -836,8 +845,8 @@ function renderJudge(){
 $('jChal').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.c;if(k!=null){G.choosing=+k;renderJudge()}});
 $('jTl').addEventListener('click',e=>{const s=e.target.dataset.js;if(s!=null&&G.choosing!=null){G.chal.push({p:G.players[G.choosing],slot:+s});G.choosing=null;renderJudge()}});
 $('doReveal').onclick=()=>resolve();
-const rOwner={onStart(){$('rPlay').textContent=t('pause')},onStop(){$('rPlay').textContent=t('playClip')}};
-$('rPlay').onclick=()=>{if(pOwner===rOwner){clipStop();return}if(G.song&&G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{})};
+const rOwner={onStart(){badge('r',false)},onStop(){badge('r',!!(G.song&&G.song.preview))}};
+cardTap($('rCard'),()=>{if(pOwner===rOwner){clipStop();return}if(G.song&&G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{badge('r',true)})});
 
 function resolve(){
   const i=G.pick,p=G.players[G.cur],tl=p.tl,y=G.song.year;
@@ -878,8 +887,8 @@ function resolve(){
   show('reveal');
   if(G.tokens)setNamed(false);
   celebrate(ok);
-  $('rPlay').hidden=!G.song.preview;$('rPlay').textContent=t('playClip');
-  if(G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{});
+  badge('r',false);
+  if(G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{badge('r',true)});
 }
 function celebrate(ok){
   sfx(ok);
