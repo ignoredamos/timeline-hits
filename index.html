@@ -49,12 +49,20 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .chip .sc{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px}
 .chip b{font-family:"Archivo Black","Black Han Sans",sans-serif;font-weight:400;font-variant-numeric:tabular-nums;color:var(--yellow)}
 .chip.cur{border-color:var(--pink);background:rgba(255,45,135,.18);box-shadow:0 0 16px rgba(255,45,135,.45)}
-.disc{width:min(70vw,260px);aspect-ratio:1;margin:24px auto;display:block;border-radius:50%;padding:0;background:conic-gradient(from 0deg,var(--pink),var(--violet),var(--cyan),var(--yellow),var(--pink));position:relative;box-shadow:0 0 40px rgba(255,45,135,.45),0 0 80px rgba(34,211,238,.25)}
-.disc::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,#fff 0 2.5%,var(--bg) 3% 17%,var(--pink) 17.5% 28%,#08040f 28.5%),#08040f}
-.disc::after{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.06) 3px 4px);mask:radial-gradient(circle,transparent 29%,#000 29.5%)}
-.disc.spin{animation:spin 1.8s linear infinite}
+.disc{width:min(70vw,260px);aspect-ratio:1;margin:24px auto;display:block;border-radius:50%;padding:0;background:transparent;position:relative;box-shadow:0 0 40px rgba(255,45,135,.45),0 0 80px rgba(34,211,238,.25)}
+.vinyl{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--pink),var(--violet),var(--cyan),var(--yellow),var(--pink));animation:spin 1.8s linear infinite;animation-play-state:paused}
+.vinyl::before{content:"";position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 20deg,transparent 0deg,rgba(255,255,255,.13) 22deg,transparent 44deg,transparent 200deg,rgba(255,255,255,.08) 222deg,transparent 244deg),repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.06) 3px 4px),#08040f}
+.vinyl::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 9%,var(--bg) 10% 58%,transparent 60%),conic-gradient(from 90deg,var(--pink),var(--violet),var(--cyan),var(--yellow),var(--pink))}
+.disc.spin .vinyl{animation-play-state:running}
+.discIcon{position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+.discIcon::before{content:"";position:absolute;inset:4%;border-radius:50%;background:var(--bg)}
+.discIcon:empty::before{display:none}
+.discIcon svg{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(0,0,0,.6))}
+.discIcon.play{animation:iconFade 3.6s ease forwards}
+.discIcon.pause{opacity:1}
+@keyframes iconFade{0%{opacity:0}8%,70%{opacity:1}100%{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.disc.spin{animation:none}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}.discIcon.play{animation:none;opacity:1}}
 .status{text-align:center;color:var(--mute);min-height:24px}
 .who:empty{display:none}
 .who{display:inline-block;background:var(--yellow);color:#1a0b33;border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
@@ -169,6 +177,14 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .check{display:flex;align-items:center;gap:12px;min-height:48px;margin:4px 0 14px;font-weight:600;cursor:pointer}
 .check input{width:24px;height:24px;min-height:0;accent-color:var(--pink);flex:none}
 .check small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tokBox{height:118px;display:flex;flex-direction:column;justify-content:flex-end;margin:2px 0 8px}
+.tokBox[hidden]{display:none}
+.tokRow{display:flex;align-items:center;gap:12px;min-height:48px}
+.tokRow input{width:24px;height:24px;min-height:0;accent-color:var(--pink);flex:none;margin:0}
+.tokInfo{background:none;border:0;padding:0;min-height:44px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:16px;box-shadow:none}
+.tokI{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);font:700 11px/1 Archivo,"Noto Sans KR",sans-serif;font-style:italic}
+.tokInfo[aria-expanded="true"] .tokI{border-color:var(--cyan);color:var(--cyan)}
+.tokNote{margin:2px 0 0 36px;color:var(--mute);font-size:13px;line-height:1.45}
 .tok{display:inline-flex;gap:3px}
 .tok i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
@@ -302,11 +318,14 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <label data-t="players">Players</label>
   <div id="players"></div>
   <button class="ghost" id="addP" type="button" data-t="addP">+ Add player</button>
-  <label class="check" for="useTok"><input type="checkbox" id="useTok" checked><span data-th="useTok">Use tokens<small>Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.</small></span></label>
   </div>
   <div class="opts">
     <div><label for="goal" data-t="goal">Cards to win</label><input id="goal" type="number" min="3" max="20" value="10" inputmode="numeric"></div>
     <div><label for="clip" data-t="clip">Clip seconds</label><input id="clip" type="number" min="5" max="30" value="20" inputmode="numeric"></div>
+  </div>
+  <div class="tokBox" id="tokWrap">
+    <div class="tokRow"><input type="checkbox" id="useTok" checked aria-labelledby="tokInfo"><button type="button" class="tokInfo" id="tokInfo" aria-expanded="false" aria-controls="tokNote"><span data-t="useTokLbl">Use tokens</span><span class="tokI" aria-hidden="true">i</span></button></div>
+    <p class="tokNote" id="tokNote" data-t="useTokNote" hidden></p>
   </div>
   <button class="primary" id="start" type="button" data-t="start">Start game</button>
   <p class="err" id="setupErr"></p>
@@ -354,7 +373,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <div class="colL">
   <span class="who" id="tWho"></span>
   <h2 data-t="whenReleased">When was this released?</h2>
-  <button class="disc" id="disc" type="button" aria-label="Play clip" data-ta="playClip"></button>
+  <button class="disc" id="disc" type="button" aria-label="Play clip" data-ta="playClip"><span class="vinyl"></span><span class="discIcon" id="discIcon" aria-hidden="true"></span></button>
   <p class="status" id="tStatus">Tap the record to play</p>
   <div class="side"><button class="ghost" id="skip" type="button" hidden data-th="skipBtn">Skip song<br><small>1 token</small></button><button class="ghost" id="buy" type="button" hidden data-th="buyBtn">Free card<br><small>3 tokens</small></button></div>
   </div>
@@ -446,14 +465,14 @@ const RULES={en:"\n    <h3>The goal</h3>\n    <p>Build a timeline of songs in or
 const L={
 en:{tagline:'Hear the hit. Build your timeline.',resumeTitle:'Game in progress',resumeGo:'Resume game',resumeDrop:'Discard',
 deck:'Deck',deckIntl:'English',deckKr:'Korean',deckBoth:'Both',mode:'Mode',comp:'Competitive',coop:'Co-op',players:'Players',addP:'+ Add player',
-useTok:'Use tokens<small>Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.</small>',
+useTokLbl:'Use tokens',useTokNote:'Start with 2. Earn one for naming the title and artist. Spend them to skip a song, steal a card, or trade 3 for a free card.',
 goal:'Cards to win',clip:'Clip seconds',start:'Start game',credit:"Clips are 30-second previews from Apple's iTunes Search.",howTo:'How to play',back:'Back',
 whenReleased:'When was this released?',playClip:'Play clip',pause:'Pause',skipBtn:'Skip song<br><small>1 token</small>',buyBtn:'Free card<br><small>3 tokens</small>',
 tapWhere:'Tap where it goes in your timeline (oldest at top).',beforeReveal:'Before the reveal',anyChal:'Did anyone CHALLENGE?',
 chalNote:'Spend 1 token and pick where you think it really goes. Right spot steals the card.',reveal:'Reveal',nYes:'Yes, +1 token',nNo:'No',again:'Play again',
 deckNote:(n,d)=>n+' songs'+(d==='intl'?' · hits from the 1900s to today':d==='kr'?' · hits from the 1960s to today':' · both decks shuffled together'),
 modeComp:'Everyone builds their own timeline. First to the target wins.',
-modeCoop:'Play as one team on one shared timeline. You have 5 tokens as lives: lose one for every wrong card. Reach the target before they run out.',
+modeCoop:'Play as one team on one shared timeline. You have 5 lives: lose one for every wrong card. Reach the target before they run out.',
 playerN:n=>'Player '+n,playerAria:n=>`Player ${n} name (up to 12 characters)`,removeP:'Remove player',team:'Team',lives:'Lives',
 notEnough:'Not enough songs for that many players and cards. Lower "Cards to win".',
 resumeCoop:(n,g,l)=>`Co-op · ${n} of ${g} cards · ${l} ${l===1?'life':'lives'} left`,resumeComp:(np,who,g)=>`${np} players · ${who}'s turn · first to ${g}`,
@@ -468,7 +487,7 @@ capped:(n,m)=>n+' already has '+m+' tokens, the maximum.',allTaken:'Every other 
 pickSpot:n=>n+': tap where you think it goes',guessOf:n=>n+"'s guess",chalOf:n=>n+"'s challenge",
 chalMissed:n=>n+"'s challenge missed (−1 token)",stole:n=>n+' stole the card!',correct:'Correct!',notQuite:'Not quite',lastLife:'Last life lost!',
 lifeLeft:n=>'−1 life · '+n+' left',nextSong:'Next song',nextPlayer:'Next player',namedQ:n=>`Did ${n} call the title and artist before the reveal?`,
-actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Team: ${n} of ${g} cards`,boardLives:n=>`${n} of 5 lives left`,
+actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Timeline: ${n} of ${g} cards`,timelineLbl:'Timeline',boardLives:n=>`${n} of 5 lives left`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n} of ${g} cards`+(t==null?'':', '+t+' tokens'),
 stopMusic:'Stop music',playMusic:'Play music',soClose:'So close!',beatDeck:'You beat the deck!',
 lostSub:'Out of lives',wonSub:'Teamwork pays off!',cardsPlaced:'cards placed',cardsShort:n=>`${n} ${n===1?'card':'cards'} short`,livesLeft:n=>n?`${n} ${n===1?'life':'lives'} left`:'No lives left',
@@ -479,14 +498,14 @@ mostSteals:'Most steals',mostNamed:'Most songs named',countOf:(who,m)=>`${who} �
 ordinal:n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}},
 ko:{tagline:'히트곡을 듣고 타임라인을 완성하세요!',resumeTitle:'진행 중인 게임',resumeGo:'이어서 하기',resumeDrop:'삭제',
 deck:'덱',deckIntl:'팝송',deckKr:'가요',deckBoth:'전체',mode:'모드',comp:'대결',coop:'협동',players:'플레이어',addP:'+ 플레이어 추가',
-useTok:'토큰 사용<small>토큰 2개로 시작해요. 제목과 가수를 맞히면 1개를 받고, 토큰으로 노래를 건너뛰거나 카드를 가로챌 수 있어요. 3개를 내면 무료 카드로 바꿀 수 있어요.</small>',
+useTokLbl:'토큰 사용',useTokNote:'토큰 2개로 시작해요. 제목과 가수를 맞히면 1개를 받고, 토큰으로 노래를 건너뛰거나 카드를 가로챌 수 있어요. 3개를 내면 무료 카드로 바꿀 수 있어요.',
 goal:'목표 카드 수',clip:'재생 시간(초)',start:'게임 시작',credit:'노래는 Apple iTunes의 30초 미리듣기를 사용해요.',howTo:'게임 방법',back:'돌아가기',
 whenReleased:'이 노래는 언제 나왔을까요?',playClip:'노래 듣기',pause:'일시정지',skipBtn:'노래 건너뛰기<br><small>토큰 1개</small>',buyBtn:'무료 카드<br><small>토큰 3개</small>',
 tapWhere:'타임라인에서 들어갈 자리를 누르세요. (위쪽이 가장 오래된 노래)',beforeReveal:'공개 전',anyChal:'챌린지할 사람?',
 chalNote:'토큰 1개를 내고 진짜 자리라고 생각하는 곳을 고르세요. 맞히면 카드를 가로챕니다.',reveal:'공개',nYes:'네, 토큰 +1',nNo:'아니요',again:'다시 하기',
 deckNote:(n,d)=>n+'곡'+(d==='intl'?' · 1900년대부터 지금까지의 히트곡':d==='kr'?' · 1960년대부터 지금까지의 히트곡':' · 두 덱을 섞어서 플레이'),
 modeComp:'각자 자기 타임라인을 만들어요. 목표 카드 수에 먼저 도달하면 승리!',
-modeCoop:'모두 한 팀이 되어 하나의 타임라인을 함께 만들어요. 토큰 5개가 목숨이 되고, 틀릴 때마다 하나씩 잃어요. 목숨이 다 떨어지기 전에 목표를 달성하세요.',
+modeCoop:'모두 한 팀이 되어 하나의 타임라인을 함께 만들어요. 목숨은 5개이고, 틀릴 때마다 하나씩 잃어요. 목숨이 다 떨어지기 전에 목표를 달성하세요.',
 playerN:n=>'플레이어 '+n,playerAria:n=>`플레이어 ${n} 이름 (최대 12자)`,removeP:'플레이어 삭제',team:'팀',lives:'목숨',
 notEnough:'플레이어 수와 목표 카드 수에 비해 노래가 부족해요. 목표 카드 수를 줄여 주세요.',
 resumeCoop:(n,g,l)=>`협동 · ${n}/${g}장 · 목숨 ${l}개 남음`,resumeComp:(np,who,g)=>`${np}명 · ${who} 차례 · 목표 ${g}장`,
@@ -501,7 +520,7 @@ capped:(n,m)=>n+': 토큰이 이미 최대('+m+'개)예요.',allTaken:'남은 �
 pickSpot:n=>n+': 들어갈 자리를 누르세요',guessOf:n=>n+'의 선택',chalOf:n=>n+'의 챌린지',
 chalMissed:n=>n+' 챌린지 실패 (토큰 −1)',stole:n=>n+', 카드 가로채기 성공!',correct:'정답!',notQuite:'아쉬워요',lastLife:'마지막 목숨을 잃었어요!',
 lifeLeft:n=>'목숨 −1 · '+n+'개 남음',nextSong:'다음 노래',nextPlayer:'다음 플레이어',namedQ:n=>`${n}, 공개 전에 제목과 가수를 맞혔나요?`,
-actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`팀: ${n}/${g}장`,boardLives:n=>`목숨 5개 중 ${n}개 남음`,
+actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`타임라인: ${n}/${g}장`,timelineLbl:'타임라인',boardLives:n=>`목숨 5개 중 ${n}개 남음`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n}/${g}장`+(t==null?'':', 토큰 '+t+'개'),
 stopMusic:'음악 끄기',playMusic:'음악 켜기',soClose:'아깝다!',beatDeck:'덱 클리어!',
 lostSub:'목숨을 모두 잃었어요',wonSub:'팀워크 최고!',cardsPlaced:'완성한 카드',cardsShort:n=>`${n}장 모자라요`,livesLeft:n=>n?`목숨 ${n}개 남음`:'남은 목숨 없음',
@@ -544,7 +563,7 @@ wideMQ.addEventListener('change',()=>{placeBoard(curScreen);renderBoard(curScree
 function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win'&&id!=='rules';b.classList.toggle('on',!!on);if(!on)return;
   const tile=(cls,label,name,score)=>`<span class="chip${cls}" aria-label="${label}"><span class="nm">${esc(name)}</span><span class="sc">${score}</span></span>`;
   let tiles;
-  if(G.coop)tiles=[tile(' team',t('boardTeam',G.players[0].tl.length,G.goal),t('team'),`<b>${G.players[0].tl.length}/${G.goal}</b>`),
+  if(G.coop)tiles=[tile(' team',t('boardTeam',G.players[0].tl.length,G.goal),t('timelineLbl'),`<b>${G.players[0].tl.length}/${G.goal}</b>`),
     tile('',t('boardLives',G.lives),t('lives'),`<span class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`)];
   else tiles=G.players.map((p,i)=>tile(i===G.cur?' cur':'',esc(t('boardPlayer',p.name,p.tl.length,G.goal,G.tokens?p.tok:null)),p.name,`<b>${p.tl.length}/${G.goal}</b>${G.tokens?`<span class="tok">${'<i></i>'.repeat(p.tok)}</span>`:''}`));
   const n=tiles.length,max=wideMQ.matches?3:(innerWidth>=520?4:3);
@@ -682,9 +701,10 @@ document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>setDeck(b.data
 function setMode(m){
   mode=m;
   $('mComp').setAttribute('aria-pressed',m==='comp');$('mCoop').setAttribute('aria-pressed',m==='coop');
-  $('pWrap').hidden=m==='coop';
+  $('pWrap').hidden=m==='coop';$('tokWrap').hidden=m==='coop';
   $('modeNote').textContent=t(m==='coop'?'modeCoop':'modeComp');
 }
+$('tokInfo').onclick=()=>{const n=$('tokNote'),open=n.hidden;n.hidden=!open;$('tokInfo').setAttribute('aria-expanded',open)};
 $('mComp').onclick=()=>setMode('comp');$('mCoop').onclick=()=>setMode('coop');
 function renderPlayers(){
   $('players').innerHTML=names.map((n,i)=>`<div class="row"><input data-i="${i}" placeholder="${esc(t('playerN',i+1))}" value="${esc(n)}" maxlength="12" aria-label="${esc(t('playerAria',i+1))}">${names.length>2?`<button class="ghost x" type="button" data-rm="${i}" aria-label="${esc(t('removeP'))}">✕</button>`:''}</div>`).join('');
@@ -772,22 +792,22 @@ $('fBack').onclick=async()=>{
     try{G.song=await G.skipNext}catch(e){$('tStatus').innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
     G.played=false;
     renderSlots(p);updateSkip();
-    $('tStatus').textContent=t('newSong');
+    $('tStatus').textContent='';discIcon('play');
     return;
   }
   if(G.freeWon){G.winner=p;return endGame()}
   show('turn');renderSlots(p);updateSkip();
-  $('tStatus').textContent=t('nowTap');
+  $('tStatus').textContent='';discIcon('play');
 };
 $('ready').onclick=async()=>{
   const p=G.players[G.cur];
   $('tWho').textContent=G.coop?'':p.name;
   $('tTl').innerHTML='';
-  $('tStatus').textContent=t('loadingSong');
+  $('tStatus').textContent=t('loadingSong');discIcon(null);$('disc').classList.remove('spin');
   show('turn');
   try{G.song=await nextPromise}catch(e){$('tStatus').innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
   G.played=false;
-  $('tStatus').textContent=t('tapToPlay');
+  $('tStatus').textContent='';discIcon('play');
   renderSlots(p);
   updateSkip();
 };
@@ -804,13 +824,17 @@ $('skip').onclick=()=>{
   show('free');
   if(fAudio)playFree();
 };
+const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.4" fill="#fff"/><rect x="14" y="4" width="5" height="16" rx="1.4" fill="#fff"/></svg>';
+function discIcon(kind){const i=$('discIcon');i.className='discIcon';i.innerHTML=kind==='pause'?ICON_PAUSE:kind==='play'?ICON_PLAY:'';if(kind){void i.offsetWidth;i.classList.add(kind)}}
+let userPaused=false;
 const discOwner={
-  onStart(){$('disc').classList.add('spin');$('tStatus').textContent=t('playing');if(!G.played){G.played=true;updateSkip()}},
-  onStop(){$('disc').classList.remove('spin');$('tStatus').textContent=t('tapReplay')}};
+  onStart(){$('disc').classList.add('spin');discIcon(null);$('tStatus').textContent='';if(!G.played){G.played=true;updateSkip()}},
+  onStop(){$('disc').classList.remove('spin');discIcon(userPaused?'pause':'play');userPaused=false}};
 function stopAudio(){if(pOwner===discOwner)clipStop();$('disc').classList.remove('spin')}
 $('disc').onclick=()=>{
   if(!G||!G.song||!G.song.preview)return;
-  if(pOwner===discOwner){clipStop();$('tStatus').textContent=t('pausedReplay');return}
+  if(pOwner===discOwner){userPaused=true;clipStop();return}
   clipPlay(G.song.preview,discOwner).catch(()=>{$('tStatus').textContent=t('couldNotPlay')});
 };
 const STARS=[[2,-6,10,'#fff'],[22,-8,18,'#ffd23f'],[45,-6,10,'#22d3ee'],[68,-9,20,'#fff'],[92,-7,14,'#ffd23f'],[99,45,12,'#22d3ee'],[95,104,20,'#22d3ee'],[72,106,10,'#ffd23f'],[38,105,18,'#fff'],[10,104,12,'#22d3ee'],[1,50,14,'#ffd23f']];
