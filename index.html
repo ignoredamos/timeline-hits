@@ -114,6 +114,9 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .foot .primary{border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 28px rgba(255,45,135,.4),inset 0 0 0 2px rgba(255,255,255,.16)}
 .foot .primary::after{content:"";width:9px;height:9px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);margin-left:2px}
 .foot .primary:disabled::after{opacity:.5}
+.foot .primary.pulse:not(:disabled){animation:footPulse 2.4s ease-in-out infinite}
+@keyframes footPulse{0%,100%{box-shadow:0 8px 28px rgba(255,45,135,.4),inset 0 0 0 2px rgba(255,255,255,.16)}50%{box-shadow:0 8px 28px rgba(255,45,135,.55),0 0 0 6px rgba(255,45,135,.16),0 0 34px 8px rgba(138,63,252,.4),inset 0 0 0 2px rgba(255,255,255,.24)}}
+@media(prefers-reduced-motion:reduce){.foot .primary.pulse{animation:none}}
 .verdict{font-family:"Archivo Black","Black Han Sans",sans-serif;font-size:38px;margin:4px 0}
 .verdict.skip{color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.45)}
 .verdict.free{color:var(--yellow);text-shadow:0 0 18px rgba(255,210,63,.45)}
@@ -398,7 +401,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   </div>
   </div>
   <div class="colR"><ul class="tl" id="jTl"></ul></div>
-  <div class="foot"><button class="primary" id="doReveal" type="button" data-t="reveal">Reveal</button></div>
+  <div class="foot"><button class="primary pulse" id="doReveal" type="button" data-t="reveal">Reveal</button></div>
 </section>
 
 <section id="free" class="screen split">
@@ -545,7 +548,12 @@ function applyLang(){
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('th_lang',lang)}catch(e){}
   applyLang();setDeck(deckSel);setMode(mode);renderPlayers();showResume();$('setupErr').textContent=''});
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const show=id=>{clipStop();stopJingle();if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+/* Next player / Next song / Back: start a soft glow pulse only after the screen sits idle for a while */
+const IDLE_BTN={reveal:'next',free:'fBack'};
+function idlePulse(id){clearTimeout(idlePulse.t);Object.values(IDLE_BTN).forEach(b=>$(b).classList.remove('pulse'));idlePulse.id=id;
+  if(IDLE_BTN[id])idlePulse.t=setTimeout(()=>{if(curScreen===id)$(IDLE_BTN[id]).classList.add('pulse')},9000)}
+document.addEventListener('pointerdown',()=>{if(IDLE_BTN[curScreen])idlePulse(curScreen)},true);
+const show=id=>{clipStop();stopJingle();idlePulse(id);if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;keepAwake(id!=='setup'&&id!=='rules');placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
 /* keep the screen on while a game is in progress (ignored where unsupported) */
 let wake=null;
