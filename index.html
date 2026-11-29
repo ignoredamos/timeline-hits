@@ -59,7 +59,8 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .who{display:inline-block;background:var(--yellow);color:#1a0b33;border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
 #handoff{text-align:center}
 .hIn{padding-top:8vh;display:flex;flex-direction:column;align-items:center}
-.hIn>.who{margin-bottom:6px}
+.hLbl{display:block;color:var(--cyan);font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px;text-shadow:0 0 12px rgba(34,211,238,.45)}
+.hLbl:empty{display:none}
 .hName{display:inline-block;max-width:100%;font-size:clamp(38px,12vw,56px);padding:4px 2px 6px;overflow-wrap:anywhere;filter:drop-shadow(0 4px 18px rgba(255,45,135,.35))}
 .hStat{margin:10px 0 0;color:#e9e0fb;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 .hStat b{color:var(--yellow)}
@@ -308,7 +309,6 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   </div>
   <button class="primary" id="start" type="button" data-t="start">Start game</button>
   <p class="err" id="setupErr"></p>
-  <p class="small" data-t="credit">Clips are 30-second previews from Apple's iTunes Search.</p>
   <p class="small rulesLink"><button class="link" id="rulesOpen" type="button" data-t="howTo">How to play</button></p>
   <div class="langSw" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
 </section>
@@ -341,7 +341,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 
 <section id="handoff" class="screen">
   <div class="hIn" id="hIn">
-    <span class="who" id="hWho"></span>
+    <span class="hLbl" id="hWho"></span>
     <h1 class="hName" id="hTitle"></h1>
     <p class="hStat" id="hStat"></p>
     <p class="sub" id="hSub" hidden></p>
@@ -510,7 +510,7 @@ winSubNoTok:g=>`가장 먼저 ${g}장 달성`,tokens:t=>`토큰 ${t}개`,streakO
 mostSteals:'최다 가로채기',mostNamed:'최다 곡 맞히기',countOf:(who,m)=>`${who} · ${m}회`,tlOf:n=>n+'의 타임라인',nPlayers:n=>n+'명 공동',
 ordinal:n=>n+'위'}
 };
-let lang=(()=>{try{const s=localStorage.getItem('th_lang');if(s==='en'||s==='ko')return s}catch(e){}return /^ko\b/i.test(navigator.language||'')?'ko':'en'})();
+let lang=(()=>{try{const s=localStorage.getItem('th_lang');if(s==='en'||s==='ko')return s}catch(e){}return 'en'})();
 function t(k,...a){const v=L[lang][k]??L.en[k];return typeof v==='function'?v(...a):v}
 function applyLang(){
   document.documentElement.lang=lang;
@@ -715,7 +715,7 @@ $('start').onclick=()=>{
 function scoresHTML(){return G.players.map(p=>`<li><span>${esc(p.name)}</span><b>${p.tl.length} / ${G.goal}${G.tokens?' · '+p.tok+' tokens':''}</b></li>`).join('')}
 function handoff(){
   const p=G.players[G.cur];
-  $('hWho').textContent=t(G.coop?'teamPlay':'passToLbl');
+  $('hWho').textContent=G.coop?'':t('passToLbl');
   $('hTitle').classList.toggle('hSmall',!!G.coop);
   $('hTitle').textContent=G.coop?t('cardOf',Math.min(p.tl.length+1,G.goal),G.goal):p.name;
   $('hStat').innerHTML=G.coop?`<span class="hearts">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`:esc(t('handStat',p.tl.length,G.goal,G.tokens?p.tok:null));
