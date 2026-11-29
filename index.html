@@ -56,6 +56,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.disc.spin{animation:none}}
 .status{text-align:center;color:var(--mute);min-height:24px}
+.who:empty{display:none}
 .who{display:inline-block;background:var(--yellow);color:#1a0b33;border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
 #handoff{text-align:center}
 .hIn{padding-top:8vh;display:flex;flex-direction:column;align-items:center}
@@ -456,7 +457,7 @@ modeCoop:'Play as one team on one shared timeline. You have 5 tokens as lives: l
 playerN:n=>'Player '+n,playerAria:n=>`Player ${n} name (up to 12 characters)`,removeP:'Remove player',team:'Team',lives:'Lives',
 notEnough:'Not enough songs for that many players and cards. Lower "Cards to win".',
 resumeCoop:(n,g,l)=>`Co-op · ${n} of ${g} cards · ${l} ${l===1?'life':'lives'} left`,resumeComp:(np,who,g)=>`${np} players · ${who}'s turn · first to ${g}`,
-teamPlay:'Team play',passToLbl:'Pass to',cardOf:(n,g)=>`Card ${n} of ${g}`,handStat:(n,g,tk)=>`${n} / ${g} cards`+(tk==null?'':` · ${tk} ${tk===1?'token':'tokens'}`),nextUp:'Next up',readyNext:'Ready for the next song?',passTo:n=>'Pass to '+n,listenTogether:'Listen together and agree where it goes.',
+teamPlay:'Team play',passToLbl:'Pass to',toGo:n=>n===1?'Final card!':`${n} cards to go`,handStat:(n,g,tk)=>`${n} / ${g} cards`+(tk==null?'':` · ${tk} ${tk===1?'token':'tokens'}`),nextUp:'Next up',readyNext:'Ready for the next song?',passTo:n=>'Pass to '+n,listenTogether:'Listen together and agree where it goes.',
 playNext:'Play next song',imReady:"I'm ready",artAlt:t=>'Album art for '+t,
 freeCard:'Free card!',freeNote:'Traded 3 tokens. This card goes straight into your timeline.',loading:'Loading…',seeResults:'See results',backToSong:'Back to your song',
 loadingAnother:'Loading another song…',newSong:'New song. Tap the record to play',nowTap:'Now tap the record to play your song',loadingSong:'Loading song…',
@@ -489,7 +490,7 @@ modeCoop:'모두 한 팀이 되어 하나의 타임라인을 함께 만들어요
 playerN:n=>'플레이어 '+n,playerAria:n=>`플레이어 ${n} 이름 (최대 12자)`,removeP:'플레이어 삭제',team:'팀',lives:'목숨',
 notEnough:'플레이어 수와 목표 카드 수에 비해 노래가 부족해요. 목표 카드 수를 줄여 주세요.',
 resumeCoop:(n,g,l)=>`협동 · ${n}/${g}장 · 목숨 ${l}개 남음`,resumeComp:(np,who,g)=>`${np}명 · ${who} 차례 · 목표 ${g}장`,
-teamPlay:'팀 플레이',passToLbl:'다음 차례',cardOf:(n,g)=>`카드 ${n} / ${g}`,handStat:(n,g,tk)=>`카드 ${n}/${g}장`+(tk==null?'':` · 토큰 ${tk}개`),nextUp:'다음 차례',readyNext:'다음 노래 준비됐나요?',passTo:n=>n+'에게 넘겨주세요',listenTogether:'함께 듣고 어디에 넣을지 정하세요.',
+teamPlay:'팀 플레이',passToLbl:'다음 차례',toGo:n=>n===1?'마지막 카드!':`${n}장 남았어요`,handStat:(n,g,tk)=>`카드 ${n}/${g}장`+(tk==null?'':` · 토큰 ${tk}개`),nextUp:'다음 차례',readyNext:'다음 노래 준비됐나요?',passTo:n=>n+'에게 넘겨주세요',listenTogether:'함께 듣고 어디에 넣을지 정하세요.',
 playNext:'다음 노래 듣기',imReady:'준비 완료',artAlt:t=>t+' 앨범 커버',
 freeCard:'무료 카드!',freeNote:'토큰 3개를 썼어요. 이 카드는 바로 타임라인에 들어가요.',loading:'불러오는 중…',seeResults:'결과 보기',backToSong:'내 노래로 돌아가기',
 loadingAnother:'다른 노래를 불러오는 중…',newSong:'새 노래예요. 레코드를 눌러 재생하세요',nowTap:'이제 레코드를 눌러 내 노래를 재생하세요',loadingSong:'노래를 불러오는 중…',
@@ -717,7 +718,7 @@ function handoff(){
   const p=G.players[G.cur];
   $('hWho').textContent=G.coop?'':t('passToLbl');
   $('hTitle').classList.toggle('hSmall',!!G.coop);
-  $('hTitle').textContent=G.coop?t('cardOf',Math.min(p.tl.length+1,G.goal),G.goal):p.name;
+  $('hTitle').textContent=G.coop?t('toGo',Math.max(G.goal-p.tl.length,1)):p.name;
   $('hStat').innerHTML=G.coop?`<span class="hearts">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`:esc(t('handStat',p.tl.length,G.goal,G.tokens?p.tok:null));
   $('hSub').textContent=G.coop?t('listenTogether'):'';$('hSub').hidden=!G.coop;
   $('ready').textContent=t(G.coop?'playNext':'imReady');
@@ -780,7 +781,7 @@ $('fBack').onclick=async()=>{
 };
 $('ready').onclick=async()=>{
   const p=G.players[G.cur];
-  $('tWho').textContent=p.name;
+  $('tWho').textContent=G.coop?'':p.name;
   $('tTl').innerHTML='';
   $('tStatus').textContent=t('loadingSong');
   show('turn');
