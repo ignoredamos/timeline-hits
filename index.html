@@ -93,7 +93,8 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .tapCard:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .artWrap{position:relative;width:fit-content;max-width:100%;margin:0 auto}
 .artWrap.noart{position:static}
-.playBadge{position:absolute;right:22px;bottom:30px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding-left:3px;box-sizing:border-box;font-size:18px;color:#fff;background:rgba(11,6,24,.72);border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+.playBadge{position:absolute;right:20px;bottom:28px;width:30px;height:30px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.playBadge svg{display:block;width:100%;height:100%}
 .artWrap.noart .playBadge{top:14px;right:14px;bottom:auto}
 .playBadge[hidden]{display:none}
 .reveal .year{font-size:56px;color:var(--yellow)}
@@ -359,7 +360,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <p class="verdict free" id="fHead">Free card!</p>
   <p class="modeNote" id="fNote">Traded 3 tokens. This card goes straight into your timeline.</p>
   <div class="reveal tapCard" id="fCard" role="button" tabindex="0">
-    <div class="artWrap noart" id="fWrap"><img class="art" id="fArt" alt="" hidden><span class="playBadge" id="fBadge" aria-hidden="true" hidden>▶</span></div>
+    <div class="artWrap noart" id="fWrap"><img class="art" id="fArt" alt="" hidden><span class="playBadge" id="fBadge" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></span></div>
     <div class="year" id="fYear"></div>
     <div style="font-weight:600;font-size:20px" id="fTitle">Loading…</div>
     <div class="a" id="fArtist"></div>
@@ -375,7 +376,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <p class="lifelost" id="rLife" hidden></p>
   <ul class="notes" id="rNotes"></ul>
   <div class="reveal tapCard" id="rCard" role="button" tabindex="0">
-    <div class="artWrap noart" id="rWrap"><img class="art" id="rArt" alt="" hidden><span class="playBadge" id="rBadge" aria-hidden="true" hidden>▶</span></div>
+    <div class="artWrap noart" id="rWrap"><img class="art" id="rArt" alt="" hidden><span class="playBadge" id="rBadge" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></span></div>
     <div class="year" id="rYear"></div>
     <div style="font-weight:600;font-size:20px" id="rTitle"></div>
     <div class="a" id="rArtist"></div>
