@@ -542,7 +542,7 @@ function applyLang(){
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('th_lang',lang)}catch(e){}
   applyLang();setDeck(deckSel);setMode(mode);renderPlayers();showResume();$('setupErr').textContent=''});
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const show=id=>{clipStop();if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+const show=id=>{clipStop();stopJingle();if(id!=='reveal'&&id!=='win'){$('flash').className='flash';cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;keepAwake(id!=='setup'&&id!=='rules');placeBoard(id);renderBoard(id);window.scrollTo(0,0)};
 /* keep the screen on while a game is in progress (ignored where unsupported) */
 let wake=null;
@@ -970,7 +970,7 @@ $('next').onclick=()=>{
   handoff();
 };
 /* end screen */
-const END_SONGS={win:{id:6781080744,title:'We Are The Champions',artist:'Queen',at:1,end:22},lose:{id:6781075002,title:'Another One Bites The Dust',artist:'Queen',at:0,end:14}};
+/* end-screen jingles, generated in code: game-show stabs for a win, soft falling bells for a co-op loss */
 const TROPHY_STARS=[[-30,10,12,'#fff'],[-12,-14,18,'#ffd23f'],[50,-22,10,'#22d3ee'],[112,-8,20,'#fff'],[130,40,12,'#ffd23f'],[118,92,16,'#22d3ee'],[-20,84,16,'#ffd23f'],[-38,48,10,'#22d3ee'],[90,118,10,'#fff'],[8,116,12,'#fff']];
 const TROPHY=`<div class="trophy" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z" fill="url(#tg)"/><path d="M18 12H8c0 9 5 14 11 15M46 12h10c0 9-5 14-11 15" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><rect x="28" y="37" width="8" height="10" fill="#f59e0b"/><rect x="18" y="47" width="28" height="8" rx="3" fill="url(#tg)"/><path d="M26 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" transform="translate(6 0) scale(.85)" fill="#fff" opacity=".85"/></svg>${TROPHY_STARS.map(([x,y,s,c],k)=>`<i class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:${c};animation-delay:-${(k*.37%1.8).toFixed(2)}s"></i>`).join('')}</div>`;
 const BROKEN=`<div class="broken"><svg viewBox="0 0 64 64"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d87"/><stop offset="1" stop-color="#8a3ffc"/></linearGradient>
@@ -992,24 +992,44 @@ function miniTimeline(tl){
   tl.forEach((c,i)=>{if(c.art)return;findPreview(c).then(()=>{const el=document.querySelector(`#wTl .art[data-i="${i}"]`);if(el&&c.art&&curScreen==='win')el.innerHTML=`<img src="${esc(c.art)}" alt="">`}).catch(()=>{})});
   $('wTl').querySelectorAll('img').forEach(im=>im.onerror=()=>{im.parentNode.textContent='♪'});
 }
-const mOwner={onStart(){$('wTrophy').setAttribute('aria-label',t('stopMusic'))},onStop(){clearInterval(mOwner.fade);player.volume=1;$('wTrophy').setAttribute('aria-label',t('playMusic'))}};
-async function endMusic(s){
-  endMusic.s=s;
+const JINGLE=(()=>{
+  const N=n=>440*Math.pow(2,(n-69)/12);
+  function env(g,t,a,hold,r,peak){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+r)}
+  function vib(c,o,t,rate,cents,delay,end){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=rate;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(cents,t+delay);l.connect(lg);lg.connect(o.detune);l.start(t);l.stop(end)}
+  function brass(c,out,f,t,d,peak,v){const g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.Q.value=1.2;
+    lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(4500,t+.05);lp.frequency.exponentialRampToValueAtTime(2475,t+.05+Math.max(.05,d));
+    [-7,7].forEach(dt=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+d+.4);if(v)vib(c,o,t,5.5,v,.25,t+d+.4)});
+    lp.connect(g);g.connect(out);env(g,t,.025,Math.max(0,d-.06),.22,peak)}
+  function bell(c,out,f,t,dec,peak){[[1,1],[2,.35],[3,.12],[4.2,.06]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;o.connect(g);g.connect(out);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dec/Math.sqrt(m));o.start(t);o.stop(t+dec+.1)})}
+  function thump(c,out,t){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(50,t+.25);o.connect(g);g.connect(out);env(g,t,.005,0,.35,.45);o.start(t);o.stop(t+.5)}
+  return {
+    win(c,out,t){const ch=(ns,dt,d,v)=>ns.forEach(n=>brass(c,out,N(n),t+dt,d,.09,v));
+      ch([65,70,74,58],0,.12,0);ch([65,70,74,58],.17,.12,0);ch([67,72,76,79,48],.36,1.3,12);thump(c,out,t+.36);return 2.3},
+    lose(c,out,t){[[76,0],[74,.3],[72,.6],[71,.9]].forEach(([n,dt])=>bell(c,out,N(n),t+dt,1.2,.13));
+      [57,60,64].forEach(n=>bell(c,out,N(n),t+1.25,2.6,.1));return 3.9}
+  };
+})();
+let jingle=null;
+function stopJingle(){if(!jingle)return;const j=jingle;jingle=null;try{j.m.gain.setTargetAtTime(0,sfxCtx.currentTime,.03);setTimeout(()=>j.m.disconnect(),300)}catch(e){}}
+function playJingle(kind){
+  stopJingle();
   try{
-    const url=await findPreview(s);if(curScreen!=='win')return;
-    await clipPlay(url,mOwner,s.at,s.end-s.at+.2);
-    clearInterval(mOwner.fade);
-    mOwner.fade=setInterval(()=>{const left=s.end-player.currentTime;if(pOwner===mOwner&&left<2.5)player.volume=Math.max(0,Math.min(1,left/2.5))},100);
+    sfxCtx=sfxCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const c=sfxCtx;if(c.state==='suspended')c.resume();
+    const m=c.createGain(),comp=c.createDynamicsCompressor();m.gain.value=.9;m.connect(comp);comp.connect(c.destination);
+    const t=c.currentTime+.03,len=JINGLE[kind](c,m,t);
+    jingle={m,kind,until:t+len};
   }catch(e){}
 }
-/* easter egg: tap the trophy (or broken record) to stop or restart the music */
+playJingle.kind='win';
+/* easter egg: tap the trophy (or broken record) to stop or replay the jingle */
 $('wTrophy').onclick=()=>{const b=$('wTrophy');b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');
-  if(pOwner===mOwner)clipStop();else if(endMusic.s)endMusic(endMusic.s)};
+  if(jingle&&sfxCtx.currentTime<jingle.until)stopJingle();else playJingle(playJingle.kind)};
 function endGame(kind='win'){
   clearSave();
   const coop=kind!=='win',lost=kind==='coopLose';
   const team=G.players[0],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('wTrophy').innerHTML=lost?BROKEN:TROPHY;$('wTrophy').classList.remove('tap');$('wTrophy').setAttribute('aria-label',t('stopMusic'));
+  $('wTrophy').innerHTML=lost?BROKEN:TROPHY;$('wTrophy').classList.remove('tap');$('wTrophy').setAttribute('aria-label',t('playMusic'));
   let stats=[];
   if(coop){
     const n=team.tl.length;
@@ -1036,7 +1056,7 @@ function endGame(kind='win'){
   $('wStats').innerHTML=stats.join('');
   show('win');
   if(!lost&&!calm)confetti();
-  endMusic(lost?END_SONGS.lose:END_SONGS.win);
+  playJingle.kind=lost?'lose':'win';playJingle(playJingle.kind);
 }
 $('again').onclick=()=>{show('setup');showResume()};
 applyLang();setDeck(deckSel);setMode(mode);renderPlayers();showResume();
