@@ -174,17 +174,9 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .lives i{font-style:normal;color:rgba(255,255,255,.18);text-shadow:none}
 .chip.team{border-color:var(--cyan);background:rgba(34,211,238,.12)}
 .lifelost{display:block;margin-top:6px;font-weight:600;color:var(--bad)}
-.check{display:flex;align-items:center;gap:12px;min-height:48px;margin:4px 0 14px;font-weight:600;cursor:pointer}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;margin:0 0 14px;font-weight:600;cursor:pointer}
 .check input{width:24px;height:24px;min-height:0;accent-color:var(--pink);flex:none}
 .check small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.tokBox{height:118px;display:flex;flex-direction:column;justify-content:flex-end;margin:2px 0 8px}
-.tokBox[hidden]{display:none}
-.tokRow{display:flex;align-items:center;gap:12px;min-height:48px}
-.tokRow input{width:24px;height:24px;min-height:0;accent-color:var(--pink);flex:none;margin:0}
-.tokInfo{background:none;border:0;padding:0;min-height:44px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:16px;box-shadow:none}
-.tokI{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);font:700 11px/1 Archivo,"Noto Sans KR",sans-serif;font-style:italic}
-.tokInfo[aria-expanded="true"] .tokI{border-color:var(--cyan);color:var(--cyan)}
-.tokNote{margin:2px 0 0 36px;color:var(--mute);font-size:13px;line-height:1.45}
 .tok{display:inline-flex;gap:3px}
 .tok i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
@@ -323,9 +315,8 @@ label{font-weight:600;display:block;margin:18px 0 6px}
     <div><label for="goal" data-t="goal">Cards to win</label><input id="goal" type="number" min="3" max="20" value="10" inputmode="numeric"></div>
     <div><label for="clip" data-t="clip">Clip seconds</label><input id="clip" type="number" min="5" max="30" value="20" inputmode="numeric"></div>
   </div>
-  <div class="tokBox" id="tokWrap">
-    <div class="tokRow"><input type="checkbox" id="useTok" checked aria-labelledby="tokInfo"><button type="button" class="tokInfo" id="tokInfo" aria-expanded="false" aria-controls="tokNote"><span data-t="useTokLbl">Use tokens</span><span class="tokI" aria-hidden="true">i</span></button></div>
-    <p class="tokNote" id="tokNote" data-t="useTokNote" hidden></p>
+  <div id="tokWrap">
+  <label class="check" for="useTok"><input type="checkbox" id="useTok" checked><span><span data-t="useTokLbl">Use tokens</span><small data-t="useTokNote"></small></span></label>
   </div>
   <button class="primary" id="start" type="button" data-t="start">Start game</button>
   <p class="err" id="setupErr"></p>
@@ -704,7 +695,6 @@ function setMode(m){
   $('pWrap').hidden=m==='coop';$('tokWrap').hidden=m==='coop';
   $('modeNote').textContent=t(m==='coop'?'modeCoop':'modeComp');
 }
-$('tokInfo').onclick=()=>{const n=$('tokNote'),open=n.hidden;n.hidden=!open;$('tokInfo').setAttribute('aria-expanded',open)};
 $('mComp').onclick=()=>setMode('comp');$('mCoop').onclick=()=>setMode('coop');
 function renderPlayers(){
   $('players').innerHTML=names.map((n,i)=>`<div class="row"><input data-i="${i}" placeholder="${esc(t('playerN',i+1))}" value="${esc(n)}" maxlength="12" aria-label="${esc(t('playerAria',i+1))}">${names.length>2?`<button class="ghost x" type="button" data-rm="${i}" aria-label="${esc(t('removeP'))}">✕</button>`:''}</div>`).join('');
