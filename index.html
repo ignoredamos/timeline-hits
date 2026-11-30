@@ -772,6 +772,16 @@ function handoff(){
   $('ready').textContent=t(G.coop?'playNext':'imReady');
   const hi=$('hIn');hi.classList.remove('enter');void hi.offsetWidth;hi.classList.add('enter');
   show('handoff');
+  warmNext();
+}
+/* While the pass-to screen is up, nothing is playing: start buffering the next clip in the
+   shared player so it plays the moment the record is tapped (clipPlay keeps the same src). */
+function warmNext(){
+  const p=nextPromise;if(!p)return;
+  p.then(song=>{if(nextPromise!==p||pOwner||!song||!song.preview)return;
+    if(curScreen!=='handoff'&&curScreen!=='turn')return;
+    try{if(player.getAttribute('src')!==song.preview){player.preload='auto';player.src=song.preview;player.load()}}catch(e){}
+  }).catch(()=>{});
 }
 const MAXTOK=5;
 const insertSorted=(tl,c)=>{const at=tl.findIndex(x=>x.year>c.year);tl.splice(at<0?tl.length:at,0,c)};
