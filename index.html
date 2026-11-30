@@ -178,6 +178,14 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .mode button{min-height:44px;background:transparent;color:var(--mute)}
 .mode button[aria-pressed=true]{background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff}
 .modeNote{font-size:14px;color:var(--mute);margin:0 0 8px}
+.eraBtn{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;min-height:32px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-align:left;box-shadow:none;border-radius:6px}
+.eraBtn::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.eraBtn[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.eraRow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.eraRow[hidden]{display:none}
+.eraRow button{min-height:36px;padding:0 14px;border-radius:99px;background:var(--card);border:2px solid var(--line);color:var(--mute);font-size:14px;font-weight:700;box-shadow:none}
+.eraRow button[aria-pressed=true]{background:linear-gradient(90deg,var(--pink),var(--violet));border-color:transparent;color:#fff}
+.eraRow button:disabled{opacity:.35}
 .lives{color:var(--pink);letter-spacing:2px;font-size:18px;text-shadow:0 0 10px rgba(255,45,135,.6)}
 .lives i{font-style:normal;color:rgba(255,255,255,.18);text-shadow:none}
 .chip.team{border-color:var(--cyan);background:rgba(34,211,238,.12)}
@@ -312,7 +320,8 @@ label{font-weight:600;display:block;margin:18px 0 6px}
     <button type="button" data-deck="kr" aria-pressed="false" data-t="deckKr">Korean</button>
     <button type="button" data-deck="both" aria-pressed="false" data-t="deckBoth">Both</button>
   </div>
-  <p class="modeNote" id="deckNote"></p>
+  <p class="modeNote"><button type="button" class="eraBtn" id="eraBtn" aria-expanded="false" aria-controls="eraRow"><span id="deckNote"></span></button></p>
+  <div class="eraRow" id="eraRow" role="group" hidden></div>
   <label data-t="mode">Mode</label>
   <div class="mode" role="group" aria-label="Game mode">
     <button type="button" id="mComp" aria-pressed="true" data-t="comp">Competitive</button>
@@ -475,7 +484,7 @@ goal:'Cards to win',clip:'Clip seconds',start:'Start game',credit:"Clips are 30-
 whenReleased:'When was this released?',playClip:'Play clip',pause:'Pause',skipBtn:'Skip song<br><small>1 token</small>',buyBtn:'Free card<br><small>3 tokens</small>',
 tapWhere:'Tap where it goes in your timeline.',beforeReveal:'Before the reveal',anyChal:'Did anyone CHALLENGE?',chalOpen:'Challenge?',
 chalNote:'Spend 1 token and pick where you think it really goes. Right spot steals the card.',reveal:'Reveal',nYes:'Yes, +1 token',nNo:'No',again:'Play again',
-deckNote:(n,d)=>n+' songs'+(d==='intl'?' · hits from the 1900s to today':d==='kr'?' · hits from the 1960s to today':' · both decks shuffled together'),
+deckNote:(n,d,y)=>n+' songs · '+(d==='both'?'both decks, ':'')+'hits from the '+y+'s to today',eraChip:y=>y+'s',
 modeComp:'Everyone builds their own timeline. First to the target wins.',
 modeCoop:'Play together on one timeline. You have 5 lives: lose one for every wrong card. Reach the target before they run out.',
 playerN:n=>'Player '+n,playerAria:n=>`Player ${n} name (up to 12 characters)`,removeP:'Remove player',team:'Team',lives:'Lives',
@@ -508,7 +517,7 @@ goal:'목표 카드 수',clip:'재생 시간(초)',start:'게임 시작',credit:
 whenReleased:'이 노래는 언제 나왔을까요?',playClip:'노래 듣기',pause:'일시정지',skipBtn:'노래 건너뛰기<br><small>토큰 1개</small>',buyBtn:'무료 카드<br><small>토큰 3개</small>',
 tapWhere:'타임라인에서 들어갈 자리를 누르세요.',beforeReveal:'공개 전',anyChal:'챌린지할 사람?',chalOpen:'챌린지?',
 chalNote:'토큰 1개를 내고 진짜 자리라고 생각하는 곳을 고르세요. 맞히면 카드를 가로챕니다.',reveal:'공개',nYes:'네, 토큰 +1',nNo:'아니요',again:'다시 하기',
-deckNote:(n,d)=>n+'곡'+(d==='intl'?' · 1900년대부터 지금까지의 히트곡':d==='kr'?' · 1960년대부터 지금까지의 히트곡':' · 두 덱을 섞어서 플레이'),
+deckNote:(n,d,y)=>n+'곡 · '+(d==='both'?'두 덱, ':'')+y+'년대부터 지금까지의 히트곡',eraChip:y=>y+'년대',
 modeComp:'각자 자기 타임라인을 만들어요. 목표 카드 수에 먼저 도달하면 승리!',
 modeCoop:'다 같이 하나의 타임라인을 만들어요. 목숨은 5개이고, 틀릴 때마다 하나씩 잃어요. 목숨이 다 떨어지기 전에 목표를 달성하세요.',
 playerN:n=>'플레이어 '+n,playerAria:n=>`플레이어 ${n} 이름 (최대 12자)`,removeP:'플레이어 삭제',team:'팀',lives:'목숨',
@@ -704,9 +713,19 @@ function sfx(ok){
 /* setup */
 const names=['',''];
 let mode='comp',deckSel='intl';
+/* era: songs from a chosen decade to today; remembered between visits */
+let eraPref=(()=>{try{return +localStorage.getItem('th_era')||0}catch(e){return 0}})(),eraFrom=0;
+const deckPool=d=>d==='intl'?SONGS:d==='kr'?KSONGS:SONGS.concat(KSONGS);
+const eraPool=d=>deckPool(d).filter(s=>s.year>=eraFrom);
+function eraChoices(d){const p=deckPool(d),first=Math.floor(Math.min(...p.map(s=>s.year))/10)*10;
+  return [first,1950,1960,1970,1980,1990,2000].filter((y,i,a)=>y>=first&&a.indexOf(y)===i).map(y=>({y,n:p.filter(s=>s.year>=y).length}))}
 function setDeck(d){deckSel=d;document.querySelectorAll('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deck===d));
-  const n=d==='intl'?SONGS.length:d==='kr'?KSONGS.length:SONGS.length+KSONGS.length;
-  $('deckNote').textContent=t('deckNote',n,d);}
+  const ch=eraChoices(d);eraFrom=ch[0].y;ch.forEach(c=>{if(c.y<=eraPref&&c.n>=150)eraFrom=c.y});
+  $('deckNote').textContent=t('deckNote',eraPool(d).length,d,eraFrom);
+  $('eraRow').setAttribute('aria-label','Start decade');
+  $('eraRow').innerHTML=ch.map(c=>`<button type="button" data-era="${c.y}" aria-pressed="${c.y===eraFrom}"${c.n<150?' disabled':''}>${t('eraChip',c.y)}</button>`).join('');}
+$('eraBtn').onclick=()=>{const r=$('eraRow'),open=r.hidden;r.hidden=!open;$('eraBtn').setAttribute('aria-expanded',open)};
+$('eraRow').onclick=e=>{const b=e.target.closest('[data-era]');if(!b||b.disabled)return;eraPref=+b.dataset.era;try{localStorage.setItem('th_era',eraPref)}catch(e){}setDeck(deckSel)};
 document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>setDeck(b.dataset.deck));
 function setMode(m){
   mode=m;
@@ -727,7 +746,7 @@ setDeck('intl');
 $('start').onclick=()=>{
   const goal=Math.min(20,Math.max(3,+$('goal').value||10));
   const clip=Math.min(30,Math.max(5,+$('clip').value||20));
-  const pool=deckSel==='intl'?SONGS:deckSel==='kr'?KSONGS:SONGS.concat(KSONGS);
+  const pool=eraPool(deckSel);
   const deck=buildDeck(pool);
   const coop=mode==='coop';
   const tokens=!coop&&$('useTok').checked;
