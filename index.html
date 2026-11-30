@@ -58,11 +58,10 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .discIcon::before{content:"";position:absolute;inset:4%;border-radius:50%;background:var(--bg)}
 .discIcon:empty::before{display:none}
 .discIcon svg{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(0,0,0,.6))}
-.discIcon.play{animation:iconFade 3.6s ease forwards}
+.discIcon.play{opacity:1}
 .discIcon.pause{opacity:1}
-@keyframes iconFade{0%{opacity:0}8%,70%{opacity:1}100%{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.vinyl{animation:none}.discIcon.play{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
 .status{text-align:center;color:var(--mute);min-height:24px}
 #tStatus:empty{display:none}
 .who:empty{display:none}
