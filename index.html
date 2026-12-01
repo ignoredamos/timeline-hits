@@ -65,6 +65,9 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .status{text-align:center;color:var(--mute);min-height:24px}
 #tStatus:empty{display:none}
 .who:empty{display:none}
+.turnHead .nm{display:block;font-size:clamp(40px,12vw,56px);line-height:1.02;background:linear-gradient(90deg,var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere;padding-bottom:2px}
+.turnHead .nm:empty{display:none}
+.turnHead .nm:not(:empty)+.q{display:block;font-size:20px;color:var(--mute);margin-top:6px}
 .who{display:inline-block;background:var(--yellow);color:#1a0b33;border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
 #handoff{text-align:center}
 .hIn{padding-top:8vh;display:flex;flex-direction:column;align-items:center}
@@ -384,8 +387,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 
 <section id="turn" class="screen split">
   <div class="colL">
-  <span class="who" id="tWho"></span>
-  <h2 data-t="whenReleased">When was this released?</h2>
+  <h2 class="turnHead"><span class="nm" id="tWho"></span><span class="q" data-t="whenReleased">When was this released?</span></h2>
   <button class="disc" id="disc" type="button" aria-label="Play clip" data-ta="playClip"><span class="vinyl"></span><span class="discIcon" id="discIcon" aria-hidden="true"></span></button>
   <p class="status" id="tStatus">Tap the record to play</p>
   <div class="side"><button class="ghost" id="skip" type="button" hidden data-th="skipBtn">Skip song<br><small>1 token</small></button><button class="ghost" id="buy" type="button" hidden data-th="buyBtn">Free card<br><small>3 tokens</small></button></div>
