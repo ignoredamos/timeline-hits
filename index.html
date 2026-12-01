@@ -65,6 +65,9 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 .status{text-align:center;color:var(--mute);min-height:24px}
 #tStatus:empty{display:none}
 .who:empty{display:none}
+.hName.landed{animation:land .5s ease}
+@keyframes land{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+.offBy{margin:-6px 0 12px;font-weight:700;font-size:18px;color:var(--yellow)}
 .turnHead .nm{display:block;font-size:clamp(40px,12vw,56px);line-height:1.02;background:linear-gradient(90deg,var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere;padding-bottom:2px}
 .turnHead .nm:empty{display:none}
 .turnHead .nm:not(:empty)+.q{display:block;font-size:20px;color:var(--mute);margin-top:6px}
@@ -435,6 +438,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
 <section id="reveal" class="screen split">
   <div class="colL">
   <p class="verdict" id="rVerdict"></p>
+  <p class="offBy" id="rOff" hidden></p>
   <p class="lifelost" id="rLife" hidden></p>
   <ul class="notes" id="rNotes"></ul>
   <div class="reveal tapCard" id="rCard" role="button" tabindex="0">
@@ -495,7 +499,7 @@ modeCoop:'Play together on one timeline. You have 5 lives: lose one for every wr
 playerN:n=>'Player '+n,playerAria:n=>`Player ${n} name (up to 12 characters)`,removeP:'Remove player',team:'Team',lives:'Lives',
 notEnough:'Not enough songs for that many players and cards. Lower "Cards to win".',
 resumeCoop:(n,g,l)=>`Co-op · ${n} of ${g} cards · ${l} ${l===1?'life':'lives'} left`,resumeComp:(np,who,g)=>`${np} players · ${who}'s turn · first to ${g}`,
-teamPlay:'Team play',passToLbl:'Pass to',toGo:n=>n===1?'Final card!':`${n} cards to go`,handStat:(n,g,tk)=>`${n} / ${g} cards`+(tk==null?'':` · ${tk} ${tk===1?'token':'tokens'}`),nextUp:'Next up',readyNext:'Ready for the next song?',passTo:n=>'Pass to '+n,listenTogether:'Listen together and agree where it goes.',
+teamPlay:'Team play',passToLbl:'Pass to',firstUp:'First up',toGo:n=>n===1?'Final card!':`${n} cards to go`,handStat:(n,g,tk)=>`${n} / ${g} cards`+(tk==null?'':` · ${tk} ${tk===1?'token':'tokens'}`),nextUp:'Next up',readyNext:'Ready for the next song?',passTo:n=>'Pass to '+n,listenTogether:'Listen together and agree where it goes.',
 playNext:'Play next song',imReady:"I'm ready",artAlt:t=>'Album art for '+t,
 freeCard:'Free card!',freeNote:'Traded 3 tokens. This card goes straight into your timeline.',loading:'Loading…',seeResults:'See results',backToSong:'Back to your song',
 loadingAnother:'Loading another song…',newSong:'New song. Tap the record to play',nowTap:'Now tap the record to play your song',loadingSong:'Loading song…',
@@ -504,7 +508,7 @@ pausedReplay:'Paused. Tap to replay',couldNotPlay:'Could not play. Tap again',lo
 before:y=>'Before '+y,after:y=>'After '+y,between:(a,b)=>'Between '+a+' and '+b,
 capped:(n,m)=>n+' already has '+m+' tokens, the maximum.',allTaken:'Every other spot is already taken.',noTokens:'No one else has a token.',
 pickSpot:n=>n+': tap where you think it goes',guessOf:n=>n+"'s guess",chalOf:n=>n+"'s challenge",
-chalMissed:n=>n+"'s challenge missed (−1 token)",stole:n=>n+' stole the card!',correct:'Correct!',notQuite:'Not quite',lastLife:'Last life lost!',
+chalMissed:n=>n+"'s challenge missed (−1 token)",stole:n=>n+' stole the card!',correct:'Correct!',notQuite:'Not quite',offBy:n=>n===1?'So close: 1 year off':`${n} years off`,lastLife:'Last life lost!',
 lifeLeft:n=>'−1 life · '+n+' left',nextSong:'Next song',nextPlayer:'Next player',namedQ:n=>`Did ${n} call the title and artist before the reveal?`,
 actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Timeline: ${n} of ${g} cards`,timelineLbl:'Timeline',boardLives:n=>`${n} of 5 lives left`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n} of ${g} cards`+(t==null?'':', '+t+' tokens'),
@@ -528,7 +532,7 @@ modeCoop:'다 같이 하나의 타임라인을 만들어요. 목숨은 5개이�
 playerN:n=>'플레이어 '+n,playerAria:n=>`플레이어 ${n} 이름 (최대 12자)`,removeP:'플레이어 삭제',team:'팀',lives:'목숨',
 notEnough:'플레이어 수와 목표 카드 수에 비해 노래가 부족해요. 목표 카드 수를 줄여 주세요.',
 resumeCoop:(n,g,l)=>`협동 · ${n}/${g}장 · 목숨 ${l}개 남음`,resumeComp:(np,who,g)=>`${np}명 · ${who} 차례 · 목표 ${g}장`,
-teamPlay:'팀 플레이',passToLbl:'다음 차례',toGo:n=>n===1?'마지막 카드!':`${n}장 남았어요`,handStat:(n,g,tk)=>`카드 ${n}/${g}장`+(tk==null?'':` · 토큰 ${tk}개`),nextUp:'다음 차례',readyNext:'다음 노래 준비됐나요?',passTo:n=>n+'에게 넘겨주세요',listenTogether:'함께 듣고 어디에 넣을지 정하세요.',
+teamPlay:'팀 플레이',passToLbl:'다음 차례',firstUp:'첫 번째 차례',toGo:n=>n===1?'마지막 카드!':`${n}장 남았어요`,handStat:(n,g,tk)=>`카드 ${n}/${g}장`+(tk==null?'':` · 토큰 ${tk}개`),nextUp:'다음 차례',readyNext:'다음 노래 준비됐나요?',passTo:n=>n+'에게 넘겨주세요',listenTogether:'함께 듣고 어디에 넣을지 정하세요.',
 playNext:'다음 노래 듣기',imReady:'준비 완료',artAlt:t=>t+' 앨범 커버',
 freeCard:'무료 카드!',freeNote:'토큰 3개를 썼어요. 이 카드는 바로 타임라인에 들어가요.',loading:'불러오는 중…',seeResults:'결과 보기',backToSong:'내 노래로 돌아가기',
 loadingAnother:'다른 노래를 불러오는 중…',newSong:'새 노래예요. 레코드를 눌러 재생하세요',nowTap:'이제 레코드를 눌러 내 노래를 재생하세요',loadingSong:'노래를 불러오는 중…',
@@ -537,7 +541,7 @@ pausedReplay:'일시정지됨. 눌러서 다시 듣기',couldNotPlay:'재생하�
 before:y=>y+'년 이전',after:y=>y+'년 이후',between:(a,b)=>a+'년과 '+b+'년 사이',
 capped:(n,m)=>n+': 토큰이 이미 최대('+m+'개)예요.',allTaken:'남은 자리가 모두 찼어요.',noTokens:'토큰을 가진 다른 플레이어가 없어요.',
 pickSpot:n=>n+': 들어갈 자리를 누르세요',guessOf:n=>n+'의 선택',chalOf:n=>n+'의 챌린지',
-chalMissed:n=>n+' 챌린지 실패 (토큰 −1)',stole:n=>n+', 카드 가로채기 성공!',correct:'정답!',notQuite:'아쉬워요',lastLife:'마지막 목숨을 잃었어요!',
+chalMissed:n=>n+' 챌린지 실패 (토큰 −1)',stole:n=>n+', 카드 가로채기 성공!',correct:'정답!',notQuite:'아쉬워요',offBy:n=>n===1?'아깝다! 1년 차이':`${n}년 차이`,lastLife:'마지막 목숨을 잃었어요!',
 lifeLeft:n=>'목숨 −1 · '+n+'개 남음',nextSong:'다음 노래',nextPlayer:'다음 플레이어',namedQ:n=>`${n}, 공개 전에 제목과 가수를 맞혔나요?`,
 actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`타임라인: ${n}/${g}장`,timelineLbl:'타임라인',boardLives:n=>`목숨 5개 중 ${n}개 남음`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n}/${g}장`+(t==null?'':', 토큰 '+t+'개'),
@@ -759,8 +763,9 @@ $('start').onclick=()=>{
   if(deck.length<players.length*goal*0.6){$('setupErr').textContent=t('notEnough');return}
   $('setupErr').textContent='';
   players.forEach(p=>markPlayed(p.tl[0]));
-  G={players,deck,goal,clip,cur:0,song:null,coop,lives:coop?5:0,tokens,toughest:null};
-  saveGame(0);
+  const first=coop?0:Math.floor(Math.random()*players.length);
+  G={players,deck,goal,clip,cur:first,song:null,coop,lives:coop?5:0,tokens,toughest:null,spin:!coop&&players.length>1};
+  saveGame(first);
   nextPromise=drawPlayable();
   handoff();
 };
@@ -769,7 +774,7 @@ $('start').onclick=()=>{
 function scoresHTML(){return G.players.map(p=>`<li><span>${esc(p.name)}</span><b>${p.tl.length} / ${G.goal}${G.tokens?' · '+p.tok+' tokens':''}</b></li>`).join('')}
 function handoff(){
   const p=G.players[G.cur];
-  $('hWho').textContent=G.coop?'':t('passToLbl');
+  $('hWho').textContent=G.coop?'':t(G.spin?'firstUp':'passToLbl');
   $('hTitle').classList.toggle('hSmall',!!G.coop);
   $('hTitle').textContent=G.coop?t('toGo',Math.max(G.goal-p.tl.length,1)):p.name;
   $('hStat').innerHTML=G.coop?`<span class="hearts">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`:esc(t('handStat',p.tl.length,G.goal,G.tokens?p.tok:null));
@@ -778,9 +783,19 @@ function handoff(){
   const hi=$('hIn');hi.classList.remove('enter');void hi.offsetWidth;hi.classList.add('enter');
   show('handoff');
   warmNext();
+  if(G.spin){G.spin=false;spinFirst()}
 }
 /* While the pass-to screen is up, nothing is playing: start buffering the next clip in the
    shared player so it plays the moment the record is tapped (clipPlay keeps the same src). */
+/* game start: names flick past and slow down, landing on the randomly chosen first player */
+function spinFirst(){
+  const names=G.players.map(p=>p.name),end=G.cur,steps=names.length*3+((end-0+names.length)%names.length),h=$('hTitle'),r=$('ready');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  r.disabled=true;$('hStat').style.visibility='hidden';let k=0;
+  const tick=()=>{h.textContent=names[k%names.length];if(k>=steps){h.classList.add('landed');setTimeout(()=>h.classList.remove('landed'),600);r.disabled=false;$('hStat').style.visibility='';return}
+    k++;setTimeout(tick,50+Math.pow(k/steps,3)*260)};
+  tick();
+}
 function warmNext(){
   const p=nextPromise;if(!p)return;
   p.then(song=>{if(nextPromise!==p||pOwner||!song||!song.preview)return;
@@ -961,11 +976,12 @@ function resolve(){
   if(ok){p.streak++;p.best=Math.max(p.best,p.streak)}
   else{p.streak=0;p.misses++;
     const lo=i>0?tl[i-1].year:-Infinity,hi=i<tl.length?tl[i].year:Infinity,off=y<lo?lo-y:y-hi;
-    if(!G.toughest||off>G.toughest.off)G.toughest={off,title:G.song.title,year:y}}
+    if(!G.toughest||off>G.toughest.off)G.toughest={off,title:G.song.title,year:y};G.off=off}
   if(thief){insertSorted(thief.tl,G.song);thief.steals++;notes.push(['g',t('stole',thief.name)])}
   $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
   $('rVerdict').textContent=t(ok?'correct':'notQuite');
   $('rVerdict').className='verdict '+(ok?'ok':'bad');
+  $('rOff').hidden=ok;if(!ok)$('rOff').textContent=t('offBy',G.off);
   $('rYear').textContent=y;setArt($('rArt'),G.song);
   $('rTitle').textContent=G.song.title;$('rArtist').textContent=G.song.artist;
   $('rTl').innerHTML=shown.join('');
