@@ -10,3 +10,7 @@ A Hitster-style music timeline game for phones. Hear a 30-second clip, then plac
 - One phone, passed around the table
 
 The whole game is the single file `index.html`.
+
+## Testing
+
+Before pushing, run `python3 tests/longtest.py comp coop` from the repo root (needs Playwright). Both lines must show `play failures 0`, `Audio objects 1` and `errors []`.
