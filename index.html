@@ -310,6 +310,49 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   #win .mini .y{font-size:20px}#win .mini .t{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.shake,.pop{animation:none}.flash.bad{animation:flash 1s ease-out forwards}}
+
+/* --- steal / showdown --- */
+.chip{position:relative}
+.chip.gain{border-color:var(--yellow);background:rgba(255,210,63,.16);box-shadow:0 0 18px rgba(255,210,63,.55)}
+.chip.gain.anim{animation:chipPop .7s .55s cubic-bezier(.3,1.6,.5,1) both}
+.chip .plus{position:absolute;right:10px;top:50%;margin-top:-12px;font-style:normal;font:400 16px "Archivo Black",sans-serif;color:var(--yellow);text-shadow:0 0 10px rgba(255,210,63,.9);pointer-events:none;opacity:0}
+.chip.anim .plus{animation:plusUp 1.8s .55s ease-out both}
+.chip.thief-keep .plus{opacity:1}
+@keyframes chipPop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes plusUp{0%{opacity:0;transform:translateY(14px) scale(.5)}30%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+.tok i.gone{background:transparent;box-shadow:0 0 0 1.5px rgba(255,77,109,.9) inset}
+.chip.anim .tok i.gone{animation:tokGone 1.2s .3s ease-out both}
+@keyframes tokGone{0%{background:var(--cyan);box-shadow:0 0 6px var(--cyan);transform:scale(1)}30%{background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;transform:scale(1.8)}100%{background:transparent;box-shadow:0 0 0 1.5px rgba(255,77,109,.9) inset;transform:scale(1)}}
+.verdict.steal{color:var(--yellow);text-shadow:0 0 22px rgba(255,210,63,.6),0 3px 0 #b45309;display:inline-block;transform:rotate(-4deg);font-size:52px;letter-spacing:.5px}
+.verdict.steal.stamp{animation:stamp .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(2.6)}60%{opacity:1;transform:rotate(-3deg) scale(.92)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+.stealSub{font-weight:700;font-size:20px;margin:2px 0 6px}
+.stealSub b{color:var(--yellow)}
+.flash.steal{background:radial-gradient(circle at 50% 25%,rgba(255,210,63,.55),transparent 70%);animation:flash 1.1s ease-out}
+.reveal.steal{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 0 26px rgba(255,210,63,.45)}
+.tl li.tlLbl{list-style:none;font-weight:700;color:var(--mute);font-size:14px;margin:4px 0 -2px;}
+.tl li.tlLbl b{color:var(--yellow)}
+.tl li.card.steal{border-color:var(--yellow);animation:bob 2.6s ease-in-out infinite,glowY 2.6s ease-in-out infinite;position:relative;z-index:2;margin-top:16px}
+.card.steal .tag{position:absolute;top:-12px;right:12px;background:var(--yellow);color:#1a0b33;font:800 12px/1 Archivo,"Noto Sans KR",sans-serif;padding:5px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+@keyframes glowY{0%,100%{box-shadow:0 0 0 1px var(--yellow),0 0 18px 4px rgba(255,210,63,.55)}50%{box-shadow:0 0 0 1px var(--yellow),0 0 30px 10px rgba(255,210,63,.8)}}
+.notes{display:flex;flex-wrap:wrap;gap:6px}
+.notes li{padding:5px 11px;border-radius:99px;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.notes li.r{border-color:rgba(255,77,109,.6);background:rgba(255,77,109,.12)}
+.notes li.b{color:var(--cyan);border:2px solid var(--cyan);background:rgba(34,211,238,.14);font-size:15px;padding:7px 14px;box-shadow:0 0 14px rgba(34,211,238,.35)}
+.notes li.b strong{display:block;font:400 22px/1.15 "Archivo Black","Black Han Sans",sans-serif;color:#fff;text-shadow:0 0 12px rgba(34,211,238,.7)}
+.notes li.b:has(strong){border-radius:16px}
+.sd{display:none;text-align:center;margin:6px 0 4px}
+#judge.sdOn .sd{display:block}
+#judge.sdOn h2,#judge.sdOn .chalOpen,#judge.sdOn #chalPanel,#judge.sdOn .foot{display:none}
+.sdLbl{display:block;font:400 18px "Archivo Black",sans-serif;color:var(--pink);letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 14px rgba(255,45,135,.6)}
+.sdVs{display:block;color:var(--mute);font-weight:600;margin-top:4px}
+.sdYear{display:block;font:400 76px/1.1 "Archivo Black",sans-serif;color:var(--yellow);font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(255,210,63,.5);opacity:.55}
+.sdYear.land{opacity:1;animation:land .4s ease-out}
+.slot.right{opacity:1!important;border-color:var(--ok)!important;color:var(--ok)!important;background:rgba(46,229,157,.14);animation:glowG 1.6s ease-in-out infinite;font-weight:700}
+.slot.right::before{content:"✓ "}
+.slot.wrong{opacity:.55!important;border-color:var(--bad)!important;color:var(--bad)!important;text-decoration:line-through}
+.slot.wrong::before{content:"✕ "}
+@media(prefers-reduced-motion:reduce){.verdict.steal.stamp,.chip.anim,.chip.anim .plus,.tl li.card.steal,.slot.right{animation:none}.chip.anim .plus{opacity:1}}
 </style>
 </head>
 <body>
@@ -409,6 +452,7 @@ label{font-weight:600;display:block;margin:18px 0 6px}
   <div class="colL">
   <span class="who" id="jWho"></span>
   <h2 data-t="beforeReveal">Before the reveal</h2>
+  <div class="sd" id="sd"><span class="sdLbl" id="sdLbl"></span><span class="sdYear" id="sdYear">0000</span><span class="sdVs" id="sdVs"></span></div>
   <button class="chalOpen" id="chalOpen" type="button" data-t="chalOpen">Challenge?</button>
   <div class="panel" id="chalPanel">
     <p class="q" data-t="anyChal">Did anyone CHALLENGE?</p>
@@ -509,7 +553,7 @@ pausedReplay:'Paused. Tap to replay',couldNotPlay:'Could not play. Tap again',lo
 before:y=>'Before '+y,after:y=>'After '+y,between:(a,b)=>'Between '+a+' and '+b,
 capped:(n,m)=>n+' already has '+m+' tokens, the maximum.',allTaken:'Every other spot is already taken.',noTokens:'No one else has a token.',
 pickSpot:n=>n+': tap where you think it goes',guessOf:n=>n+"'s guess",chalOf:n=>n+"'s challenge",
-chalMissed:n=>n+"'s challenge missed (−1 token)",stole:n=>n+' stole the card!',correct:'Correct!',notQuite:'Not quite',offBy:n=>n===1?'So close: 1 year off':`${n} years off`,lastLife:'Last life lost!',
+chalMissed:n=>n+"'s challenge missed (−1 token)",stolenV:'Stolen!',stoleFrom:(a,b)=>`<b>${a}</b> takes it from ${b}`,wasOff:(b,n)=>n===1?`${b} was 1 year off`:`${b} was ${n} years off`,blocked:a=>`<strong>Challenge failed!</strong> ${a.join(', ')} −1 token${a.length>1?' each':''}`,stolenTag:n=>'Stolen from '+n,sdLbl:'Showdown',sdVs:n=>n+' challengers. Who got it?',tlNow:n=>`<b>${n}</b>'s timeline`,stole:n=>n+' stole the card!',correct:'Correct!',notQuite:'Not quite',offBy:n=>n===1?'So close: 1 year off':`${n} years off`,lastLife:'Last life lost!',
 lifeLeft:n=>'−1 life · '+n+' left',nextSong:'Next song',nextPlayer:'Next player',namedQ:n=>`Did ${n} call the title and artist before the reveal?`,
 actuallyHere:'✕ Actually here',boardTeam:(n,g)=>`Timeline: ${n} of ${g} cards`,timelineLbl:'Timeline',boardLives:n=>`${n} of 5 lives left`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n} of ${g} cards`+(t==null?'':', '+t+' tokens'),
@@ -542,7 +586,7 @@ pausedReplay:'일시정지됨. 눌러서 다시 듣기',couldNotPlay:'재생하�
 before:y=>y+'년 이전',after:y=>y+'년 이후',between:(a,b)=>a+'년과 '+b+'년 사이',
 capped:(n,m)=>n+': 토큰이 이미 최대('+m+'개)예요.',allTaken:'남은 자리가 모두 찼어요.',noTokens:'토큰을 가진 다른 플레이어가 없어요.',
 pickSpot:n=>n+': 들어갈 자리를 누르세요',guessOf:n=>n+'의 선택',chalOf:n=>n+'의 챌린지',
-chalMissed:n=>n+' 챌린지 실패 (토큰 −1)',stole:n=>n+', 카드 가로채기 성공!',correct:'정답!',notQuite:'아쉬워요',offBy:n=>n===1?'아깝다! 1년 차이':`${n}년 차이`,lastLife:'마지막 목숨을 잃었어요!',
+chalMissed:n=>n+' 챌린지 실패 (토큰 −1)',stolenV:'가로채기!',stoleFrom:(a,b)=>`<b>${a}</b>, ${b}의 카드를 가로챘어요`,wasOff:(b,n)=>`${b}: ${n}년 차이`,blocked:a=>`<strong>챌린지 실패!</strong> ${a.join(', ')} 토큰 −1${a.length>1?'씩':''}`,stolenTag:n=>n+'에게서 가로챔',sdLbl:'대결',sdVs:n=>`챌린지 ${n}명. 누가 맞혔을까?`,tlNow:n=>`<b>${n}</b>의 타임라인`,stole:n=>n+', 카드 가로채기 성공!',correct:'정답!',notQuite:'아쉬워요',offBy:n=>n===1?'아깝다! 1년 차이':`${n}년 차이`,lastLife:'마지막 목숨을 잃었어요!',
 lifeLeft:n=>'목숨 −1 · '+n+'개 남음',nextSong:'다음 노래',nextPlayer:'다음 플레이어',namedQ:n=>`${n}, 공개 전에 제목과 가수를 맞혔나요?`,
 actuallyHere:'✕ 정답 위치',boardTeam:(n,g)=>`타임라인: ${n}/${g}장`,timelineLbl:'타임라인',boardLives:n=>`목숨 5개 중 ${n}개 남음`,
 boardPlayer:(nm,n,g,t)=>`${nm}: ${n}/${g}장`+(t==null?'':', 토큰 '+t+'개'),
@@ -594,7 +638,9 @@ function renderBoard(id){const b=$('board');const on=G&&id!=='setup'&&id!=='win'
   let tiles;
   if(G.coop)tiles=[tile(' team',t('boardTeam',G.players[0].tl.length,G.goal),t('timelineLbl'),`<b>${G.players[0].tl.length}/${G.goal}</b>`),
     tile('',t('boardLives',G.lives),t('lives'),`<span class="lives">${'♥'.repeat(G.lives)}<i>${'♥'.repeat(5-G.lives)}</i></span>`)];
-  else tiles=G.players.map((p,i)=>tile(i===G.cur?' cur':'',esc(t('boardPlayer',p.name,p.tl.length,G.goal,G.tokens?p.tok:null)),p.name,`<b>${p.tl.length}/${G.goal}</b>${G.tokens?`<span class="tok">${'<i></i>'.repeat(p.tok)}</span>`:''}`));
+  else{const fx=id==='reveal'&&G.fx?G.fx:null,fresh=fx&&Date.now()-fx.t<1500;
+    tiles=G.players.map((p,i)=>{const gain=fx&&fx.gain===i,lost=fx?fx.lose.filter(x=>x===i).length:0;
+      return tile((i===G.cur?' cur':'')+(gain?' gain':'')+(fresh&&(gain||lost)?' anim':' thief-keep'),esc(t('boardPlayer',p.name,p.tl.length,G.goal,G.tokens?p.tok:null)),p.name,`<b>${p.tl.length}/${G.goal}</b>${G.tokens?`<span class="tok">${'<i></i>'.repeat(p.tok)}${'<i class="gone"></i>'.repeat(lost)}</span>`:''}${gain?'<em class="plus">+1</em>':''}`)})}
   const n=tiles.length,max=wideMQ.matches?3:(innerWidth>=520?4:3);
   b.style.setProperty('--cols',n===4?2:Math.min(n,max));
   b.innerHTML=tiles.join('');}
@@ -984,8 +1030,8 @@ function renderJudge(){
   for(let i=0;i<=tl.length;i++){
     if(!isSlot(tl,i)){s+=cardHTML(tl[i]);continue}
     const lab=i===0?t('before',tl[0].year):i===tl.length?t('after',tl[i-1].year):t('between',tl[i-1].year,tl[i].year);
-    if(i===G.pick)s+=`<li><button class="slot mine" type="button" disabled>${esc(t('guessOf',cur.name))}</button></li>`;
-    else if(taken.has(i))s+=`<li><button class="slot taken" type="button" disabled>${esc(t('chalOf',taken.get(i).name))}</button></li>`;
+    if(i===G.pick)s+=`<li><button class="slot mine" data-sd="${i}" type="button" disabled>${esc(t('guessOf',cur.name))}</button></li>`;
+    else if(taken.has(i))s+=`<li><button class="slot taken" data-sd="${i}" type="button" disabled>${esc(t('chalOf',taken.get(i).name))}</button></li>`;
     else if(ch)s+=`<li><button class="slot" type="button" data-js="${i}">${lab}</button></li>`;
     if(i<tl.length)s+=cardHTML(tl[i]);
   }
@@ -994,10 +1040,36 @@ function renderJudge(){
 $('jChal').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.c;if(k!=null){G.choosing=+k;renderJudge()}});
 $('jTl').addEventListener('click',e=>{const s=e.target.dataset.js;if(s!=null&&G.choosing!=null){G.chal.push({p:G.players[G.choosing],slot:+s});G.choosing=null;renderJudge()}});
 $('chalOpen').onclick=()=>{G.chalShown=true;renderJudge()};
-$('doReveal').onclick=()=>resolve();
+$('doReveal').onclick=()=>G.chal.length?showdown():resolve();
 const rOwner={onStart(){badge('r',false)},onStop(){badge('r',!!(G.song&&G.song.preview))}};
 cardTap($('rCard'),()=>{if(pOwner===rOwner){clipStop();return}if(G.song&&G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{badge('r',true)})});
 
+
+function sfxTick(f=1400,len=.03,vol=.08){try{sfxCtx=sfxCtx||audioCtx();const c=sfxCtx,t=c.currentTime+.005,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+len+.02)}catch(e){}}
+function sfxSteal(){try{sfxCtx=sfxCtx||audioCtx();const c=sfxCtx,t=c.currentTime+.01,out=c.createGain();out.gain.value=.2;out.connect(c.destination);
+  // whoosh: filtered noise sweeping up
+  const n=c.createBuffer(1,c.sampleRate*.45,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  const s=c.createBufferSource(),bp=c.createBiquadFilter(),ng=c.createGain();s.buffer=n;bp.type='bandpass';bp.Q.value=2;bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(5000,t+.35);ng.gain.value=.9;s.connect(bp);bp.connect(ng);ng.connect(out);s.start(t);
+  // coin: two bright square notes, then a sparkle
+  const note=(f,st,len,type='square')=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.55,st+.008);g.gain.exponentialRampToValueAtTime(.001,st+len);o.connect(g);g.connect(out);o.start(st);o.stop(st+len+.05)};
+  note(987.8,t+.3,.09);note(1318.5,t+.38,.5);[1568,1975.5,2637].forEach((f,k)=>note(f,t+.5+k*.06,.25,'triangle'))}catch(e){}}
+function showdown(){
+  const y=G.song.year,tl=G.players[G.cur].tl;
+  const fits=j=>(j===0||tl[j-1].year<=y)&&(j===tl.length||tl[j].year>=y);
+  const J=$('judge');J.classList.add('sdOn');$('sdLbl').textContent=t('sdLbl');$('sdVs').textContent=t('sdVs',G.chal.length);
+  const Y=$('sdYear');Y.classList.remove('land');
+  const lo=Math.min(...SONGS.map(s=>s.year)),hi=new Date().getFullYear();
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k=0;const N=calm?0:18;
+  (function roll(){
+    if(k<N){Y.textContent=lo+Math.floor(Math.random()*(hi-lo+1));sfxTick(900+k*40);k++;setTimeout(roll,40+k*k*.45);return}
+    Y.textContent=y;Y.classList.add('land');sfxTick(2000,.12,.12);
+    setTimeout(()=>{
+      J.querySelectorAll('[data-sd]').forEach(b=>b.classList.add(fits(+b.dataset.sd)?'right':'wrong'));
+      setTimeout(()=>{resolve();J.classList.remove('sdOn')},1500);
+    },450);
+  })();
+}
 function resolve(){
   const i=G.pick,p=G.players[G.cur],tl=p.tl,y=G.song.year;
   const fits=v=>j=>(j===0||tl[j-1].year<=v)&&(j===tl.length||tl[j].year>=v);
@@ -1006,7 +1078,10 @@ function resolve(){
   // challengers each spend a token; the first that fits (fewest cards wins ties) steals
   let thief=null;
   if(!ok){const hits=G.chal.filter(c=>fits(y)(c.slot)).sort((a,b)=>a.p.tl.length-b.p.tl.length);thief=hits[0]?.p||null}
-  for(const c of G.chal){c.p.tok--;if(c.p!==thief)notes.push(['r',t('chalMissed',c.p.name)])}
+  const missed=G.chal.filter(c=>c.p!==thief).map(c=>c.p);for(const c of G.chal)c.p.tok--;
+  G.fx={t:Date.now(),gain:thief?G.players.indexOf(thief):-1,lose:G.chal.map(c=>G.players.indexOf(c.p))};
+  if(ok&&missed.length)notes.push(['b',t('blocked',missed.map(q=>esc(q.name)))]);
+  else for(const q of missed)notes.push(['r',t('chalMissed',q.name)]);
   let shown;
   if(ok){tl.splice(i,0,G.song);shown=tl.map(c=>cardHTML(c,c===G.song?'hit':''))}
   else{const at=tl.findIndex(c=>c.year>y);const pos=at<0?tl.length:at;shown=tl.map(c=>cardHTML(c));shown.splice(pos,0,cardHTML(G.song,'miss'))}
@@ -1014,11 +1089,13 @@ function resolve(){
   else{p.streak=0;p.misses++;
     const lo=i>0?tl[i-1].year:-Infinity,hi=i<tl.length?tl[i].year:Infinity,off=y<lo?lo-y:y-hi;
     if(!G.toughest||off>G.toughest.off)G.toughest={off,title:G.song.title,year:y};G.off=off}
-  if(thief){insertSorted(thief.tl,G.song);thief.steals++;notes.push(['g',t('stole',thief.name)])}
-  $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
-  $('rVerdict').textContent=t(ok?'correct':'notQuite');
-  $('rVerdict').className='verdict '+(ok?'ok':'bad');
-  $('rOff').hidden=ok;if(!ok)$('rOff').textContent=t('offBy',G.off);
+  if(thief){insertSorted(thief.tl,G.song);thief.steals++;notes.unshift(['r',t('wasOff',p.name,G.off)]);
+    shown=[`<li class="tlLbl">${t('tlNow',esc(thief.name))}</li>`].concat(thief.tl.map(c=>c===G.song?cardHTML(c,'steal').replace('</li>',`<span class="tag">${esc(t('stolenTag',p.name))}</span></li>`):cardHTML(c)))}
+  $('rNotes').innerHTML=notes.map(([c,t])=>`<li class="${c}">${c==='b'?t:esc(t)}</li>`).join('');
+  $('rVerdict').textContent=thief?t('stolenV'):t(ok?'correct':'notQuite');
+  $('rVerdict').className='verdict '+(thief?'steal stamp':ok?'ok':'bad');
+  $('rOff').hidden=ok;$('rOff').className=thief?'stealSub':'offBy';if(!ok)$('rOff')[thief?'innerHTML':'textContent']=thief?t('stoleFrom',esc(thief.name),esc(p.name)):t('offBy',G.off);
+  document.querySelector('#reveal .reveal').classList.toggle('steal',!!thief);
   $('rYear').textContent=y;setArt($('rArt'),G.song);
   $('rTitle').textContent=G.song.title;$('rArtist').textContent=G.song.artist;
   $('rTl').innerHTML=shown.join('');
@@ -1037,7 +1114,7 @@ function resolve(){
   $('rName').hidden=!G.tokens;$('nQ').textContent=t('namedQ',p.name);
   show('reveal');
   if(G.tokens)setNamed(false);
-  celebrate(ok);
+  if(thief)celebrateSteal();else celebrate(ok);
   badge('r',false);
   if(G.song.preview)clipPlay(G.song.preview,rOwner).catch(()=>{badge('r',true)});
 }
@@ -1051,10 +1128,17 @@ function celebrate(ok){
   if(ok){v.classList.add('pop');if(!calm)confetti()}
   else{card.classList.add('shake');cancelAnimationFrame(confetti.raf);const c=$('fx');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 }
-function confetti(){
+function celebrateSteal(){
+  sfxSteal();
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const f=$('flash');f.className='flash';void f.offsetWidth;f.className='flash steal';
+  const card=document.querySelector('#reveal .reveal');card.classList.remove('ok','bad','shake');
+  if(!calm)setTimeout(()=>confetti(['#ffd23f','#ffe680','#f59e0b','#fff']),280);
+}
+function confetti(cols0){
   const c=$('fx'),x=c.getContext('2d'),dpr=devicePixelRatio||1;
   c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.scale(dpr,dpr);
-  const cols=['#ff2d87','#8a3ffc','#22d3ee','#ffd23f','#2ee59d','#ff7a1a','#fff'];
+  const cols=Array.isArray(cols0)?cols0:['#ff2d87','#8a3ffc','#22d3ee','#ffd23f','#2ee59d','#ff7a1a','#fff'];
   const P=[];for(let i=0;i<160;i++){const left=i%2===0;P.push({x:left?-10:innerWidth+10,y:innerHeight*0.55,vx:(left?1:-1)*(4+Math.random()*9),vy:-(9+Math.random()*10),r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:3+Math.random()*5,c:cols[i%cols.length]})}
   const t0=performance.now();cancelAnimationFrame(confetti.raf);
   (function step(t){x.clearRect(0,0,innerWidth,innerHeight);const age=(t-t0)/1000;
@@ -1062,6 +1146,7 @@ function confetti(){
     if(age<2.6)confetti.raf=requestAnimationFrame(step);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
 }
 $('next').onclick=()=>{
+  G.fx=null;
   const p=G.players[G.cur];
   if(G.tokens&&$('nYes').getAttribute('aria-pressed')==='true')p.named++;
   if(G.coop&&(G.won||G.lost))return endGame(G.won?'coopWin':'coopLose');
