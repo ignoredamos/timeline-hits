@@ -1,13 +1,13 @@
 # Timeline Hits
 
-A Hitster-style music timeline game. Hear a 30-second clip, then place the song in your timeline by release year.
+A Hitster-style music timeline game. Hear a song clip, then place it in your timeline by release year.
 
 **Play:** https://ignoredamos.github.io/timeline-hits/
 
 - Decks: English (877 songs, mostly English-language hits), Korean (567 songs), or both
 - Modes: competitive or co-op
 - No account or login is needed
-- One phone, passed around the table
+- One device, passed around the table
 
 The whole game is the single file `index.html`.
 
