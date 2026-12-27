@@ -1,4 +1,4 @@
-"""Regression test: plays full games in headless Chrome with iTunes stubbed out.
+"""Regression test: plays full games in headless Chrome with the song-preview lookups stubbed out.
 
 Usage (from the repo root):
     pip install playwright && playwright install chromium   # once
