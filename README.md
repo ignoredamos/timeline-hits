@@ -5,7 +5,7 @@ A Hitster-style music timeline game for phones. Hear a 30-second clip, then plac
 **Play:** https://ignoredamos.github.io/timeline-hits/
 
 - Decks: English (877 songs, mostly English-language hits), Korean (567 songs), or both
-- Modes: competitive (with optional Hitster tokens) or co-op (5 lives)
+- Modes: competitive or co-op
 - No account or login is needed
 - One phone, passed around the table
 
