@@ -6,7 +6,7 @@ A Hitster-style music timeline game for phones. Hear a 30-second clip, then plac
 
 - Decks: English (877 songs, mostly English-language hits), Korean (567 songs), or both
 - Modes: competitive (with optional Hitster tokens) or co-op (5 lives)
-- Clips and album art come from a free public preview service, so no account or login is needed
+- No account or login is needed
 - One phone, passed around the table
 
 The whole game is the single file `index.html`.
