@@ -1,6 +1,6 @@
 # Timeline Hits
 
-A music timeline game. Hear a 30-second clip, then place the song in your timeline by release year.
+A Hitster-style music timeline game. Hear a 30-second clip, then place the song in your timeline by release year.
 
 **Play:** https://ignoredamos.github.io/timeline-hits/
 
